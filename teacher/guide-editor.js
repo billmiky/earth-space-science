@@ -74,8 +74,14 @@
   };
 
   function currentGuideFile() {
-    var seg = (location.pathname || "").split("/").pop() || "";
-    return VALID_GUIDES[seg] ? seg : null;
+    var parts = (location.pathname || "").replace(/\/+$/, "").split("/");
+    var seg = parts[parts.length - 1] || "";
+    if (!seg) return null;
+    if (VALID_GUIDES[seg]) return seg;
+    if (seg.slice(-5) !== ".html" && VALID_GUIDES[seg + ".html"]) {
+      return seg + ".html";
+    }
+    return null;
   }
 
   function getAuthToken() {

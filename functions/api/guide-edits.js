@@ -159,8 +159,10 @@ export function mergeGuideEdits(guide, existingRaw, incomingRaw) {
 function getGuideParam(request) {
   try {
     const url = new URL(request.url);
-    const guide = url.searchParams.get("guide") || "";
-    return VALID_GUIDES.has(guide) ? guide : null;
+    const raw = (url.searchParams.get("guide") || "").replace(/\/+$/, "");
+    if (VALID_GUIDES.has(raw)) return raw;
+    if (!raw.endsWith(".html") && VALID_GUIDES.has(raw + ".html")) return raw + ".html";
+    return null;
   } catch {
     return null;
   }
