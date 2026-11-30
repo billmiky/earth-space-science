@@ -232,6 +232,53 @@ main.wrap .view {
   transform: scale(0.97);
 }
 
+/* Cloud sync status pill */
+.sec-sync {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #D5DDDB);
+  background: var(--bg, #F2F5F4);
+  color: var(--muted, #55646B);
+  font-family: var(--f-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.sec-sync:hover {
+  border-color: var(--sec-es1);
+  color: var(--ink, #15212A);
+}
+.sec-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted, #55646B);
+  flex: 0 0 auto;
+}
+.sec-sync[data-status="synced"] {
+  border-color: rgba(46, 125, 79, 0.45);
+  color: var(--ok, #2E7D4F);
+}
+.sec-sync[data-status="synced"] .sec-sync-dot {
+  background: var(--ok, #2E7D4F);
+}
+.sec-sync[data-status="syncing"] .sec-sync-dot {
+  background: var(--sec-es1);
+}
+.sec-sync[data-status="offline"] {
+  border-color: rgba(184, 82, 37, 0.45);
+  color: var(--sec-es2);
+}
+.sec-sync[data-status="offline"] .sec-sync-dot {
+  background: var(--sec-es2);
+}
+
 @media (max-width: 560px) {
   .sec-loc { max-width: 155px; }
 }
@@ -239,7 +286,8 @@ main.wrap .view {
 @media print {
   .sec-bar,
   .sec-day-ctl,
-  .chip-secs {
+  .chip-secs,
+  .sec-sync {
     display: none !important;
   }
 }
