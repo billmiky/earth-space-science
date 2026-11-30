@@ -451,8 +451,14 @@
      Auto-mount UI inside day-by-day 5E/3E teaching guides
      ========================================================= */
   function currentGuideFile() {
-    var path = (location.pathname || "").split("/").pop();
-    return GUIDE_BY_FILE[path] ? path : null;
+    var parts = (location.pathname || "").replace(/\/+$/, "").split("/");
+    var seg = parts[parts.length - 1] || "";
+    if (!seg) return null;
+    if (GUIDE_BY_FILE[seg]) return seg;
+    if (seg.slice(-5) !== ".html" && GUIDE_BY_FILE[seg + ".html"]) {
+      return seg + ".html";
+    }
+    return null;
   }
 
   function renderSyncPill(el) {
