@@ -1569,6 +1569,10 @@ button, input, select { font-family: inherit; color: inherit; }
       </div>
     </div>
 
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;">
+      <span style="font-family:var(--f-mono);font-size:0.74rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">My Classes · ES1 · ES2 · ES4</span>
+      <button type="button" class="sec-sync" id="hub-sync-pill" data-status="local"><span class="sec-sync-dot" aria-hidden="true"></span><span>Local only</span></button>
+    </div>
     <div class="sections-strip" id="sections-strip" aria-label="Class pacing for ES1, ES2, and ES4"></div>
 
     <div class="focus-card" id="focus-card">
@@ -3238,23 +3242,49 @@ button, input, select { font-family: inherit; color: inherit; }
     });
   }
 
+  var hubSyncPill = document.getElementById("hub-sync-pill");
+  function renderHubSyncPill() {
+    if (!hubSyncPill || !window.ESS_SECTIONS) return;
+    var st = window.ESS_SECTIONS.getSyncStatus();
+    hubSyncPill.dataset.status = st.state;
+    var label =
+      st.state === "synced" ? "Synced" :
+      st.state === "syncing" ? "Syncing…" :
+      st.state === "offline" ? "Offline" :
+      "Local only";
+    hubSyncPill.innerHTML = '<span class="sec-sync-dot" aria-hidden="true"></span><span>' + label + '</span>';
+    hubSyncPill.title = st.detail + " (click to sync now)";
+  }
+  if (hubSyncPill && window.ESS_SECTIONS) {
+    hubSyncPill.addEventListener("click", function () {
+      window.ESS_SECTIONS.syncNow();
+    });
+  }
+
   if (window.ESS_SECTIONS) {
-    window.ESS_SECTIONS.subscribe(renderSectionsStrip);
+    window.ESS_SECTIONS.subscribe(function () {
+      renderSectionsStrip();
+      renderHubSyncPill();
+      refreshLiveBadges();
+    });
   }
 
   window.addEventListener("storage", function () {
     refreshLiveBadges();
     renderSectionsStrip();
+    renderHubSyncPill();
   });
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) {
       refreshLiveBadges();
       renderSectionsStrip();
+      renderHubSyncPill();
     }
   });
 
   refreshLiveBadges();
   renderSectionsStrip();
+  renderHubSyncPill();
   renderStandards();
 })();
 </script>

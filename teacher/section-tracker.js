@@ -1,14 +1,23 @@
 /*
- * Shared Class Section Pacing Tracker (ES1, ES2, ES4) for NYC Earth & Space Science.
+ * Shared Class Section Pacing & Prep Sync Engine (ES1, ES2, ES4)
+ * for NYC Earth & Space Science.
+ *
  * - Exposes window.ESS_SECTIONS for the Teacher Hub (/teacher) and all 16 day-by-day 5E/3E guides.
- * - Persists in localStorage ("ess-section-pacing-v1") with live cross-tab sync via storage events.
- * - Auto-mounts inside day-by-day 5E/3E guides: top Class Pacing Bar, Day-chip badges, and
- *   one-tap [ES1] [ES2] [ES4] toggles on every day's header.
+ * - Persists instantly in localStorage ("ess-section-pacing-v1" + per-guide "*-prep" keys)
+ *   with live cross-tab sync via storage events.
+ * - Automatically syncs ES1/ES2/ES4 pacing AND all 16 guide prep checklists across devices
+ *   via Cloudflare Pages Function (/api/pacing -> Cloudflare Workers KV "PACING_KV").
+ * - Gracefully runs in local-only mode offline or when PACING_KV is not yet bound.
  */
 (function () {
   "use strict";
 
   var STORAGE_KEY = "ess-section-pacing-v1";
+  var PREP_META_KEY = "ess-prep-meta-v1";
+  var GATE_KEY = "essTeacherGate";
+  var CUSTOM_SECRET_KEY = "ess-pacing-secret";
+  var API_URL = "/api/pacing";
+
   var SECTIONS = [
     { id: "ES1", label: "ES1" },
     { id: "ES2", label: "ES2" },
@@ -17,35 +26,46 @@
 
   // Curriculum order matching teacher/index.html LESSONS
   var GUIDES = [
-    { file: "unit2-coevolution-guide.html", unit: 2, short: "Coevolution", title: "Coevolution of Earth & Life", days: 8 },
-    { file: "unit2-origin-universe-guide.html", unit: 2, short: "Origin of the Universe", title: "Origin of the Universe", days: 7 },
-    { file: "unit2-asteroid-orbits-guide.html", unit: 2, short: "Asteroid Orbits", title: "Asteroid Orbits", days: 7 },
-    { file: "unit3-earth-interior-guide.html", unit: 3, short: "Earth's Interior", title: "Earth's Interior", days: 9 },
-    { file: "unit3-plate-boundaries-guide.html", unit: 3, short: "Plate Boundaries", title: "Surface Features & Plate Boundaries", days: 9 },
-    { file: "unit3-energy-matter-guide.html", unit: 3, short: "Energy & Matter", title: "Energy and Matter", days: 6 },
-    { file: "unit4-seasons-guide.html", unit: 4, short: "Seasons", title: "Seasons (3E)", days: 6 },
-    { file: "unit4-earth-sun-dynamics-guide.html", unit: 4, short: "Earth–Sun Dynamics", title: "Earth–Sun Dynamics", days: 8 },
-    { file: "unit4-climate-feedbacks-guide.html", unit: 4, short: "Climate Feedbacks", title: "Climate Feedbacks", days: 10 },
-    { file: "unit4-past-future-guide.html", unit: 4, short: "Past & Future", title: "The Past and the Future", days: 7 },
-    { file: "unit5-wind-guide.html", unit: 5, short: "Wind 5E", title: "Wind", days: 11 },
-    { file: "unit5-water-guide.html", unit: 5, short: "Water 5E", title: "Water 5E", days: 7 },
-    { file: "unit5-flooding-guide.html", unit: 5, short: "Flooding 5E", title: "Flooding 5E: Moon Phases & Tides", days: 10 },
-    { file: "unit6-fossil-fuels-guide.html", unit: 6, short: "Fossil Fuels", title: "Burning Fossil Fuels", days: 10 },
-    { file: "unit6-land-use-guide.html", unit: 6, short: "Land Use", title: "Land Use and Biodiversity", days: 8 },
-    { file: "unit6-mining-guide.html", unit: 6, short: "Mining", title: "Mining", days: 9 }
+    { file: "unit2-coevolution-guide.html", unit: 2, short: "Coevolution", title: "Coevolution of Earth & Life", days: 8, prepKey: "coevo-prep" },
+    { file: "unit2-origin-universe-guide.html", unit: 2, short: "Origin of the Universe", title: "Origin of the Universe", days: 7, prepKey: "origin-prep" },
+    { file: "unit2-asteroid-orbits-guide.html", unit: 2, short: "Asteroid Orbits", title: "Asteroid Orbits", days: 7, prepKey: "asteroid-prep" },
+    { file: "unit3-earth-interior-guide.html", unit: 3, short: "Earth's Interior", title: "Earth's Interior", days: 9, prepKey: "u3-interior-prep" },
+    { file: "unit3-plate-boundaries-guide.html", unit: 3, short: "Plate Boundaries", title: "Surface Features & Plate Boundaries", days: 9, prepKey: "u3-plates-prep" },
+    { file: "unit3-energy-matter-guide.html", unit: 3, short: "Energy & Matter", title: "Energy and Matter", days: 6, prepKey: "u3-energy-prep" },
+    { file: "unit4-seasons-guide.html", unit: 4, short: "Seasons", title: "Seasons (3E)", days: 6, prepKey: "u4-seasons-prep" },
+    { file: "unit4-earth-sun-dynamics-guide.html", unit: 4, short: "Earth–Sun Dynamics", title: "Earth–Sun Dynamics", days: 8, prepKey: "u4-earthsun-prep" },
+    { file: "unit4-climate-feedbacks-guide.html", unit: 4, short: "Climate Feedbacks", title: "Climate Feedbacks", days: 10, prepKey: "u4-feedbacks-prep" },
+    { file: "unit4-past-future-guide.html", unit: 4, short: "Past & Future", title: "The Past and the Future", days: 7, prepKey: "u4-pastfuture-prep" },
+    { file: "unit5-wind-guide.html", unit: 5, short: "Wind 5E", title: "Wind", days: 11, prepKey: "u5-wind-prep" },
+    { file: "unit5-water-guide.html", unit: 5, short: "Water 5E", title: "Water 5E", days: 7, prepKey: "u5-water-prep" },
+    { file: "unit5-flooding-guide.html", unit: 5, short: "Flooding 5E", title: "Flooding 5E: Moon Phases & Tides", days: 10, prepKey: "u5-flooding-prep" },
+    { file: "unit6-fossil-fuels-guide.html", unit: 6, short: "Fossil Fuels", title: "Burning Fossil Fuels", days: 10, prepKey: "u6-fossil-prep" },
+    { file: "unit6-land-use-guide.html", unit: 6, short: "Land Use", title: "Land Use and Biodiversity", days: 8, prepKey: "u6-landuse-prep" },
+    { file: "unit6-mining-guide.html", unit: 6, short: "Mining", title: "Mining", days: 9, prepKey: "u6-mining-prep" }
   ];
 
   var GUIDE_BY_FILE = {};
+  var PREP_KEYS = [];
   GUIDES.forEach(function (g, idx) {
     g.index = idx;
     GUIDE_BY_FILE[g.file] = g;
+    if (g.prepKey) PREP_KEYS.push(g.prepKey);
   });
 
   var listeners = [];
+  var syncStatus = {
+    state: "local", // "local" | "syncing" | "synced" | "offline"
+    detail: "Saved in this browser",
+    lastSyncedAt: 0
+  };
+  var cloudSupported = null; // null = unknown, true = KV connected, false = 404/503
+  var pushTimer = null;
+  var pullInFlight = false;
+  var lastPullAt = 0;
 
-  function readState() {
+  function readJson(key) {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
+      var raw = localStorage.getItem(key);
       if (!raw) return {};
       var parsed = JSON.parse(raw);
       return parsed && typeof parsed === "object" ? parsed : {};
@@ -54,26 +74,55 @@
     }
   }
 
-  function writeState(state) {
+  function writeJson(key, obj) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(key, JSON.stringify(obj));
     } catch (e) {}
+  }
+
+  function getAuthToken() {
+    try {
+      return (
+        localStorage.getItem(CUSTOM_SECRET_KEY) ||
+        localStorage.getItem(GATE_KEY) ||
+        sessionStorage.getItem(GATE_KEY) ||
+        ""
+      );
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function setSyncStatus(state, detail) {
+    syncStatus = {
+      state: state,
+      detail: detail,
+      lastSyncedAt: state === "synced" ? Date.now() : syncStatus.lastSyncedAt
+    };
     notify();
   }
 
   function notify() {
     var snap = getAll();
     listeners.forEach(function (fn) {
-      try { fn(snap); } catch (e) {}
+      try { fn(snap, syncStatus); } catch (e) {}
     });
   }
 
+  function readSectionsRaw() {
+    return readJson(STORAGE_KEY);
+  }
+
+  function readPrepMeta() {
+    return readJson(PREP_META_KEY);
+  }
+
   function getAll() {
-    var st = readState();
+    var st = readSectionsRaw();
     var out = {};
     SECTIONS.forEach(function (s) {
       var rec = st[s.id];
-      if (rec && rec.guide && GUIDE_BY_FILE[rec.guide]) {
+      if (rec && !rec.cleared && rec.guide && GUIDE_BY_FILE[rec.guide]) {
         var meta = GUIDE_BY_FILE[rec.guide];
         var day = Math.max(1, Math.min(meta.days, Number(rec.day) || 1));
         out[s.id] = {
@@ -94,21 +143,25 @@
     var meta = GUIDE_BY_FILE[guideFile];
     if (!meta) return null;
     var clamped = Math.max(1, Math.min(meta.days, Number(day) || 1));
-    var st = readState();
+    var st = readSectionsRaw();
     st[secId] = {
       guide: guideFile,
       day: clamped,
       dayTitle: dayTitle || "",
       updatedAt: Date.now()
     };
-    writeState(st);
+    writeJson(STORAGE_KEY, st);
+    notify();
+    schedulePush();
     return getAll()[secId];
   }
 
   function clearSection(secId) {
-    var st = readState();
-    delete st[secId];
-    writeState(st);
+    var st = readSectionsRaw();
+    st[secId] = { cleared: true, updatedAt: Date.now() };
+    writeJson(STORAGE_KEY, st);
+    notify();
+    schedulePush();
   }
 
   function nextTarget(rec) {
@@ -134,12 +187,247 @@
     return setSection(secId, nxt.guide, nxt.day, title);
   }
 
+  /* =========================================================
+     Cloud Sync (/api/pacing <-> Cloudflare KV)
+     ========================================================= */
+  function buildLocalPayload() {
+    var rawSec = readSectionsRaw();
+    var sections = {};
+    SECTIONS.forEach(function (s) {
+      var rec = rawSec[s.id];
+      if (!rec || typeof rec !== "object") return;
+      var ts = Number(rec.updatedAt) || 1;
+      if (rec.cleared) {
+        sections[s.id] = { cleared: true, updatedAt: ts };
+      } else if (rec.guide && GUIDE_BY_FILE[rec.guide]) {
+        sections[s.id] = {
+          guide: rec.guide,
+          day: Math.max(1, Math.min(GUIDE_BY_FILE[rec.guide].days, Number(rec.day) || 1)),
+          dayTitle: typeof rec.dayTitle === "string" ? rec.dayTitle : "",
+          updatedAt: ts
+        };
+      }
+    });
+
+    var prepMeta = readPrepMeta();
+    var prep = {};
+    PREP_KEYS.forEach(function (pk) {
+      var items = readJson(pk);
+      var hasAnyKey = Object.keys(items).length > 0;
+      var ts = Number(prepMeta[pk]) || 0;
+      if (hasAnyKey || ts > 0) {
+        prep[pk] = { items: items, updatedAt: ts || 1 };
+      }
+    });
+
+    return { version: 1, sections: sections, prep: prep };
+  }
+
+  /**
+   * Merge remote KV state into localStorage.
+   * Returns { changed: boolean, localAhead: boolean }.
+   */
+  function applyRemoteState(remote) {
+    if (!remote || typeof remote !== "object") return { changed: false, localAhead: false };
+    var changed = false;
+    var localAhead = false;
+
+    // 1. Merge sections
+    var localSec = readSectionsRaw();
+    var remoteSec = remote.sections && typeof remote.sections === "object" ? remote.sections : {};
+    var secChanged = false;
+    SECTIONS.forEach(function (s) {
+      var loc = localSec[s.id];
+      var rem = remoteSec[s.id];
+      var locTs = loc ? (Number(loc.updatedAt) || 1) : 0;
+      var remTs = rem ? (Number(rem.updatedAt) || 0) : 0;
+      if (rem && remTs > locTs) {
+        localSec[s.id] = rem;
+        secChanged = true;
+      } else if (loc && locTs > remTs) {
+        localAhead = true;
+      }
+    });
+    if (secChanged) {
+      writeJson(STORAGE_KEY, localSec);
+      changed = true;
+    }
+
+    // 2. Merge all 16 prep checklists
+    var prepMeta = readPrepMeta();
+    var remotePrep = remote.prep && typeof remote.prep === "object" ? remote.prep : {};
+    var metaChanged = false;
+    PREP_KEYS.forEach(function (pk) {
+      var locItems = readJson(pk);
+      var hasLoc = Object.keys(locItems).length > 0;
+      var locTs = Number(prepMeta[pk]) || (hasLoc ? 1 : 0);
+      var rem = remotePrep[pk];
+      var remTs = rem ? (Number(rem.updatedAt) || 0) : 0;
+      if (rem && remTs > locTs) {
+        writeJson(pk, rem.items || {});
+        prepMeta[pk] = remTs;
+        metaChanged = true;
+        changed = true;
+      } else if (locTs > remTs) {
+        localAhead = true;
+      }
+    });
+    if (metaChanged) {
+      writeJson(PREP_META_KEY, prepMeta);
+    }
+
+    if (changed) notify();
+    return { changed: changed, localAhead: localAhead };
+  }
+
+  function canUseCloud() {
+    if (typeof fetch !== "function") return false;
+    if (location.protocol === "file:") return false;
+    if (!getAuthToken()) return false;
+    return true;
+  }
+
+  function pullFromCloud(force) {
+    if (!canUseCloud()) return Promise.resolve(false);
+    if (cloudSupported === false && !force) return Promise.resolve(false);
+    if (pullInFlight) return Promise.resolve(false);
+    var now = Date.now();
+    if (!force && now - lastPullAt < 5000) return Promise.resolve(false);
+
+    pullInFlight = true;
+    lastPullAt = now;
+    if (cloudSupported === true || force) {
+      setSyncStatus("syncing", "Syncing across devices…");
+    }
+
+    return fetch(API_URL, {
+      method: "GET",
+      headers: { "X-Teacher-Token": getAuthToken() },
+      cache: "no-store"
+    })
+      .then(function (res) {
+        if (res.status === 404 || res.status === 503) {
+          cloudSupported = false;
+          setSyncStatus("local", "Local browser only (bind PACING_KV in Cloudflare Pages to sync across devices)");
+          return null;
+        }
+        if (res.status === 401) {
+          cloudSupported = false;
+          setSyncStatus("local", "Local only (sync token mismatch)");
+          return null;
+        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) return false;
+        cloudSupported = true;
+        var res = applyRemoteState(data.state);
+        if (res.localAhead) {
+          return pushToCloud();
+        }
+        setSyncStatus("synced", "Synced via Cloudflare KV");
+        return true;
+      })
+      .catch(function () {
+        if (cloudSupported === true) {
+          setSyncStatus("offline", "Offline — saved locally, will sync when back online");
+        }
+        return false;
+      })
+      .finally(function () {
+        pullInFlight = false;
+      });
+  }
+
+  function pushToCloud() {
+    if (!canUseCloud() || cloudSupported === false) return Promise.resolve(false);
+    setSyncStatus("syncing", "Saving to cloud…");
+    var payload = buildLocalPayload();
+
+    return fetch(API_URL, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Teacher-Token": getAuthToken()
+      },
+      body: JSON.stringify(payload),
+      cache: "no-store"
+    })
+      .then(function (res) {
+        if (res.status === 404 || res.status === 503) {
+          cloudSupported = false;
+          setSyncStatus("local", "Local browser only (bind PACING_KV in Cloudflare Pages to sync across devices)");
+          return null;
+        }
+        if (res.status === 401) {
+          cloudSupported = false;
+          setSyncStatus("local", "Local only (sync token mismatch)");
+          return null;
+        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) return false;
+        cloudSupported = true;
+        applyRemoteState(data.state);
+        setSyncStatus("synced", "Synced via Cloudflare KV");
+        return true;
+      })
+      .catch(function () {
+        if (cloudSupported === true) {
+          setSyncStatus("offline", "Offline — saved locally, will sync when back online");
+        }
+        return false;
+      });
+  }
+
+  function schedulePush() {
+    if (cloudSupported === false) return;
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () {
+      pushTimer = null;
+      pushToCloud();
+    }, 350);
+  }
+
+  function recordPrepChange(prepKey, items) {
+    if (!prepKey) return;
+    writeJson(prepKey, items || {});
+    var meta = readPrepMeta();
+    meta[prepKey] = Date.now();
+    writeJson(PREP_META_KEY, meta);
+    notify();
+    schedulePush();
+  }
+
   function subscribe(fn) {
     if (typeof fn === "function") listeners.push(fn);
   }
 
   window.addEventListener("storage", function (e) {
-    if (!e || e.key === STORAGE_KEY || e.key === null) notify();
+    if (!e || e.key === STORAGE_KEY || e.key === PREP_META_KEY || PREP_KEYS.indexOf(e.key) !== -1 || e.key === null) {
+      notify();
+    }
+  });
+
+  // Pull fresh state when waking phone / switching back to tab
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && canUseCloud()) {
+      pullFromCloud(false);
+    }
+  });
+
+  // teacher-gate.js dispatches "resize" immediately after password unlock
+  window.addEventListener("resize", function () {
+    if (cloudSupported === null && lastPullAt === 0 && canUseCloud()) {
+      pullFromCloud(false);
+    }
+  });
+
+  window.addEventListener("online", function () {
+    if (canUseCloud()) pullFromCloud(true);
   });
 
   var API = {
@@ -152,6 +440,9 @@
     clear: clearSection,
     nextTarget: nextTarget,
     advance: advanceSection,
+    recordPrepChange: recordPrepChange,
+    getSyncStatus: function () { return syncStatus; },
+    syncNow: function () { return pullFromCloud(true); },
     subscribe: subscribe
   };
   window.ESS_SECTIONS = API;
@@ -164,11 +455,28 @@
     return GUIDE_BY_FILE[path] ? path : null;
   }
 
+  function renderSyncPill(el) {
+    if (!el) return;
+    el.dataset.status = syncStatus.state;
+    var label =
+      syncStatus.state === "synced" ? "Synced" :
+      syncStatus.state === "syncing" ? "Syncing…" :
+      syncStatus.state === "offline" ? "Offline" :
+      "Local only";
+    el.innerHTML = '<span class="sec-sync-dot" aria-hidden="true"></span><span>' + label + '</span>';
+    el.title = syncStatus.detail + " (click to sync now)";
+  }
+
   function mountGuideUI() {
     var file = currentGuideFile();
     var dayViews = Array.prototype.slice.call(document.querySelectorAll('.view[id^="day-"]'));
-    if (!file || !dayViews.length) return;
+    if (!file || !dayViews.length) {
+      // On Teacher Hub (/teacher) or non-day pages, still trigger initial cloud pull
+      pullFromCloud(false);
+      return;
+    }
 
+    var guideMeta = GUIDE_BY_FILE[file];
     var main = document.querySelector("main.wrap") || document.querySelector("main");
     if (!main) return;
 
@@ -188,9 +496,13 @@
     var bar = document.createElement("aside");
     bar.className = "sec-bar";
     bar.setAttribute("aria-label", "Class pacing for ES1, ES2, and ES4");
-    bar.innerHTML = '<span class="sec-bar-label">My Classes</span><div class="sec-items"></div>';
+    bar.innerHTML = '<span class="sec-bar-label">My Classes</span><div class="sec-items"></div><button type="button" class="sec-sync" data-status="local"></button>';
     main.insertBefore(bar, main.firstChild);
     var itemsHost = bar.querySelector(".sec-items");
+    var syncPill = bar.querySelector(".sec-sync");
+    syncPill.addEventListener("click", function () {
+      pullFromCloud(true);
+    });
 
     // 2. Inject one-tap [ES1] [ES2] [ES4] toggles into every day's .dayhead
     var dayControls = [];
@@ -236,6 +548,28 @@
       chipMap[n] = { chip: chip, holder: holder, baseText: "Day " + n };
     });
 
+    // 4. Sync #prep checkboxes with Cloudflare KV (reads full DOM state on change to avoid stale inline closures)
+    var prepBoxes = Array.prototype.slice.call(document.querySelectorAll("#prep input[type=checkbox]"));
+    function syncPrepDomFromStorage() {
+      if (!guideMeta.prepKey || !prepBoxes.length) return;
+      var saved = readJson(guideMeta.prepKey);
+      prepBoxes.forEach(function (b) {
+        var shouldCheck = !!saved[b.id];
+        if (b.checked !== shouldCheck) b.checked = shouldCheck;
+      });
+    }
+    if (guideMeta.prepKey && prepBoxes.length) {
+      prepBoxes.forEach(function (b) {
+        b.addEventListener("change", function () {
+          var fresh = {};
+          prepBoxes.forEach(function (box) {
+            fresh[box.id] = !!box.checked;
+          });
+          recordPrepChange(guideMeta.prepKey, fresh);
+        });
+      });
+    }
+
     function activeDayNumber() {
       var h = (location.hash || "").slice(1);
       if (h.indexOf("day-") === 0) return Number(h.replace("day-", "")) || 0;
@@ -245,6 +579,8 @@
     function render() {
       var state = getAll();
       var curDay = activeDayNumber();
+      renderSyncPill(syncPill);
+      syncPrepDomFromStorage();
 
       // Update top Class Pacing Bar
       itemsHost.innerHTML = "";
@@ -333,6 +669,7 @@
     subscribe(render);
     window.addEventListener("hashchange", render);
     render();
+    pullFromCloud(false);
   }
 
   if (document.readyState === "loading") {
