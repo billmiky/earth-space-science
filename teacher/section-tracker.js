@@ -27,7 +27,7 @@
   // Curriculum order matching teacher/index.html LESSONS
   var GUIDES = [
     { file: "unit2-coevolution-guide.html", unit: 2, short: "Coevolution", title: "Coevolution of Earth & Life", days: 8, prepKey: "coevo-prep" },
-    { file: "unit2-origin-universe-guide.html", unit: 2, short: "Origin of the Universe", title: "Origin of the Universe", days: 7, prepKey: "origin-prep" },
+    { file: "unit2-origin-universe-guide.html", unit: 2, short: "Origin of the Universe", title: "Origin of the Universe", days: 8, prepKey: "origin-prep" },
     { file: "unit2-asteroid-orbits-guide.html", unit: 2, short: "Asteroid Orbits", title: "Asteroid Orbits", days: 7, prepKey: "asteroid-prep" },
     { file: "unit3-earth-interior-guide.html", unit: 3, short: "Earth's Interior", title: "Earth's Interior", days: 9, prepKey: "u3-interior-prep" },
     { file: "unit3-plate-boundaries-guide.html", unit: 3, short: "Plate Boundaries", title: "Surface Features & Plate Boundaries", days: 9, prepKey: "u3-plates-prep" },
