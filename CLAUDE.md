@@ -121,6 +121,16 @@ them unless asked.
 tracked. Confirm with the user how the live site is published before changing anything
 deploy-related.
 
+## Teacher Guides
+
+- **Period length is 45 minutes (not 50).** Whenever creating, fixing, or revising any
+  day-by-day 5E/3E teacher guide in `teacher/unit*-guide.html`, pace every day's
+  minute-by-minute schedule strictly to **45 minutes** (`0–45`), update header/footer/logistics
+  text to reflect 45-minute periods, and allow realistic time for device/lab transitions.
+- If a guide's total day count changes, keep `days` in `teacher/section-tracker.js`, the
+  day-count pill in `teacher/index.html`, and any matching dashboard `src/stages.js` labels
+  in sync.
+
 ## Git
 
 - Work on the assigned feature branch; PRs into `main`.
