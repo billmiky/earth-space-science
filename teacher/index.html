@@ -19,6 +19,8 @@
   } catch (e) {}
 })();
 </script>
+<link rel="stylesheet" href="section-tracker.css">
+<script src="section-tracker.js"></script>
 <style>
 :root {
   --bg: #F2F5F4;
@@ -465,6 +467,150 @@ button, input, select { font-family: inherit; color: inherit; }
 }
 .hero-stats span { display: inline-flex; align-items: center; gap: 5px; }
 .hero-stats b { color: var(--ink); font-weight: 600; }
+
+/* ---------- Class Pacing Strip (ES1, ES2, ES4) ---------- */
+.sections-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 780px) {
+  .sections-strip { grid-template-columns: 1fr; }
+}
+.sec-card {
+  --sc: var(--sec-es1);
+  --sc-soft: var(--sec-es1-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 12px);
+  box-shadow: var(--shadow-sm);
+  padding: 12px 14px 12px 16px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sec-card[data-sec="ES1"] { --sc: var(--sec-es1); --sc-soft: var(--sec-es1-soft); }
+.sec-card[data-sec="ES2"] { --sc: var(--sec-es2); --sc-soft: var(--sec-es2-soft); }
+.sec-card[data-sec="ES4"] { --sc: var(--sec-es4); --sc-soft: var(--sec-es4-soft); }
+.sec-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--sc);
+}
+.sec-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sec-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sec-card-day {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sc);
+}
+.sec-edit-btn {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sec-edit-btn:hover { border-color: var(--sc); color: var(--sc); }
+.sec-card-main {
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+}
+.sec-card-main:hover .sec-card-title { color: var(--sc); text-decoration: underline; }
+.sec-card-title {
+  font-family: var(--f-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sec-card-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sec-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+.sec-card-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--sc);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sec-card-go:hover { filter: brightness(1.08); }
+.sec-card-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.sec-card-next:hover { border-color: var(--sc); background: var(--sc-soft); color: var(--sc); }
+.sec-card-next:disabled { opacity: 0.4; cursor: default; }
+.sec-card-next:disabled:hover { border-color: var(--line); background: var(--bg); color: var(--ink); }
+.sec-card-editor {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+.sec-card-editor[hidden] { display: none; }
+.sec-card-editor select {
+  font-size: 0.8rem;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  min-width: 0;
+}
+.sec-card-editor-row {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
 
 /* ---------- Teaching Now Pinned Panel ---------- */
 .focus-card {
@@ -1422,6 +1568,8 @@ button, input, select { font-family: inherit; color: inherit; }
         <span><b>250</b> Past Regents Items</span>
       </div>
     </div>
+
+    <div class="sections-strip" id="sections-strip" aria-label="Class pacing for ES1, ES2, and ES4"></div>
 
     <div class="focus-card" id="focus-card">
       <div>
@@ -2933,12 +3081,180 @@ button, input, select { font-family: inherit; color: inherit; }
     else if (e.key.toLowerCase() === "t") { setTimerOpen(timerPop.hidden); }
   });
 
-  window.addEventListener("storage", refreshLiveBadges);
+  /* =========================================================
+     8b. Class Pacing Strip (ES1, ES2, ES4)
+     ========================================================= */
+  var sectionsStrip = document.getElementById("sections-strip");
+  var openSecEditors = {};
+
+  function renderSectionsStrip() {
+    if (!sectionsStrip || !window.ESS_SECTIONS) return;
+    var api = window.ESS_SECTIONS;
+    var state = api.getAll();
+    sectionsStrip.innerHTML = "";
+
+    api.SECTIONS.forEach(function (sec) {
+      var rec = state[sec.id];
+      var editing = !!openSecEditors[sec.id];
+      var card = document.createElement("div");
+      card.className = "sec-card";
+      card.dataset.sec = sec.id;
+
+      // Top row
+      var top = document.createElement("div");
+      top.className = "sec-card-top";
+      var badge = document.createElement("div");
+      badge.className = "sec-card-badge";
+      badge.innerHTML = '<span class="sec-tag">' + sec.label + '</span>' +
+        (rec ? '<span class="sec-card-day">Day ' + rec.day + ' of ' + rec.meta.days + '</span>' : '');
+      top.appendChild(badge);
+
+      var editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "sec-edit-btn";
+      editBtn.textContent = editing ? "Done" : (rec ? "✎ Change" : "Set");
+      editBtn.setAttribute("aria-expanded", editing ? "true" : "false");
+      editBtn.addEventListener("click", function () {
+        openSecEditors[sec.id] = !openSecEditors[sec.id];
+        renderSectionsStrip();
+      });
+      top.appendChild(editBtn);
+      card.appendChild(top);
+
+      // Main lesson display & direct link
+      if (rec) {
+        var href = rec.guide + "#day-" + rec.day;
+        var mainLink = document.createElement("a");
+        mainLink.className = "sec-card-main";
+        mainLink.href = href;
+        mainLink.dataset.track = sec.label + ": " + rec.meta.short + " Day " + rec.day;
+        mainLink.innerHTML = '<div class="sec-card-title"></div><div class="sec-card-sub"></div>';
+        mainLink.querySelector(".sec-card-title").textContent = rec.meta.title;
+        mainLink.querySelector(".sec-card-sub").textContent = rec.dayTitle
+          ? ("Day " + rec.day + " · " + rec.dayTitle)
+          : ("Unit " + rec.meta.unit + " · Day " + rec.day + " of " + rec.meta.days);
+        card.appendChild(mainLink);
+
+        var actions = document.createElement("div");
+        actions.className = "sec-card-actions";
+
+        var go = document.createElement("a");
+        go.className = "sec-card-go";
+        go.href = href;
+        go.dataset.track = sec.label + ": " + rec.meta.short + " Day " + rec.day;
+        go.textContent = "Open Day " + rec.day + " →";
+        actions.appendChild(go);
+
+        var nxt = api.nextTarget(rec);
+        var nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "sec-card-next";
+        nextBtn.textContent = "Next Day (+1)";
+        if (nxt) {
+          nextBtn.title = "Advance " + sec.label + " to " + (nxt.guide === rec.guide ? ("Day " + nxt.day) : (nxt.meta.short + " · Day 1"));
+          nextBtn.addEventListener("click", function () {
+            api.advance(sec.id);
+          });
+        } else {
+          nextBtn.disabled = true;
+          nextBtn.title = sec.label + " is on the last day of the course";
+        }
+        actions.appendChild(nextBtn);
+        card.appendChild(actions);
+      } else {
+        var empty = document.createElement("div");
+        empty.innerHTML = '<div class="sec-card-title" style="color:var(--muted);font-weight:600;">Not set yet</div>' +
+          '<div class="sec-card-sub">Click ' + sec.label + ' inside any 5E guide, or tap Set.</div>';
+        card.appendChild(empty);
+      }
+
+      // Optional inline quick-set editor
+      var editor = document.createElement("div");
+      editor.className = "sec-card-editor";
+      editor.hidden = !editing;
+
+      var guideSel = document.createElement("select");
+      guideSel.setAttribute("aria-label", "Choose 5E guide for " + sec.label);
+      api.GUIDES.forEach(function (g) {
+        var opt = document.createElement("option");
+        opt.value = g.file;
+        opt.textContent = "U" + g.unit + " · " + g.short;
+        guideSel.appendChild(opt);
+      });
+      if (rec) {
+        guideSel.value = rec.guide;
+      } else {
+        var curLesson = LESSONS.find(function (x) { return x.id === currentFocusId; });
+        if (curLesson && api.GUIDE_BY_FILE[curLesson.guide]) guideSel.value = curLesson.guide;
+      }
+
+      var daySel = document.createElement("select");
+      daySel.setAttribute("aria-label", "Choose day for " + sec.label);
+      function fillDays(selectedDay) {
+        var meta = api.GUIDE_BY_FILE[guideSel.value] || api.GUIDES[0];
+        daySel.innerHTML = "";
+        for (var d = 1; d <= meta.days; d++) {
+          var o = document.createElement("option");
+          o.value = String(d);
+          o.textContent = "Day " + d;
+          daySel.appendChild(o);
+        }
+        daySel.value = String(Math.min(meta.days, Math.max(1, Number(selectedDay) || 1)));
+      }
+      fillDays(rec ? rec.day : 1);
+      guideSel.addEventListener("change", function () { fillDays(1); });
+
+      var row = document.createElement("div");
+      row.className = "sec-card-editor-row";
+      if (rec) {
+        var clrBtn = document.createElement("button");
+        clrBtn.type = "button";
+        clrBtn.className = "sec-edit-btn";
+        clrBtn.textContent = "Clear";
+        clrBtn.addEventListener("click", function () {
+          openSecEditors[sec.id] = false;
+          api.clear(sec.id);
+        });
+        row.appendChild(clrBtn);
+      }
+      var saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "sec-card-go";
+      saveBtn.style.border = "0";
+      saveBtn.style.cursor = "pointer";
+      saveBtn.textContent = "Save";
+      saveBtn.addEventListener("click", function () {
+        openSecEditors[sec.id] = false;
+        api.set(sec.id, guideSel.value, Number(daySel.value), "");
+      });
+      row.appendChild(saveBtn);
+
+      editor.appendChild(guideSel);
+      editor.appendChild(daySel);
+      editor.appendChild(row);
+      card.appendChild(editor);
+
+      sectionsStrip.appendChild(card);
+    });
+  }
+
+  if (window.ESS_SECTIONS) {
+    window.ESS_SECTIONS.subscribe(renderSectionsStrip);
+  }
+
+  window.addEventListener("storage", function () {
+    refreshLiveBadges();
+    renderSectionsStrip();
+  });
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) refreshLiveBadges();
+    if (!document.hidden) {
+      refreshLiveBadges();
+      renderSectionsStrip();
+    }
   });
 
   refreshLiveBadges();
+  renderSectionsStrip();
   renderStandards();
 })();
 </script>
