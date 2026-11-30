@@ -1,0 +1,305 @@
+/*
+ * Shared Inline Guide Editor & Personal "My Notes" styles for all 16 day-by-day 5E/3E guides.
+ * Supports light mode, dark mode, and clean print layout.
+ */
+
+/* Ensure top nav bar fits Day chips + section badges + Edit / Expand / Print tools cleanly */
+nav.bar .wrap {
+  max-width: 1160px;
+}
+nav.bar .bar-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding-left: 8px;
+}
+.ge-topbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #D5DDDB);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #15212A);
+  font: 600 13px/1.2 var(--f-body, system-ui, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ge-topbtn:hover {
+  border-color: var(--ocean, #1C6784);
+  color: var(--ocean, #1C6784);
+}
+.ge-topbtn[aria-pressed="true"] {
+  background: var(--ocean, #1C6784);
+  border-color: var(--ocean, #1C6784);
+  color: #FFFFFF;
+}
+
+/* Edit Mode Banner (shown only while editing) */
+.ge-banner {
+  position: sticky;
+  top: calc(54px + env(safe-area-inset-top, 0px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 9px 14px;
+  margin: 10px 0 4px;
+  border-radius: 10px;
+  background: var(--ocean, #1C6784);
+  color: #FFFFFF;
+  font-size: 14px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+}
+.ge-banner[hidden] {
+  display: none !important;
+}
+.ge-banner-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ge-banner-status {
+  font-family: var(--f-mono, ui-monospace, monospace);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.ge-banner-done {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: #FFFFFF;
+  color: #15212A;
+  font: 700 13px/1.2 var(--f-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.ge-banner-done:hover {
+  filter: brightness(0.95);
+}
+
+/* Highlight editable blocks while Edit Mode is active */
+body.ge-editing [data-ge-id] {
+  position: relative;
+  outline: 1.5px dashed rgba(28, 103, 132, 0.35);
+  outline-offset: 2px;
+  border-radius: 6px;
+  cursor: text;
+  transition: outline-color 0.12s ease, background-color 0.12s ease;
+}
+body.ge-editing [data-ge-id]:hover {
+  outline-color: var(--ocean, #1C6784);
+  background-color: rgba(28, 103, 132, 0.06);
+}
+body.ge-editing [data-ge-id].ge-customized {
+  outline-style: solid;
+  outline-color: rgba(168, 115, 26, 0.55);
+}
+body.ge-editing [data-ge-id].ge-active {
+  outline: 2.5px solid var(--ocean, #1C6784);
+  outline-offset: 3px;
+  background-color: var(--surface, #FFFFFF);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  z-index: 3;
+}
+
+/* Attached inline block toolbar */
+.ge-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 10px;
+  margin: 6px 0 10px;
+  border-radius: 10px;
+  background: var(--ink, #15212A);
+  color: #FFFFFF;
+  font-size: 13px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+.sched .ge-toolbar {
+  margin-left: 18px;
+}
+.ge-tb-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font: 600 13px/1.2 var(--f-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.ge-tb-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.ge-tb-btn.primary {
+  background: #2E7D4F;
+  border-color: #2E7D4F;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.ge-tb-btn.primary:hover {
+  filter: brightness(1.1);
+}
+.ge-tb-btn.warn {
+  background: transparent;
+  border-color: rgba(235, 130, 100, 0.65);
+  color: #FDBA9A;
+}
+.ge-tb-btn.warn:hover {
+  background: rgba(174, 66, 41, 0.35);
+  color: #FFFFFF;
+}
+.ge-tb-hint {
+  margin-left: auto;
+  font-family: var(--f-mono, ui-monospace, monospace);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+/* Personal "My Notes" section per day */
+.ge-note-wrap {
+  margin: 12px 0 4px;
+}
+.ge-note-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px dashed var(--line, #D5DDDB);
+  background: transparent;
+  color: var(--muted, #55646B);
+  font: 600 13.5px/1.25 var(--f-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.ge-note-add:hover {
+  border-color: var(--ochre, #A8731A);
+  color: var(--ochre, #A8731A);
+  background: rgba(168, 115, 26, 0.08);
+}
+.ge-note-card {
+  background: #FFFBF0;
+  border: 1px solid #E8D59E;
+  border-left: 5px solid var(--ochre, #A8731A);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ge-note-card {
+    background: #231F14;
+    border-color: #4F4222;
+  }
+  :root:not([data-theme="light"]) .ge-toolbar {
+    background: #0B1115;
+    border: 1px solid #2A3A41;
+  }
+}
+:root[data-theme="dark"] .ge-note-card {
+  background: #231F14;
+  border-color: #4F4222;
+}
+:root[data-theme="dark"] .ge-toolbar {
+  background: #0B1115;
+  border: 1px solid #2A3A41;
+}
+
+.ge-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ge-note-lbl {
+  font-family: var(--f-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ochre, #A8731A);
+}
+.ge-note-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+.ge-note-btn {
+  border: 1px solid var(--line, #D5DDDB);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #15212A);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font: 600 12.5px/1.2 var(--f-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.ge-note-btn:hover {
+  border-color: var(--ochre, #A8731A);
+  color: var(--ochre, #A8731A);
+}
+.ge-note-btn.primary {
+  background: var(--ochre, #A8731A);
+  border-color: var(--ochre, #A8731A);
+  color: #FFFFFF;
+}
+.ge-note-body {
+  white-space: pre-wrap;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink, #15212A);
+  margin: 0;
+}
+.ge-note-ta {
+  width: 100%;
+  min-height: 78px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--ochre, #A8731A);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #15212A);
+  font: 400 15.5px/1.45 var(--f-body, system-ui, sans-serif);
+  resize: vertical;
+  box-sizing: border-box;
+}
+.ge-note-lbl-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ge-note-sync {
+  font-family: var(--f-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--muted, #55646B);
+}
+.ge-note-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+@media print {
+  .ge-topbtn,
+  .ge-banner,
+  .ge-toolbar,
+  .ge-note-add,
+  .ge-note-actions,
+  .ge-note-sync,
+  .ge-note-foot {
+    display: none !important;
+  }
+  .ge-note-card {
+    background: #fff !important;
+    border: 1px solid #999 !important;
+    border-left: 4px solid #333 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
