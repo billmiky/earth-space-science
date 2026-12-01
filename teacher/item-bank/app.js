@@ -181,7 +181,8 @@
     }
     return out;
   }
-  const img = (f, alt) => el("img", { className: "qimg", src: `img/${f}`, alt, loading: "lazy" });
+  // ?v= is a hash of the picture, so a re-cropped picture is never served from an old cache
+  const img = (f, alt) => el("img", { className: "qimg", src: `img/${f}?v=${(B.imgv || {})[f] || ""}`, alt, loading: "lazy" });
   function piece(f, note, hideable) {
     const box = el("div", { className: "piece" });
     if (note) {
