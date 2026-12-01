@@ -163,37 +163,48 @@
   // in its set gets that earlier material too ("earlier"), each piece only once per quiz.
   const sets = {};
   for (const i of [...items].sort((a, b) => a.q - b.q)) if (i.set) (sets[`${i.exam}|${i.set}`] ||= []).push(i);
+  // Pictures removed from a question in this browser (the shared page has no server): { itemId: [files] }.
+  // Removals made in the ESS Tracker arrive with each export as item.hidden and apply for everyone.
+  let mine = store.get("ess-bank-removed", {});
+  const saveMine = () => store.set("ess-bank-removed", mine);
   function entries(ids) {
     const shown = new Set(), out = [];
     for (const id of ids) {
       const i = byId[id];
       if (!i) continue;
-      const gone = new Set(i.hidden);
+      const gone = new Set(i.hidden), local = new Set(mine[i.id] || []);
       let earlier = [];
       for (const o of i.set ? sets[`${i.exam}|${i.set}`] : []) {
         if (o.q < i.q) earlier.push(...(o.media.stimulus || []).filter((f) => !shown.has(f)).map((f) => [f, o.q]));
       }
       let stim = (i.media.stimulus || []).filter((f) => !shown.has(f));
-      earlier = earlier.filter(([f]) => !gone.has(f));
-      stim = stim.filter((f) => !gone.has(f));
-      earlier.forEach(([f]) => shown.add(f)); stim.forEach((f) => shown.add(f));
-      out.push({ item: i, earlier, stim });
+      const removed = [...earlier.map(([f]) => f), ...stim].filter((f) => local.has(f) && !gone.has(f));
+      earlier = earlier.filter(([f]) => !gone.has(f) && !local.has(f));
+      stim = stim.filter((f) => !gone.has(f) && !local.has(f));
+      earlier.forEach(([f]) => shown.add(f)); stim.forEach((f) => shown.add(f));   // removed pieces stay available to later questions
+      out.push({ item: i, earlier, stim, removed });
     }
     return out;
   }
   // ?v= is a hash of the picture, so a re-cropped picture is never served from an old cache
   const img = (f, alt) => el("img", { className: "qimg", src: `img/${f}?v=${(B.imgv || {})[f] || ""}`, alt, loading: "lazy" });
-  function piece(f, note, hideable) {
+  // mode "view": a Remove button (saved in this browser); "print": a Hide-for-this-printout toggle
+  function piece(i, f, note, mode) {
     const box = el("div", { className: "piece" });
-    if (note) {
-      const n = el("div", { className: "note", textContent: note + " " });
-      if (hideable) {
-        const b = el("button", { type: "button", className: "secondary mini", textContent: "Hide for this printout" });
-        b.addEventListener("click", () => { box.classList.toggle("off"); b.textContent = box.classList.contains("off") ? "↺ Show again" : "Hide for this printout"; });
-        n.append(b);
-      }
-      box.append(n);
+    const n = el("div", { className: "note", textContent: note ? note + " " : "" });
+    if (mode === "view") {
+      const b = el("button", { type: "button", className: "secondary mini", textContent: "🗑 Remove from this question" });
+      b.addEventListener("click", () => {
+        if (!confirm("Remove this picture from this question? This is saved in this browser only, and you can put it back.")) return;
+        mine[i.id] = [...new Set([...(mine[i.id] || []), f])]; saveMine(); refresh();
+      });
+      n.append(b);
+    } else if (mode === "print") {
+      const b = el("button", { type: "button", className: "secondary mini", textContent: "Hide for this printout" });
+      b.addEventListener("click", () => { box.classList.toggle("off"); b.textContent = box.classList.contains("off") ? "↺ Show again" : "Hide for this printout"; });
+      n.append(b);
     }
+    if (n.textContent || n.childElementCount) box.append(n);
     box.append(img(f, note || "Information for this question"));
     return box;
   }
@@ -205,8 +216,22 @@
       sec.append(el("p", { className: "muted qmeta", textContent:
         `${num ? `Question ${num} · ` : ""}${label(i)} · ${i.pes.join(", ")} · ${skillBy[i.sep] || i.sep} · ${t ? t.title : ""}` }));
     }
-    for (const [f, q] of e.earlier) sec.append(piece(f, `From earlier in this set (exam Q${q}).`, printing));
-    for (const f of e.stim) sec.append(piece(f, "", false));
+    const mode = printing ? "print" : "view";
+    for (const [f, q] of e.earlier) sec.append(piece(i, f, `From earlier in this set (exam Q${q}).`, mode));
+    for (const f of e.stim) sec.append(piece(i, f, printing ? "" : "Information printed before this question.", mode));
+    if (!printing && e.removed.length) {
+      const r = el("div", { className: "note removed-list" }, "Removed in this browser: ");
+      e.removed.forEach((f, k) => {
+        const b = el("button", { type: "button", className: "secondary mini", textContent: `↺ Put back picture ${k + 1}` });
+        b.addEventListener("click", () => {
+          mine[i.id] = (mine[i.id] || []).filter((x) => x !== f);
+          if (!mine[i.id].length) delete mine[i.id];
+          saveMine(); refresh();
+        });
+        r.append(b, " ");
+      });
+      sec.append(r);
+    }
     (i.media.question || []).forEach((f, k) => {
       const fig = el("div", { className: "qfig" });
       if (k === 0 && num) fig.append(el("span", { className: "qnum", textContent: String(num) }));
@@ -227,7 +252,15 @@
 
   // ---------------------------------------------------------------- dialog (View / Preview)
   const dlg = $("dlg");
+  let last = null;
+  // redraw whatever is open after a picture is removed or put back
+  function refresh() {
+    if (dlg.open && last) { const y = dlg.scrollTop; openDialog(...last); dlg.scrollTop = y; }
+    if (!$("printview").hidden) buildPrint();
+    updateResetNote();
+  }
   function openDialog(ids, title, numbered) {
+    last = [ids, title, numbered];
     $("dlg-title").textContent = title;
     $("dlg-body").replaceChildren(...entries(ids).map((e, n) => question(e, numbered ? n + 1 : null, false)));
     $("dlg-body").classList.toggle("hide-keys", !$("dlg-keys").checked);
@@ -281,6 +314,17 @@
   });
   $("p-go").addEventListener("click", () => window.print());
 
+  function updateResetNote() {
+    const n = Object.values(mine).reduce((a, l) => a + l.length, 0);
+    $("my-removed").textContent = n ? `You've removed ${n} picture${n === 1 ? "" : "s"} in this browser.` : "";
+    $("reset-removed").hidden = !n;
+  }
+  $("reset-removed").addEventListener("click", () => {
+    if (!confirm("Put back every picture you removed in this browser?")) return;
+    mine = {}; saveMine(); refresh();
+  });
+
   renderList();
   drawBasket();
+  updateResetNote();
 })();
