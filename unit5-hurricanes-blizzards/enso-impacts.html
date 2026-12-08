@@ -177,7 +177,7 @@
   const fmtSigned = (x, d = 0) => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x).toFixed(d);
 
   // Is precipitation shown as % of normal, or (in a normally dry season) in inches?
-  function pUnit(L, s) { return (L.normal[s] && L.normal[s].p >= 30) ? "pct" : "in"; }
+  function pUnit(L, s) { return (L.normal[s] && L.normal[s].p >= 75) ? "pct" : "in"; }
 
   // One event's anomaly in display units (% or inches for rain; °F for temperature)
   function value(L, s, y, v) {
@@ -472,7 +472,7 @@
       <p><b>Expected pattern.</b> The "usually wetter/drier/warmer/cooler" labels and how reliable they are come from NOAA's global El Niño impact maps (NOAA Climate.gov; NOAA Climate Prediction Center, after Ropelewski &amp; Halpert, 1987) and from regional weather services (Australia's Bureau of Meteorology, the Japan Meteorological Agency, the India Meteorological Department). They are tendencies, not guarantees.</p>
       <p><b>Which years were El Niños, and how strong.</b> From NOAA CPC's <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php" target="_blank" rel="noopener">Oceanic Niño Index (ONI)</a>. An El Niño is at least 5 overlapping 3-month periods at +0.5 °C or more. Strength is the highest ONI value: weak 0.5–0.9, moderate 1.0–1.4, strong 1.5–1.9, very strong 2.0+. Since 1950: ${counts}.</p>
       <p><b>What actually happened.</b> Real monthly measurements for the 0.5° grid square nearest each city: temperature from NOAA's GHCN-CAMS dataset (Fan &amp; van den Dool, 2008) and rain &amp; snow (as melted water) from NOAA's PREC/L dataset (Chen et al., 2002), both built from weather-station records and served by <a href="https://psl.noaa.gov/" target="_blank" rel="noopener">NOAA PSL</a>.</p>
-      <p><b>"Normal."</b> For each place and season, we drew a trend line through the ${DATA.neutralYears.length} years since 1950 that had <b>neither</b> El Niño nor La Niña. Using a trend line takes out most of the long-term warming from climate change, so a 1957 El Niño and a 2023 El Niño are compared fairly. Rain &amp; snow is shown as a percent of normal, except in places and seasons that are normally very dry (under about 1.2 inches), where we show inches.</p>
+      <p><b>"Normal."</b> For each place and season, we drew a trend line through the ${DATA.neutralYears.length} years since 1950 that had <b>neither</b> El Niño nor La Niña. Using a trend line takes out most of the long-term warming from climate change, so a 1957 El Niño and a 2023 El Niño are compared fairly. Rain &amp; snow is shown as a percent of normal, except in places and seasons that are normally dry (under about 3 inches for the season), where a percent would be misleading, so we show inches.</p>
       <p>Map: Natural Earth country outlines (via world-atlas). Data last updated ${DATA.built}.</p>`;
   }
 
