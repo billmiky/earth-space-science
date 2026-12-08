@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Niño Around the World: Expected vs. Measured Impacts</title>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f7f5; --ink: #191919; --ink2: #5c5c5c; --line: #e2e2e2; --axis: #b8b8b8;
+    --land: #e4e1da; --land-hot: #cfcabe; --land-hover: #bdb6a6; --ocean: #f2f6fa; --border: #ffffff;
+    --wet: #01665e; --dry: #8c510a; --warm: #b2182b; --cool: #2166ac; --mid: #e3e3e3;
+    --wet-tint: rgba(1,102,94,.10); --dry-tint: rgba(140,81,10,.10); --warm-tint: rgba(178,24,43,.09); --cool-tint: rgba(33,102,172,.10);
+    --accent: #d9480f; --focus: #1c64f2; --chip: #ffffff; --chip-on: #191919; --chip-on-ink: #ffffff;
+  }
+  .dark {
+    --bg: #161616; --panel: #202020; --ink: #efefef; --ink2: #a6a6a6; --line: #333; --axis: #555;
+    --land: #3a3833; --land-hot: #4d4a42; --land-hover: #625d52; --ocean: #1b2028; --border: #161616;
+    --wet: #35b7a6; --dry: #d49a4f; --warm: #ef6a6a; --cool: #5fa2e8; --mid: #3c3c3c;
+    --wet-tint: rgba(53,183,166,.14); --dry-tint: rgba(212,154,79,.14); --warm-tint: rgba(239,106,106,.13); --cool-tint: rgba(95,162,232,.14);
+    --accent: #ff8a4c; --focus: #7aa7ff; --chip: #262626; --chip-on: #efefef; --chip-on-ink: #161616;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .ei-wrap { max-width: 980px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 1.35rem; margin: 0 0 2px; }
+  .ei-sub { color: var(--ink2); margin: 0 0 10px; font-size: .95rem; }
+  .ei-now { border-left: 4px solid var(--accent); background: var(--panel); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: .95rem; }
+  .ei-controls { display: grid; gap: 8px; margin-bottom: 8px; }
+  .ei-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ei-group > .ei-lab { font-weight: 600; font-size: .85rem; color: var(--ink2); min-width: 74px; }
+  @media (max-width: 520px) { .ei-group > .ei-lab { flex-basis: 100%; } .ei-chip { padding: 6px 10px; } }
+  .ei-chip { min-height: 44px; padding: 6px 12px; border-radius: 22px; border: 1px solid var(--axis); background: var(--chip);
+    color: var(--ink); font: inherit; font-size: .9rem; cursor: pointer; line-height: 1.15; }
+  .ei-chip small { display: block; font-size: .72rem; color: var(--ink2); }
+  .ei-chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on); }
+  .ei-chip[aria-pressed="true"] small { color: inherit; opacity: .8; }
+  .ei-chip:focus-visible, select:focus-visible, .ei-hot:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .ei-mapbox { position: relative; background: var(--ocean); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .ei-mapbox svg { display: block; width: 100%; max-width: 100%; height: auto; touch-action: manipulation; }
+  .ei-country { fill: var(--land); stroke: var(--border); stroke-width: .5; cursor: pointer; }
+  .ei-country.hot { fill: var(--land-hot); }
+  .ei-country:hover { fill: var(--land-hover); }
+  .ei-country.sel { fill: var(--land-hover); }
+  .ei-grat { fill: none; stroke: var(--line); stroke-width: .5; }
+  .ei-nino { fill: rgba(217,72,15,.18); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .ei-ninolab { fill: var(--accent); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--ocean); stroke-width: 3px; }
+  .ei-hot { cursor: pointer; }
+  .ei-hot .mark { stroke: var(--bg); stroke-width: 2; }
+  .ei-hot .ring { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+  .ei-maplabel { font-size: 12px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--ocean); stroke-width: 3px; pointer-events: none; }
+  .ei-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 10px; font-size: .82rem; color: var(--ink2); align-items: center; }
+  .ei-legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+  .ei-legend .bar { display: inline-block; width: 120px; height: 10px; border-radius: 5px; vertical-align: -1px; margin: 0 4px; }
+  .ei-hint { font-size: .85rem; color: var(--ink2); margin: 6px 2px 12px; }
+  .ei-pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 12px; }
+  .ei-pick select { min-height: 44px; font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--chip); color: var(--ink); max-width: 100%; }
+  .ei-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .ei-panel h2 { margin: 0; font-size: 1.2rem; }
+  .ei-panel .ei-cell { color: var(--ink2); font-size: .8rem; margin: 0 0 8px; }
+  .ei-notice { background: var(--bg); border: 1px dashed var(--axis); padding: 8px 10px; border-radius: 8px; font-size: .9rem; margin-bottom: 10px; }
+  .ei-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 8px 0; }
+  @media (min-width: 640px) { .ei-cards { grid-template-columns: 1fr 1fr; } }
+  .ei-card { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .ei-card h3 { margin: 0 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); }
+  .ei-big { font-size: 1.15rem; font-weight: 700; }
+  .ei-conf { font-size: .82rem; color: var(--ink2); }
+  .ei-dots { display: inline-flex; gap: 2px; vertical-align: 1px; margin-left: 4px; }
+  .ei-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink2); display: inline-block; }
+  .ei-dots i.on { background: var(--ink2); }
+  .ei-verdict { font-size: .9rem; margin-top: 4px; }
+  .ei-note { font-size: .92rem; margin: 6px 0 4px; }
+  .ei-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ei-chart text { fill: var(--ink2); font-size: 12px; }
+  .ei-chart .rowlab { fill: var(--ink); font-weight: 600; }
+  .ei-chart .rowsel { fill: none; stroke: var(--ink2); stroke-width: 1.5; }
+  .ei-chart .zero { stroke: var(--axis); stroke-width: 1.5; }
+  .ei-chart .grid { stroke: var(--line); }
+  .ei-chart .dot { stroke: var(--bg); stroke-width: 1.5; }
+  .ei-chart .mean { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .ei-chart .hit { fill: transparent; cursor: pointer; }
+  .ei-tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); padding: 6px 9px; border-radius: 6px;
+    font-size: .82rem; max-width: 240px; z-index: 10; opacity: 0; transition: opacity .1s; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  .ei-tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .85rem; width: 100%; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  .ei-src { font-size: .8rem; color: var(--ink2); }
+  .ei-src a { color: inherit; }
+  .ei-err { color: var(--warm); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="ei-wrap">
+  <h1>🌊 El Niño Around the World</h1>
+  <p class="ei-sub">Tap a country or a dot to see what El Niño <b>usually</b> does there, and what <b>actually happened</b> in past El Niños.</p>
+  <div class="ei-now" id="ei-now">Loading the latest El Niño reading…</div>
+
+  <div class="ei-controls">
+    <div class="ei-group" role="group" aria-label="Season">
+      <span class="ei-lab">Season</span>
+      <button class="ei-chip" data-season="JJA" aria-pressed="false">Jun–Aug<small>El Niño growing</small></button>
+      <button class="ei-chip" data-season="SON" aria-pressed="false">Sep–Nov<small>getting stronger</small></button>
+      <button class="ei-chip" data-season="DJF" aria-pressed="true">Dec–Feb<small>peak (winter)</small></button>
+      <button class="ei-chip" data-season="MAM" aria-pressed="false">Mar–May<small>fading</small></button>
+    </div>
+    <div class="ei-group" role="group" aria-label="El Niño strength">
+      <span class="ei-lab">Strength</span>
+      <button class="ei-chip" data-cat="weak" aria-pressed="false">Weak</button>
+      <button class="ei-chip" data-cat="moderate" aria-pressed="false">Moderate</button>
+      <button class="ei-chip" data-cat="strong" aria-pressed="false">Strong</button>
+      <button class="ei-chip" data-cat="very strong" aria-pressed="true">Very strong</button>
+    </div>
+    <div class="ei-group" role="group" aria-label="What to show">
+      <span class="ei-lab">Show</span>
+      <button class="ei-chip" data-var="p" aria-pressed="true">💧 Rain &amp; snow</button>
+      <button class="ei-chip" data-var="t" aria-pressed="false">🌡️ Temperature</button>
+    </div>
+    <div class="ei-group" role="group" aria-label="Map colors">
+      <span class="ei-lab">Map colors</span>
+      <button class="ei-chip" data-mode="exp" aria-pressed="true">Expected pattern</button>
+      <button class="ei-chip" data-mode="obs" aria-pressed="false">What actually happened</button>
+    </div>
+  </div>
+
+  <div class="ei-mapbox">
+    <svg id="ei-map" viewBox="0 0 960 400" role="img" aria-label="World map of El Niño hotspots. Choose a place from the list below the map for the same information."></svg>
+    <div class="ei-legend" id="ei-legend"></div>
+  </div>
+  <div class="ei-pick">
+    <label for="ei-select"><b>Or pick a place:</b></label>
+    <select id="ei-select"></select>
+  </div>
+
+  <section class="ei-panel" id="ei-panel" aria-live="polite"></section>
+
+  <details>
+    <summary>📏 How we measured (and where the data come from)</summary>
+    <div class="ei-src" id="ei-method"></div>
+  </details>
+</div>
+<div class="ei-tip" id="ei-tip" role="tooltip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const CATS = ["weak", "moderate", "strong", "very strong"];
+  const CAT_LABEL = { "weak": "Weak", "moderate": "Moderate", "strong": "Strong", "very strong": "Very strong" };
+  const SEASON_LABEL = { JJA: "Jun–Aug", SON: "Sep–Nov", DJF: "Dec–Feb", MAM: "Mar–May" };
+  const CONF = ["", "weak", "moderate", "strong"];
+  const state = { season: "DJF", cat: "very strong", v: "p", mode: "exp", sel: "nyc", country: null, notice: "" };
+  let DATA, countries, hotFeature = {}, svg, proj, path;
+
+  // ---------- dark mode: follow the textbook's toggle when embedded, else the device ----------
+  function applyTheme() {
+    let dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    try {
+      const pb = window.parent !== window && window.parent.document.body;
+      if (pb) dark = pb.classList.contains("quarto-dark");
+    } catch (e) { /* not same-origin */ }
+    document.documentElement.classList.toggle("dark", dark);
+  }
+  applyTheme();
+  try {
+    if (window.parent !== window) new MutationObserver(() => { applyTheme(); render(); })
+      .observe(window.parent.document.body, { attributes: true, attributeFilter: ["class"] });
+  } catch (e) {}
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  // ---------- helpers ----------
+  const yrLabel = y => `${y}–${String(y + 1).slice(2)}`;
+  const evByYear = y => DATA.events.find(e => e.y === +y);
+  const fmtSigned = (x, d = 0) => (x > 0 ? "+" : x < 0 ? "−" : "±") + Math.abs(x).toFixed(d);
+
+  // Is precipitation shown as % of normal, or (in a normally dry season) in inches?
+  function pUnit(L, s) { return (L.normal[s] && L.normal[s].p >= 75) ? "pct" : "in"; }
+
+  // One event's anomaly in display units (% or inches for rain; °F for temperature)
+  function value(L, s, y, v) {
+    const o = L.obs[s] && L.obs[s][y];
+    if (!o) return null;
+    if (v === "t") return o.t == null ? null : o.t * 1.8;
+    if (o.p == null) return null;
+    return pUnit(L, s) === "pct" ? (o.pp != null ? o.pp : 100 * o.p / L.normal[s].p) : o.p / 25.4;
+  }
+  function unitText(L, s, v) { return v === "t" ? "°F" : pUnit(L, s) === "pct" ? "%" : " in"; }
+  function fmtVal(L, s, v, x) {
+    const u = unitText(L, s, v);
+    return fmtSigned(x, v === "t" || u === " in" ? 1 : 0) + u;
+  }
+  // Colors use % of normal for rain even where the label shows inches
+  function forColor(L, s, v, x) { return v === "p" && pUnit(L, s) === "in" ? x * 25.4 / Math.max(L.normal[s].p, 1) * 100 : x; }
+  function eventsIn(cat) { return DATA.events.filter(e => e.cat === cat && !e.live); }
+  function composite(L, s, v, cat) {
+    const vals = eventsIn(cat).map(e => ({ e, x: value(L, s, e.y, v) })).filter(d => d.x != null);
+    return { vals, mean: vals.length ? d3.mean(vals, d => d.x) : null };
+  }
+  function expected(L, s, v) { const e = L.exp[s] && L.exp[s][v]; return e ? { dir: e[0], conf: e[1] } : null; }
+  function expWord(v, dir) { return v === "p" ? (dir > 0 ? "Wetter" : "Drier") : (dir > 0 ? "Warmer" : "Cooler"); }
+  function expColorVar(v, dir) { return v === "p" ? (dir > 0 ? "--wet" : "--dry") : (dir > 0 ? "--warm" : "--cool"); }
+  function divScale(v) {
+    const lo = css(v === "p" ? "--dry" : "--cool"), hi = css(v === "p" ? "--wet" : "--warm"), mid = css("--mid");
+    return d3.scaleDiverging(d3.interpolateRgbBasis([lo, mid, hi])).domain(v === "p" ? [-60, 0, 60] : [-4, 0, 4]).clamp(true);
+  }
+
+  // ---------- map ----------
+  function buildMap(topo) {
+    countries = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
+    svg = d3.select("#ei-map");
+    proj = d3.geoEqualEarth().rotate([-10, 0]).fitWidth(948, { type: "Sphere" }).translate([480, 0]);
+    const yTop = proj([0, 76])[1], yBot = proj([0, -52])[1];
+    proj.translate([480, -yTop + 4]);
+    svg.attr("viewBox", `0 0 960 ${Math.round(yBot - yTop + 8)}`);
+    path = d3.geoPath(proj);
+    svg.append("path").datum({ type: "Sphere" }).attr("d", path).attr("fill", "none").attr("stroke", "var(--line)");
+    svg.append("path").datum(d3.geoGraticule10()).attr("class", "ei-grat").attr("d", path);
+    // Which country holds each hotspot?
+    DATA.locs.forEach(L => {
+      const f = countries.find(c => d3.geoContains(c, [L.lon, L.lat]));
+      hotFeature[L.id] = f ? f.id : null;
+    });
+    const hotIds = new Set(Object.values(hotFeature));
+    svg.append("g").selectAll("path").data(countries).join("path")
+      .attr("class", d => "ei-country" + (hotIds.has(d.id) ? " hot" : ""))
+      .attr("d", path)
+      .on("click", (ev, d) => clickCountry(d, proj.invert(d3.pointer(ev, svg.node()))))
+      .append("title").text(d => d.properties.name);
+    // Niño 3.4 region (5°N–5°S, 170°W–120°W): where NOAA measures El Niño
+    const box = { type: "Polygon", coordinates: [[[-170, -5], [-170, 5], [-145, 5], [-120, 5], [-120, -5], [-145, -5], [-170, -5]]] };
+    svg.append("path").datum(box).attr("class", "ei-nino").attr("d", path);
+    const c = proj([-170, -5]);
+    svg.append("text").attr("class", "ei-ninolab").attr("x", Math.max(8, c[0])).attr("y", c[1] + 16).attr("text-anchor", "start")
+      .text("Niño 3.4: El Niño's warm water");
+    svg.append("g").attr("id", "ei-hots");
+    svg.append("g").attr("id", "ei-labels");
+  }
+
+  function clickCountry(f, lonlat) {
+    const name = f.properties.name;
+    const inside = DATA.locs.filter(L => hotFeature[L.id] === f.id);
+    if (inside.length) {
+      const best = d3.least(inside, L => d3.geoDistance([L.lon, L.lat], lonlat));
+      state.notice = inside.length > 1 ? `${name} has ${inside.length} places on this map. Showing the one closest to where you tapped.` : "";
+      select(best.id);
+    } else {
+      const best = d3.least(DATA.locs, L => d3.geoDistance([L.lon, L.lat], lonlat));
+      const km = Math.round(d3.geoDistance([best.lon, best.lat], lonlat) * 6371 / 100) * 100;
+      state.notice = `<b>${name}</b> isn't one of our El Niño hotspots. Many places, especially far from the tropical Pacific, have no reliable El Niño signal. ` +
+        `Showing the nearest hotspot, <b>${best.name}</b> (about ${km.toLocaleString()} km away).`;
+      select(best.id);
+    }
+    state.country = f.id;
+    render();
+  }
+
+  function mapScale() { const w = svg.node().clientWidth || 960; return Math.min(2.2, Math.max(1, 960 / w * 0.75)); }
+  function drawHotspots() {
+    const s = state.season, v = state.v, sc = divScale(v), k = mapScale();
+    const g = d3.select("#ei-hots");
+    const data = DATA.locs.map(L => {
+      let fill, r = 8, title;
+      if (state.mode === "exp") {
+        const e = expected(L, s, v);
+        fill = e ? css(expColorVar(v, e.dir)) : "none";
+        r = e ? 5 + 2 * e.conf : 6;
+        title = e ? `${expWord(v, e.dir)} (${CONF[e.conf]} tendency)` : "No typical effect this season";
+      } else {
+        const c = composite(L, s, v, state.cat);
+        fill = c.mean == null ? "none" : sc(forColor(L, s, v, c.mean));
+        title = c.mean == null ? "No measurements" : `Average of ${c.vals.length} ${state.cat} El Niños: ${fmtVal(L, s, v, c.mean)}`;
+      }
+      return { L, fill, r, title };
+    });
+    const sel = g.selectAll("g.ei-hot").data(data, d => d.L.id).join(enter => {
+      const a = enter.append("g").attr("class", "ei-hot").attr("tabindex", 0).attr("role", "button");
+      a.append("circle").attr("class", "hit").attr("fill", "transparent");
+      a.append("circle").attr("class", "ring");
+      a.append("circle").attr("class", "mark");
+      a.append("title");
+      a.on("click", (ev, d) => { state.notice = ""; state.country = hotFeature[d.L.id]; select(d.L.id); render(); })
+       .on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); state.notice = ""; state.country = hotFeature[d.L.id]; select(d.L.id); render(); } });
+      return a;
+    });
+    sel.attr("transform", d => `translate(${proj([d.L.lon, d.L.lat])})`)
+      .attr("aria-label", d => `${d.L.name}, ${d.L.country}: ${d.title}`);
+    sel.select(".hit").attr("r", 16 * k);
+    sel.select(".mark").attr("r", d => d.r * k).attr("fill", d => d.fill)
+      .attr("stroke", d => d.fill === "none" ? css("--ink2") : css("--bg"))
+      .attr("stroke-dasharray", d => d.fill === "none" ? "2 2" : null);
+    sel.select(".ring").attr("r", d => (d.r + 4) * k).attr("stroke-width", 2.5 * k).attr("display", d => d.L.id === state.sel ? null : "none");
+    sel.select("title").text(d => `${d.L.name}: ${d.title}`);
+    sel.filter(d => d.L.id === state.sel).raise();
+
+    const L = DATA.locs.find(l => l.id === state.sel);
+    const p = proj([L.lon, L.lat]);
+    d3.select("#ei-labels").selectAll("text").data([L]).join("text").attr("class", "ei-maplabel")
+      .attr("x", p[0] > 760 ? p[0] - 16 * k : p[0] + 16 * k).attr("y", p[1] + 4 * k).attr("text-anchor", p[0] > 760 ? "end" : "start")
+      .style("font-size", 12 * k + "px").style("stroke-width", 3 * k + "px").text(L.name);
+    svg.select(".ei-ninolab").style("font-size", 12 * k + "px");
+    svg.selectAll(".ei-country").classed("sel", d => d.id === state.country);
+  }
+
+  function drawLegend() {
+    const v = state.v, el = document.getElementById("ei-legend");
+    if (state.mode === "exp") {
+      const a = v === "p" ? [["--wet", "Usually wetter"], ["--dry", "Usually drier"]] : [["--warm", "Usually warmer"], ["--cool", "Usually cooler"]];
+      el.innerHTML = a.map(([c, t]) => `<span><span class="sw" style="background:var(${c})"></span>${t}</span>`).join("") +
+        `<span><span class="sw" style="border:1.5px dashed var(--ink2)"></span>No typical effect this season</span>` +
+        `<span>Bigger dot = more reliable</span>`;
+    } else {
+      const lo = v === "p" ? "Drier" : "Cooler", hi = v === "p" ? "Wetter" : "Warmer";
+      const ends = v === "p" ? ["−60%", "+60%"] : ["−4°F", "+4°F"];
+      const sc = divScale(v), stops = d3.range(0, 1.01, .25).map(t => sc(sc.domain()[0] + t * (sc.domain()[2] - sc.domain()[0])));
+      el.innerHTML = `<span>Average of the ${CAT_LABEL[state.cat].toLowerCase()} El Niños, ${SEASON_LABEL[state.season]}:</span>` +
+        `<span>${lo} ${ends[0]}<span class="bar" style="background:linear-gradient(90deg,${stops.join(",")})"></span>${ends[1]} ${hi}</span>`;
+    }
+  }
+
+  // ---------- panel ----------
+  function select(id) { state.sel = id; document.getElementById("ei-select").value = id; }
+
+  function confDots(c) { return `<span class="ei-dots" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= c ? "on" : ""}"></i>`).join("")}</span>`; }
+
+  function renderPanel() {
+    const L = DATA.locs.find(l => l.id === state.sel), s = state.season, v = state.v;
+    const vName = v === "p" ? "rain & snow" : "temperature";
+    const e = expected(L, s, v);
+    const other = expected(L, s, v === "p" ? "t" : "p");
+    const c = composite(L, s, v, state.cat);
+    const n = L.normal[s];
+    const normalTxt = v === "p"
+      ? `Normal ${SEASON_LABEL[s]} total: about ${(n.p / 25.4).toFixed(1)} in`
+      : `Normal ${SEASON_LABEL[s]} average: about ${Math.round(n.t * 1.8 + 32)}°F`;
+
+    let expHtml;
+    if (e) {
+      expHtml = `<div class="ei-big" style="color:var(${expColorVar(v, e.dir)})">${v === "p" ? (e.dir > 0 ? "💧" : "🏜️") : (e.dir > 0 ? "🔥" : "❄️")} ${expWord(v, e.dir)} than normal</div>
+        <div class="ei-conf">${CONF[e.conf][0].toUpperCase() + CONF[e.conf].slice(1)} tendency ${confDots(e.conf)}</div>`;
+    } else {
+      expHtml = `<div class="ei-big">— No typical effect</div><div class="ei-conf">El Niño doesn't reliably change ${vName} here in ${SEASON_LABEL[s]}.` +
+        (other ? ` (It does have a typical <b>${v === "p" ? "temperature" : "rain & snow"}</b> effect: try that button.)` : "") + `</div>`;
+    }
+
+    let obsHtml;
+    if (c.mean == null) {
+      obsHtml = `<div class="ei-big">No measurements</div>`;
+    } else {
+      const col = c.mean === 0 ? "--ink" : expColorVar(v, Math.sign(c.mean));
+      obsHtml = `<div class="ei-big" style="color:var(${col})">${fmtVal(L, s, v, c.mean)}</div>
+        <div class="ei-conf">Average of ${c.vals.length} ${state.cat} El Niño${c.vals.length > 1 ? "s" : ""} (${c.vals.map(d => yrLabel(d.e.y)).join(", ")})</div>`;
+      if (e) {
+        const hits = c.vals.filter(d => Math.sign(d.x) === e.dir).length;
+        obsHtml += `<div class="ei-verdict">${hits === c.vals.length ? "✅" : hits >= c.vals.length / 2 ? "🟡" : "❌"} Went the expected way in <b>${hits} of ${c.vals.length}</b>.</div>`;
+      }
+    }
+
+    const live = DATA.events.find(ev => ev.live);
+    let liveHtml = "";
+    if (live) {
+      const x = value(L, s, live.y, v);
+      liveHtml = x != null
+        ? `<p class="ei-note">⭐ <b>This El Niño (${yrLabel(live.y)})</b>, ${SEASON_LABEL[s]}: <b>${fmtVal(L, s, v, x)}</b> (shown as a star below).</p>`
+        : `<p class="ei-note">⭐ <b>This El Niño (${yrLabel(live.y)})</b>: no full ${SEASON_LABEL[s]} measurements yet. ${e ? `The expected pattern above is the best guess for what's coming.` : ""}</p>`;
+    }
+
+    document.getElementById("ei-panel").innerHTML = `
+      ${state.notice ? `<div class="ei-notice">${state.notice}</div>` : ""}
+      <h2>${L.name}, ${L.country}</h2>
+      <p class="ei-cell">${SEASON_LABEL[s]} · ${vName} · ${normalTxt}</p>
+      <p class="ei-note">${L.note}</p>
+      <div class="ei-cards">
+        <div class="ei-card"><h3>Expected (the typical El Niño pattern)</h3>${expHtml}</div>
+        <div class="ei-card"><h3>Measured: ${state.cat} El Niños</h3>${obsHtml}</div>
+      </div>
+      ${liveHtml}
+      <div class="ei-chart" id="ei-chart"></div>
+      <p class="ei-src">Each dot is one past El Niño. Dots right of the gray line were ${v === "p" ? "wetter" : "warmer"} than normal; left, ${v === "p" ? "drier" : "cooler"}. The thick line is the average for that strength.${e ? " The tinted side is the side El Niño usually pushes toward." : ""} Tap a dot for details.</p>
+      <details><summary>📋 Show these numbers as a table</summary><div class="ei-tablewrap">${tableHtml(L, s)}</div></details>`;
+    drawChart(L, s, v, e);
+  }
+
+  function tableHtml(L, s) {
+    const rows = DATA.events.map(ev => {
+      const t = value(L, s, ev.y, "t"), p = value(L, s, ev.y, "p");
+      return `<tr><td>${yrLabel(ev.y)}${ev.live ? " ⭐" : ""}</td><td>${CAT_LABEL[ev.cat]} (${ev.peak.toFixed(1)})</td>
+        <td>${p == null ? "—" : fmtVal(L, s, "p", p)}</td><td>${t == null ? "—" : fmtVal(L, s, "t", t)}</td></tr>`;
+    }).join("");
+    return `<table><caption class="sr-only">${L.name}, ${SEASON_LABEL[s]}, each El Niño compared with normal</caption>
+      <thead><tr><th>El Niño</th><th>Strength (ONI peak, °C)</th><th>Rain &amp; snow</th><th>Temperature</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function drawChart(L, s, v, e) {
+    const live = DATA.events.find(ev => ev.live);
+    const rows = CATS.map(cat => ({ key: cat, label: CAT_LABEL[cat], ...composite(L, s, v, cat) }));
+    const liveVal = live ? value(L, s, live.y, v) : null;
+    if (liveVal != null) rows.push({ key: "live", label: `Now ${yrLabel(live.y)}`, vals: [{ e: live, x: liveVal }], mean: null });
+    const all = rows.flatMap(r => r.vals.map(d => d.x));
+    const minExt = v === "t" ? 2 : unitText(L, s, v) === "%" ? 40 : 1;
+    const ext = Math.max(minExt, d3.max(all, Math.abs) || 0) * 1.08;
+    const W = Math.max(300, Math.min(720, document.getElementById("ei-chart").clientWidth || 640));
+    const rowH = 40, M = { l: W < 480 ? 92 : 112, r: 14, t: 24, b: 30 };
+    const H = M.t + rows.length * rowH + M.b;
+    const x = d3.scaleLinear().domain([-ext, ext]).range([M.l, W - M.r]).nice();
+    const root = d3.select("#ei-chart").append("svg").attr("viewBox", `0 0 ${W} ${H}`)
+      .attr("role", "img").attr("aria-label", `Dot chart of ${v === "p" ? "rain and snow" : "temperature"} compared with normal for each past El Niño at ${L.name}, grouped by strength. The same numbers are in the table below.`);
+    if (e) {
+      const x0 = e.dir > 0 ? x(0) : x.range()[0], x1 = e.dir > 0 ? x.range()[1] : x(0);
+      root.append("rect").attr("x", x0).attr("width", x1 - x0).attr("y", M.t - 18).attr("height", rows.length * rowH + 18)
+        .attr("fill", `var(${expColorVar(v, e.dir)}-tint)`);
+      root.append("text").attr("x", e.dir > 0 ? x1 - 4 : x0 + 4).attr("y", M.t - 6).attr("text-anchor", e.dir > 0 ? "end" : "start")
+        .style("font-weight", 700).style("fill", `var(${expColorVar(v, e.dir)})`).text(`Expected side: ${expWord(v, e.dir).toLowerCase()}`);
+    }
+    const ticks = x.ticks(W < 480 ? 4 : 6);
+    root.append("g").selectAll("line").data(ticks).join("line").attr("class", "grid")
+      .attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", M.t).attr("y2", M.t + rows.length * rowH);
+    root.append("g").selectAll("text").data(ticks).join("text").attr("x", d => x(d)).attr("y", H - 10).attr("text-anchor", "middle")
+      .text(d => (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d) + unitText(L, s, v).trim());
+    root.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", M.t - 4).attr("y2", M.t + rows.length * rowH);
+    if (!e) root.append("text").attr("x", x(0)).attr("y", M.t - 8).attr("text-anchor", "middle").text("normal");
+
+    const sc = divScale(v);
+    rows.forEach((r, i) => {
+      const cy = M.t + i * rowH + rowH / 2;
+      if (r.key === state.cat) root.append("rect").attr("class", "rowsel").attr("x", 2).attr("y", cy - rowH / 2 + 3).attr("width", W - 4).attr("height", rowH - 6).attr("rx", 6);
+      root.append("text").attr("class", "rowlab").attr("x", 8).attr("y", cy + 4).text(r.label);
+      if (!r.vals.length) { root.append("text").attr("x", x(0) + 8).attr("y", cy + 4).text("no data"); return; }
+      if (r.mean != null) root.append("line").attr("class", "mean").attr("x1", x(r.mean)).attr("x2", x(r.mean)).attr("y1", cy - 13).attr("y2", cy + 13);
+      // nudge overlapping dots up/down so every event stays visible
+      const placed = [];
+      r.vals.slice().sort((a, b) => a.x - b.x).forEach(d => {
+        const px = x(Math.max(-ext, Math.min(ext, d.x)));
+        let dy = 0; const tries = [0, -8, 8, -14, 14];
+        for (const t of tries) { if (!placed.some(p => Math.abs(p.px - px) < 11 && p.dy === t)) { dy = t; break; } }
+        placed.push({ px, dy });
+        const g = root.append("g").attr("transform", `translate(${px},${cy + dy})`);
+        const scaled = forColor(L, s, v, d.x);
+        if (r.key === "live") g.append("path").attr("d", d3.symbol(d3.symbolStar, 170)()).attr("class", "dot").attr("fill", sc(scaled));
+        else g.append("circle").attr("class", "dot").attr("r", 6).attr("fill", sc(scaled));
+        const tip = `<b>${yrLabel(d.e.y)}</b> · ${CAT_LABEL[d.e.cat].toLowerCase()} El Niño (ONI peak ${d.e.peak.toFixed(1)} °C)<br>${SEASON_LABEL[s]}: ${fmtVal(L, s, v, d.x)} vs. normal`;
+        g.append("circle").attr("class", "hit").attr("r", 13).attr("tabindex", 0)
+          .attr("aria-label", tip.replace(/<[^>]+>/g, ""))
+          .on("mouseenter focus", ev => showTip(ev, tip)).on("mouseleave blur", hideTip)
+          .on("click", ev => { ev.stopPropagation(); showTip(ev, tip); });
+      });
+    });
+  }
+
+  const tipEl = document.getElementById("ei-tip");
+  function showTip(ev, html) {
+    tipEl.innerHTML = html; tipEl.style.opacity = 1;
+    const r = ev.target.getBoundingClientRect();
+    const left = Math.min(window.innerWidth - 250, Math.max(6, r.left + r.width / 2 - 120));
+    tipEl.style.left = left + "px"; tipEl.style.top = Math.max(6, r.top - tipEl.offsetHeight - 8) + "px";
+  }
+  function hideTip() { tipEl.style.opacity = 0; }
+  document.addEventListener("click", ev => { if (!ev.target.closest(".hit")) hideTip(); });
+
+  // ---------- header + method ----------
+  function renderNow() {
+    const o = DATA.oniLatest, live = DATA.events.find(ev => ev.live);
+    const SEAS_NAME = { DJF: "Dec–Feb", JFM: "Jan–Mar", FMA: "Feb–Apr", MAM: "Mar–May", AMJ: "Apr–Jun", MJJ: "May–Jul", JJA: "Jun–Aug", JAS: "Jul–Sep", ASO: "Aug–Oct", SON: "Sep–Nov", OND: "Oct–Dec", NDJ: "Nov–Jan" };
+    const cat = o.value >= 2 ? "very strong" : o.value >= 1.5 ? "strong" : o.value >= 1 ? "moderate" : o.value >= .5 ? "weak" : null;
+    document.getElementById("ei-now").innerHTML = live && cat
+      ? `<b>🔴 Happening now:</b> a <b>${cat} El Niño</b>. NOAA's index (ONI) for ${SEAS_NAME[o.season]} ${o.year} is <b>+${o.value.toFixed(1)} °C</b>: the tropical Pacific is that much warmer than normal. Compare it with past El Niños below. ⭐ marks this one.`
+      : `NOAA's latest El Niño index (ONI) for ${SEAS_NAME[o.season]} ${o.year}: <b>${fmtSigned(o.value, 1)} °C</b>. El Niño starts at +0.5 °C.`;
+    const counts = CATS.map(c => `${CAT_LABEL[c].toLowerCase()}: ${eventsIn(c).map(e => yrLabel(e.y)).join(", ")}`).join("; ");
+    document.getElementById("ei-method").innerHTML = `
+      <p><b>Expected pattern.</b> The "usually wetter/drier/warmer/cooler" labels and how reliable they are come from NOAA's global El Niño impact maps (NOAA Climate.gov; NOAA Climate Prediction Center, after Ropelewski &amp; Halpert, 1987) and from regional weather services (Australia's Bureau of Meteorology, the Japan Meteorological Agency, the India Meteorological Department). They are tendencies, not guarantees.</p>
+      <p><b>Which years were El Niños, and how strong.</b> From NOAA CPC's <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php" target="_blank" rel="noopener">Oceanic Niño Index (ONI)</a>. An El Niño is at least 5 overlapping 3-month periods at +0.5 °C or more. Strength is the highest ONI value: weak 0.5–0.9, moderate 1.0–1.4, strong 1.5–1.9, very strong 2.0+. Since 1950: ${counts}.</p>
+      <p><b>What actually happened.</b> Real monthly measurements for the 0.5° grid square nearest each city: temperature from NOAA's GHCN-CAMS dataset (Fan &amp; van den Dool, 2008) and rain &amp; snow (as melted water) from NOAA's PREC/L dataset (Chen et al., 2002), both built from weather-station records and served by <a href="https://psl.noaa.gov/" target="_blank" rel="noopener">NOAA PSL</a>.</p>
+      <p><b>"Normal."</b> For each place and season, we drew a trend line through the ${DATA.neutralYears.length} years since 1950 that had <b>neither</b> El Niño nor La Niña. Using a trend line takes out most of the long-term warming from climate change, so a 1957 El Niño and a 2023 El Niño are compared fairly. Rain &amp; snow is shown as a percent of normal, except in places and seasons that are normally dry (under about 3 inches for the season), where a percent would be misleading, so we show inches.</p>
+      <p>Map: Natural Earth country outlines (via world-atlas). Data last updated ${DATA.built}.</p>`;
+  }
+
+  // ---------- controls ----------
+  function bindChips(attr, key) {
+    document.querySelectorAll(`[data-${attr}]`).forEach(b => b.addEventListener("click", () => {
+      state[key] = b.dataset[attr];
+      document.querySelectorAll(`[data-${attr}]`).forEach(o => o.setAttribute("aria-pressed", o === b));
+      render();
+    }));
+  }
+  bindChips("season", "season"); bindChips("cat", "cat"); bindChips("var", "v"); bindChips("mode", "mode");
+
+  function render() {
+    if (!DATA || !svg) return;
+    drawHotspots(); drawLegend(); renderPanel();
+    reportHeight();
+  }
+  function reportHeight() {
+    try { window.parent.postMessage({ type: "ei-height", h: document.documentElement.scrollHeight }, "*"); } catch (e) {}
+  }
+  new ResizeObserver(reportHeight).observe(document.body);
+  let lastW = 0;
+  window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - lastW) > 40) { lastW = window.innerWidth; render(); } });
+
+  Promise.all([d3.json("enso-impacts-data.json"), d3.json("countries-110m.json")]).then(([data, topo]) => {
+    DATA = data;
+    const sel = document.getElementById("ei-select");
+    const byCountry = d3.groups(DATA.locs, L => L.country).sort((a, b) => a[0].localeCompare(b[0]));
+    sel.innerHTML = byCountry.map(([c, ls]) => `<optgroup label="${c}">${ls.map(L => `<option value="${L.id}">${L.name}</option>`).join("")}</optgroup>`).join("");
+    sel.addEventListener("change", () => { state.notice = ""; state.country = hotFeature[sel.value]; select(sel.value); render(); });
+    buildMap(topo);
+    state.country = hotFeature[state.sel];
+    select(state.sel);
+    renderNow();
+    render();
+  }).catch(err => {
+    document.getElementById("ei-panel").innerHTML = `<p class="ei-err">Sorry, the map data didn't load (${err.message}). Try refreshing the page.</p>`;
+  });
+})();
+</script>
+</body>
+</html>
