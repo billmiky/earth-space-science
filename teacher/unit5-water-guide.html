@@ -168,13 +168,15 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
 <link rel="stylesheet" href="section-tracker.css">
 <script src="section-tracker.js?v=2" defer></script>
 <link rel="stylesheet" href="guide-editor.css">
-<script src="guide-editor.js?v=2" defer></script>
+<link rel="stylesheet" href="field-trips.css">
+<script src="guide-editor.js?v=3" defer></script>
 <script>(function(){try{var t=localStorage.getItem("ess-teacher-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body data-topic="water">
 <nav class="bar" aria-label="Days">
   <div class="wrap" id="chips">
     <a class="chip" data-phase="overview" href="#overview"><i></i>Before you teach</a>
+    <a class="chip" data-phase="field" href="#field-trips"><i></i>🥾 Field trips</a>
     <a class="chip" data-phase="engage" href="#day-1"><i></i>Day 1</a>
     <a class="chip" data-phase="explore" href="#day-2"><i></i>Day 2</a>
     <a class="chip" data-phase="explain" href="#day-3"><i></i>Day 3</a>
@@ -360,6 +362,107 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
   </section>
 
   <div class="pager"><span></span><a class="next" href="#day-1"><small>Start</small>Day 1 · Engage →</a></div>
+</div>
+
+<!-- ===================== FIELD TRIPS ===================== -->
+<div class="view" id="field-trips" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Optional · Field trips</div>
+    <h2>Field trips for this 5E</h2>
+    <p class="q">Humidity, dew point and where the water goes.</p>
+    <div class="tags"><span class="tag">Prospect Park is 2 blocks away</span><span class="tag">45-min periods · 90-min lab days</span><span class="tag">Real data, collected by students</span></div>
+  </header>
+  <section class="block">
+    <p>None of these replace a day in the guide. Each trip is matched to the day it supports, so you can run it as that day's activity, use a lab day, or add it as an extra. Every trip has students <b>collect real data</b> or real evidence that feeds the packet.</p>
+    <div class="ft-formats">
+  <div class="card"><div class="lbl">🌳 45-minute park trip</div><b>One regular period</b>About 25 minutes on site at the Prospect Park spot nearest your entrance. Uses the normal schedule; send the write-up home.</div>
+  <div class="card"><div class="lbl">🥾 90-minute lab day</div><b>One lab session</b>Deeper Prospect Park sites (Lookout Hill, the Ravine, the watercourse), Brooklyn Botanic Garden, the Gowanus, or a tight Green-Wood visit.</div>
+  <div class="card"><div class="lbl">🚇 Half or full day</div><b>Subway trips</b>Museums, Central Park bedrock, the waterfront. Needs full trip paperwork and coverage for your other classes.</div>
+</div>
+    <p class="ft-noprint"><a class="ft-planner-link" href="field-trips.html">Open the full Field Trip Planner →</a> All units, Green-Wood field sheet, permission and safety checklist.</p>
+    <ul class="ft-toc"><li><a href="#ft-pp-weather">🌳 Park Weather Station: Wind, Humidity, Pressure<small>45 min</small></a></li><li><a href="#ft-pp-water">🌳 Where Does the Rain Go? Infiltration and the Park Watercourse<small>90-min lab day · or 45-min infiltration-only version</small></a></li><li><a href="#ft-gowanus">🚇 Gowanus Canal: Tides, Sewers and Sandy<small>90-min lab day (walk from the park's west side) · or half day</small></a></li></ul>
+  </section>
+  <section class="block">
+<article class="ft-trip" data-kind="pp" id="ft-pp-weather">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 5 Wind · Unit 5 Water</span></div>
+<h3>Park Weather Station: Wind, Humidity, Pressure</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow (open) vs. a sheltered spot: the Ravine or the lee side of a hill/tree line</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<div class="ft-slot"><b>When in this 5E:</b> Run it with a humidity focus on <b>Day 3 (Air Masses, Local and Global)</b>: dew point and relative humidity, with your own readings.</div>
+<p class="ft-why">Students take the same observations that go into a <b>station model</b>: temperature, dew point, pressure, wind speed and direction, and cloud cover. They take them in two places 200 m apart and see how much trees and hills change the wind. Back in class they compare their station model with the official NWS observation from Central Park (KNYC) at the same hour.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear per group: thermometer, sling psychrometer (or a digital hygrometer), handheld anemometer if you have one, a strip of flagging tape on a stick, compass (phone), phone barometer app.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Open site first.</p></div></li>
+<li><div class="t">9–20</div><div><h4>Open site</h4><p>Record temp, wet- and dry-bulb (→ dew point and relative humidity with the ESRT charts), pressure (mb), wind speed, direction (where it comes <b>from</b>), and cloud cover in eighths.</p></div></li>
+<li><div class="t">20–31</div><div><h4>Sheltered site</h4><p>Same observations. Look for storm damage: snapped limbs, uprooted trees, which side they fell toward.</p></div></li>
+<li><div class="t">31–36</div><div><h4>Station model</h4><p>Each group draws one station model for each site.</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">41–45</div><div><h4>Compare to NWS</h4><p>Pull up KNYC/KLGA hourly observations (forecast.weather.gov/data/obhistory/KNYC.html). How close were you? Why might the wind differ?</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Two full sets of observations (open vs. sheltered)</li><li>Two station models</li><li>Difference from the NWS observation at the same hour</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Wind tends to peak midafternoon; pressure changes are clearest on a day a front is passing (check the NWS forecast discussion).</li><li>Wind Day 8 (station models) or Water Day 3 (air masses) are good fits.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Explain why the wind was weaker in the sheltered spot, and how that idea might become a solution for wind damage (windbreaks, tree planting) with one tradeoff.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NWS New York observations (forecast.weather.gov/data/obhistory/KNYC.html)</li><li>NYS ESS Reference Tables: Dew Point and Relative Humidity charts</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-water">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 90-min lab day · or 45-min infiltration-only version</span><span class="ft-badge">Unit 5 Water · Unit 5 Flooding · Unit 6 Land Use</span></div>
+<h3>Where Does the Rain Go? Infiltration and the Park Watercourse</h3>
+<p class="ft-where"><b>Where:</b> Prospect Park watercourse: the Pools → Ambergill Falls → Binnen Falls → Lullwater → the Lake; plus lawn, path and woodland test spots</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<div class="ft-slot"><b>When in this 5E:</b> Pairs with <b>Day 6 (Precipitation in a Changing Climate)</b>: heavier rain, and where it goes.</div>
+<p class="ft-why">Students time how fast water soaks into lawn, woodland mulch and compacted ground, which is real infiltration data. Then they follow the park's watercourse down to <b>Brooklyn's only lake</b>. The surprise: the "stream" is fed by a <b>city water pipe</b>, not a spring, because glacial sand drains so fast. It's a designed watershed, which makes it a good model for flood-control design.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Nearest lawn + path.</p></div></li>
+<li><div class="t">9–30</div><div><h4>Infiltration tests</h4><p>As in the long version, three surfaces, two trials.</p></div></li>
+<li><div class="t">30–36</div><div><h4>Storm drain hunt</h4><p>Map where runoff from the paved drive goes.</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">41–45</div><div><h4>Exit slip</h4></div></li>
+</ol>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Gear per group: a metal can or 15 cm PVC ring with both ends open, a 500 mL bottle of water, a timer, a ruler.</p></div></li>
+<li><div class="t">5–15</div><div><h4>Walk to the Pools</h4><p>Near Park West / the Long Meadow's west edge.</p></div></li>
+<li><div class="t">15–35</div><div><h4>Infiltration tests</h4><p>Push the ring 2 cm into the ground, pour in 500 mL, and time until it's gone. Test lawn, woodland mulch, the compacted edge of a path, and a bare dirt spot. Run 2 trials each.</p></div></li>
+<li><div class="t">35–60</div><div><h4>Follow the water</h4><p>Walk downstream: the Pools → Ambergill Falls → Binnen Falls → the Lullwater. At each stop: where would rain falling here end up? Look for storm drains and catch basins on the paved drives.</p></div></li>
+<li><div class="t">60–70</div><div><h4>The Lake</h4><p>The Lake is the low point (the outwash plain). It collects runoff from paths and drives. Is it tidal? (No: fresh water, not connected to the harbor.)</p></div></li>
+<li><div class="t">70–80</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">80–90</div><div><h4>Graph</h4><p>Infiltration rate (mL/min) by surface; exit slip.</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Infiltration time and rate for each surface (2 trials)</li><li>Map of where rain on 3 surfaces ends up</li><li>Claim: which surface makes flooding worse, with evidence</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>The watercourse's source is a city supply pipe at Fallkill Falls (Prospect Park Alliance).</li><li>Do not let students touch or wade in the Lake: summer harmful algal blooms happen; check NYS DEC HABs notices.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Your street is mostly asphalt. Use your infiltration rates to explain why Hurricane Ida's 2021 rain flooded basement apartments, and pick a design that would help.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Prospect Park Alliance, "Explore Prospect Park's Waterways" (city-supply-fed watercourse; Brooklyn's only lake)</li><li>Student-collected data</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-gowanus">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ 90-min lab day (walk from the park's west side) · or half day</span><span class="ft-badge">Unit 5 Flooding · Unit 5 Water · Unit 6 Land Use</span></div>
+<h3>Gowanus Canal: Tides, Sewers and Sandy</h3>
+<p class="ft-where"><b>Where:</b> Gowanus Canal, from the Union St / Carroll St bridges to the 3rd St bridge and the Gowanus Canal Conservancy's sites</p>
+<p class="ft-travel"><b>Getting there:</b> Walk west from Park Slope (about 15–20 min from Prospect Park West), or F/G to Carroll St or 4 Av–9 St, R to Union St.</p>
+<div class="ft-slot"><b>When in this 5E:</b> Optional: what extreme rain does to a city sewer system.</div>
+<p class="ft-why">The Gowanus is a <b>tidal</b> canal built on a former salt marsh, and its water rises and falls with the harbor. During <b>Sandy</b> (Oct 29, 2012) the surge flooded the surrounding streets. Hard rain overloads the combined sewers and dumps sewage into the canal (<b>combined sewer overflow</b>). Students mark the water level against a bulkhead, compare it with NOAA's tide prediction for The Battery, and look at the new flood-resilient design along the rezoned waterfront. It's the Flooding 5E in a place they can walk to.</p>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Pull up today's tide prediction for The Battery (NOAA station 8518750). Will the water be rising or falling while we're there?</p></div></li>
+<li><div class="t">5–25</div><div><h4>Walk</h4><p>To the Union St or Carroll St bridge.</p></div></li>
+<li><div class="t">25–40</div><div><h4>Tide watch</h4><p>Mark the waterline on a bulkhead or piling with a photo + a reference object; repeat at the end. Rising or falling? Matches NOAA?</p></div></li>
+<li><div class="t">40–55</div><div><h4>Sewers and runoff</h4><p>Find a CSO outfall pipe (marked with a sign) and the green infrastructure (bioswales/rain gardens) on nearby streets. What happens here in a 2-inch rain?</p></div></li>
+<li><div class="t">55–65</div><div><h4>Flood design</h4><p>Look at newer buildings: raised ground floors, flood walls, open space at the water's edge. Which criteria do they meet? Tradeoffs?</p></div></li>
+<li><div class="t">65–70</div><div><h4>Second tide mark</h4></div></li>
+<li><div class="t">70–85</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">85–90</div><div><h4>Exit slip</h4><p><i>Sandy's surge plus a high tide flooded this area. Name two things that made the water that high.</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Water level change (cm) between two times; NOAA prediction for the same times</li><li>Map of CSO outfalls and green infrastructure you found</li><li>One flood solution observed: criteria met, tradeoff</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>No contact with canal water (it's a Superfund site).</li><li>The Battery is ~4 km away, so tide timing will differ by minutes. Fine for the comparison.</li><li>Gowanus Canal Conservancy (gowanuscanalconservancy.org) runs school programs; ask about a guided visit.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Sandy's storm tide at The Battery reached 14.06 ft above mean lower low water, a record. Use spring tides and surge to explain how both added up.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NOAA Tides &amp; Currents, The Battery, NY (8518750)</li><li>NHC Tropical Cyclone Report: Hurricane Sandy (AL182012): 14.06 ft MLLW at The Battery</li><li>NYC DEP, Combined Sewer Overflows</li></ul></div>
+</article>
+  </section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Before you teach</a><a class="next" href="#day-1"><small>Start</small>Day 1 →</a></div>
 </div>
 
 <!-- ===================== DAY 1 ===================== -->
@@ -1205,14 +1308,14 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
   var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
   var ids = views.map(function(v){return v.id});
   function show(){
-    var id = (location.hash || '').slice(1);
-    if (ids.indexOf(id) === -1) id = 'overview';
+    var id = (location.hash || '').slice(1), ftTarget = null;
+    if (ids.indexOf(id) === -1) { var ftEl = id && document.getElementById(id); var ftHost = ftEl && ftEl.closest ? ftEl.closest('.view') : null; if (ftHost) { ftTarget = ftEl; id = ftHost.id; } else id = 'overview'; }
     views.forEach(function(v){ v.hidden = v.id !== id; });
     chips.forEach(function(c){
       if (c.getAttribute('href') === '#' + id) { c.setAttribute('aria-current','page'); var r=c.parentNode; r.scrollLeft = c.offsetLeft - (r.clientWidth - c.offsetWidth)/2; }
       else c.removeAttribute('aria-current');
     });
-    window.scrollTo({top:0,left:0,behavior:'instant'});
+    if (ftTarget) ftTarget.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:'instant'});
   }
   window.addEventListener('hashchange', show);
   show();

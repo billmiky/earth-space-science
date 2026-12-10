@@ -102,7 +102,7 @@ export function sanitizeGuideEdits(guide, raw) {
 
   if (raw.notes && typeof raw.notes === "object") {
     for (const viewId of Object.keys(raw.notes)) {
-      if (!/^(?:overview|day-\d{1,2})$/.test(viewId)) continue;
+      if (!/^(?:overview|field-trips|day-\d{1,2})$/.test(viewId)) continue;
       const rec = raw.notes[viewId];
       if (!rec || typeof rec !== "object") continue;
       const ts = Number(rec.updatedAt);

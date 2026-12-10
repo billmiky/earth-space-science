@@ -1,0 +1,41 @@
+/* Field trips: shared styles for the "Field trips" view in each 5E/3E guide and for field-trips.html.
+   Uses the guide color variables (--surface, --line, --moss, …) so light and dark modes both work. */
+[data-phase="field"]{--ph:var(--moss)}
+.ft-lead{font-size:18px;max-width:60ch}
+.ft-formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 6px}
+.ft-formats .card b{font-family:var(--f-display);font-size:17px;display:block;margin-bottom:2px}
+.ft-trip{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--ft,var(--moss));border-radius:12px;padding:16px;margin:18px 0;min-width:0;scroll-margin-top:calc(70px + env(safe-area-inset-top,0px))}
+.ft-trip[data-kind="pp"]{--ft:var(--moss)}
+.ft-trip[data-kind="gw"]{--ft:var(--dusk)}
+.ft-trip[data-kind="sub"]{--ft:var(--ocean)}
+.ft-trip .sched li::before{border-color:var(--ft)}
+.ft-trip .t{color:var(--ft)}
+.ft-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ft-badge{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.ft-badge.k{background:var(--ft);color:#fff}
+:root[data-theme="dark"] .ft-badge.k{color:#0E1518}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ft-badge.k{color:#0E1518}}
+.ft-trip h3{font-size:clamp(21px,4.4vw,26px);font-weight:800;margin:2px 0 8px}
+.ft-trip h4.ft-sub{font-family:var(--f-body);font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px}
+.ft-where,.ft-travel{font-size:15px;color:var(--muted);margin:0 0 4px}
+.ft-where b,.ft-travel b{color:var(--ink)}
+.ft-slot{background:var(--tint);border-left:4px solid var(--ft,var(--moss));border-radius:6px;padding:9px 12px;margin:10px 0;font-size:16px}
+.ft-why{margin-top:10px}
+.ft-trip .key{margin-top:10px}
+.ft-trip .scroll table{font-size:14px}
+.ft-src{font-size:13px;color:var(--muted);margin-top:10px}
+.ft-src ul{margin:4px 0 0;padding-left:18px}
+.ft-itin{padding-left:20px}
+.ft-toc{list-style:none;padding:0;display:grid;gap:6px}
+.ft-toc a{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.ft-toc small{color:var(--muted);margin-left:auto;text-align:right}
+.ft-planner-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--moss);color:#fff;text-decoration:none;font-weight:700}
+:root[data-theme="dark"] .ft-planner-link{color:#0E1518}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ft-planner-link{color:#0E1518}}
+@media print{
+  .bar,.pager,.ft-noprint{display:none!important}
+  .view[hidden]{display:block!important}
+  .ft-trip{break-inside:avoid-page;border:1px solid #999}
+  details.key{display:block}
+  details.key>.keybody{display:block}
+}

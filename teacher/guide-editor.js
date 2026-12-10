@@ -190,7 +190,7 @@
     }
     if (raw.notes && typeof raw.notes === "object") {
       Object.keys(raw.notes).forEach(function (viewId) {
-        if (!/^(?:overview|day-\d{1,2})$/.test(viewId)) return;
+        if (!/^(?:overview|field-trips|day-\d{1,2})$/.test(viewId)) return;
         var rec = raw.notes[viewId];
         if (!rec || typeof rec !== "object") return;
         var ts = Number(rec.updatedAt) || 0;
@@ -267,7 +267,7 @@
 
     var storageKey = STORAGE_PREFIX + file;
     var views = Array.prototype.slice.call(document.querySelectorAll(".view[id]")).filter(function (v) {
-      return /^(?:overview|day-\d{1,2})$/.test(v.id);
+      return /^(?:overview|field-trips|day-\d{1,2})$/.test(v.id);
     });
     var main = document.querySelector("main.wrap") || document.querySelector("main");
     var chips = document.getElementById("chips");
@@ -413,6 +413,7 @@
     // 5. Personal "My Notes" per view (Overview + each Day)
     function viewLabel(viewId) {
       if (viewId === "overview") return "Overview";
+      if (viewId === "field-trips") return "Field trips";
       return "Day " + viewId.replace("day-", "");
     }
 
