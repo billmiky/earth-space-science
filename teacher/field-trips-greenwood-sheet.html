@@ -7,78 +7,144 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Green-Wood Glaciers · Student Field Sheet</title>
 <style>
-  :root{--ink:#15212A;--muted:#55646B;--line:#9AA7AC}
+  :root{--ink:#15212A;--muted:#4D5D65;--line:#94A3A9;--tint:#EEF3F2;--accent:#5A4A8C}
   *{box-sizing:border-box}
-  body{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);max-width:780px;margin:0 auto;padding:16px;font-size:15px;line-height:1.45;background:#fff}
-  h1{font-size:24px;margin:0 0 2px} h2{font-size:17px;margin:18px 0 6px;border-bottom:2px solid var(--ink);padding-bottom:2px}
-  .sub{color:var(--muted);margin:0 0 8px}
-  .row{display:flex;gap:16px;flex-wrap:wrap} .row>div{flex:1 1 200px}
-  .line{border-bottom:1px solid var(--line);height:26px}
-  .box{border:1px solid var(--line);border-radius:6px;min-height:150px;margin:6px 0}
+  body{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);max-width:790px;margin:0 auto;padding:16px;font-size:14.5px;line-height:1.42;background:#fff}
+  h1{font-size:23px;margin:0 0 2px;letter-spacing:-.01em}
+  h2{font-size:15.5px;margin:15px 0 6px;border-bottom:2px solid var(--ink);padding-bottom:2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  h2 span{font-size:12.5px;font-weight:600;color:var(--muted)}
+  p{margin:4px 0 6px}
+  .sub{color:var(--muted);margin:0 0 8px;font-size:13.5px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .row>div{flex:1 1 170px}
+  .line{border-bottom:1px solid var(--line);height:23px}
+  .box{border:1px solid var(--line);border-radius:6px;min-height:118px;margin:6px 0;padding:6px 8px}
+  .gridbox{border:1px solid var(--line);border-radius:6px;height:132px;margin:6px 0;position:relative;
+    background-image:linear-gradient(to right,#E2E8E6 1px,transparent 1px),linear-gradient(to bottom,#E2E8E6 1px,transparent 1px);
+    background-size:28px 22px}
+  .gridlabels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:-2px}
   .scroll{overflow-x:auto}
-  table{border-collapse:collapse;width:100%;min-width:480px}
-  th,td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top;height:30px}
-  th{background:#EEF2F1}
-  .tip{font-size:13px;color:var(--muted)}
-  .noprint{margin:10px 0;display:flex;gap:10px;flex-wrap:wrap}
-  .noprint a,.noprint button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-  @media print{.noprint{display:none} body{padding:0;font-size:13px} h2{break-after:avoid} .page2{break-before:page}}
+  table{border-collapse:collapse;width:100%;min-width:480px;margin:4px 0 6px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top;height:26px}
+  th{background:var(--tint);font-weight:700}
+  .keybox{background:var(--tint);border-left:3px solid var(--accent);border-radius:4px;padding:6px 9px;font-size:12.8px;margin:5px 0 7px}
+  .keybox b{color:var(--ink)}
+  .tip{font-size:12.5px;color:var(--muted)}
+  .checks{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:4px 0;font-size:13px}
+  .checks li::before{content:"☐ ";font-weight:700}
+  .noprint{margin:8px 0 12px;display:flex;gap:10px;flex-wrap:wrap}
+  .noprint a,.noprint button{min-height:42px;padding:7px 14px;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+  @media print{
+    .noprint{display:none}
+    body{padding:0;font-size:12.5px;line-height:1.35}
+    h1{font-size:19px}
+    h2{font-size:14px;margin:11px 0 4px;break-after:avoid}
+    .line{height:20px}
+    .box{min-height:100px}
+    .gridbox{height:118px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    th,.keybox{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .page2{break-before:page}
+  }
 </style>
 </head>
 <body>
-<div class="noprint"><button type="button" onclick="window.print()">🖨 Print this sheet</button><a href="field-trips.html#green-wood">← Back to the Field Trip Planner</a></div>
+<div class="noprint">
+  <button type="button" onclick="window.print()">🖨 Print this 2-page sheet</button>
+  <a href="field-trips.html#ft-gw-glacier">← Back to Green-Wood Glaciers</a>
+</div>
 
-<h1>Green-Wood Glaciers: Field Sheet</h1>
-<p class="sub">Unit 4 · Full-day trip · Was Battle Hill made by an ice sheet? · Route: Main Gate → kettle ponds → headstones → erratics → Battle Hill → Prospect Park West gate</p>
-<div class="row"><div>Name <div class="line"></div></div><div>Group roles (navigator · recorder · observer) <div class="line"></div></div><div>Date / weather <div class="line"></div></div></div>
+<h1>Green-Wood Glaciers: Ice-Age Detective Sheet</h1>
+<p class="sub">Unit 4 · Full-day field lab · Mystery: <i>Brooklyn has no bedrock at the surface — so what built a 216-ft hill with crater-like ponds and far-traveled boulders?</i></p>
+<div class="row">
+  <div>Name <div class="line"></div></div>
+  <div>Group roles (navigator/altimeter · recorder · rock scout) <div class="line"></div></div>
+  <div>Date / weather <div class="line"></div></div>
+</div>
 
-<h2>Before we go: my prediction</h2>
-<p>About 20,000 years ago a sheet of ice covered most of New York. If Battle Hill is a pile of material the ice dropped at its edge (a <b>terminal moraine</b>), what should we see? List two things.</p>
-<div class="line"></div><div class="line"></div>
+<h2>Before we go: test two hypotheses <span>at school</span></h2>
+<p>About 20,000 years ago, the Laurentide Ice Sheet reached Brooklyn. If Green-Wood's hills are a <b>terminal moraine</b> (dumped by ice) rather than hills carved by a river, what <b>two clues</b> should we find in the ponds, rocks, or shape of the land?</p>
+<div class="line"></div>
+<div class="line"></div>
 
-<h2>Station 1 · Main Gate (9:30)</h2>
-<div class="row"><div>Elevation (ft): reading 1 <div class="line"></div></div><div>reading 2 <div class="line"></div></div><div>average <div class="line"></div></div></div>
-<p class="tip">Use your phone's compass/altimeter app. Take two readings and average them.</p>
+<h2>Station 1 · Main Gate &amp; the Missing Kettle Pond <span>9:30 · 5th Ave &amp; 25th St</span></h2>
+<div class="row">
+  <div>Main Gate elevation (ft): reading 1 <div class="line"></div></div>
+  <div>reading 2 <div class="line"></div></div>
+  <div>average <div class="line"></div></div>
+</div>
+<p class="tip">Take 2 phone altimeter readings and average them. Look at the glacial boulders ringing <i>Offering</i> in the Main Gate meadow, and note that the 1911 Historic Chapel sits on a filled-in fifth glacial pond (Arbor Water).</p>
 
+<h2>Station 2 · Sylvan Water &amp; Valley Water: Ice-Age Ponds, 21st-Century Flood Defense <span>9:55</span></h2>
+<div class="row">
+  <div>Pond observed <div class="line"></div></div>
+  <div>Natural stream flowing in / out? <div class="line"></div></div>
+  <div>Rim vs. water elevation (ft) <div class="line"></div></div>
+</div>
+<p><b>Draw kettle-pond formation in 3 steps:</b> (1) buried ice block in glacial sediment → (2) ice melts → (3) closed pond hollow.</p>
+<div class="box" style="min-height:92px"></div>
+<p><b>2024 Climate Twist:</b> Green-Wood retrofitted Sylvan Water with a smart valve that lowers the pond before big storms (part of a 51-million-gallon/yr system). Why does a <i>closed Ice Age hollow</i> work so well to stop modern neighborhood flooding?</p>
+<div class="line"></div>
 
-<h2>Station 2 · Kettle pond: Sylvan Water or Valley Water (9:45)</h2>
-<div class="row"><div>Pond name <div class="line"></div></div><div>Stream flowing in? (yes / no) <div class="line"></div></div><div>Stream flowing out? (yes / no) <div class="line"></div></div></div>
-<p>How could a closed hollow form in the middle of a pile of sediment? Draw it in 3 steps: buried ice block → ice melts → pond.</p>
-<div class="box" style="min-height:120px"></div>
-
+<h2>Station 3 · Knob-and-Kettle Transect: Elevation Profile <span>10:50–12:00 &amp; 1:30</span></h2>
+<p class="tip">Log elevation at each station and every ~3 min along the central drives (Dell/Crescent Water → hills → Battle Hill → PPW gate). Plot the points below to see hummocky <b>knob-and-kettle</b> moraine relief.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Stop</th><th>1. Main Gate</th><th>2. Pond rim</th><th>3. Pond edge</th><th>4. Mid-hill</th><th>5. Hollow</th><th>6. Battle Hill</th><th>7. Slope down</th><th>8. PPW Gate</th></tr></thead>
+  <tbody><tr><td><b>Elev (ft)</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+</table></div>
+<div class="gridbox" aria-label="Elevation profile graph grid"></div>
+<div class="gridlabels"><span>West · Main Gate (5th Ave)</span><span>Label: kettles · knobs · Battle Hill (~216 ft)</span><span>East · PPW Gate (20th St)</span></div>
 
 <div class="page2"></div>
-<h2>Station 3 · Headstone weathering (11:15)</h2>
-<p>Score how readable each carved date and name is: 5 = sharp edges, 1 = unreadable. Aim for 10 marble and 10 granite stones.</p>
+
+<h2>Station 3B · Erratic Provenance Detective &amp; the Till Mystery <span>10:50–12:00</span></h2>
+<div class="keybox">
+  <b>Quick NYC Erratic ID Key</b> (natural boulders only — <b>never</b> carved headstones or monuments; look, don't touch!):
+  <b>Manhattan Schist</b> = dark gray, flaky/sparkly mica layers (Manhattan/Bronx) ·
+  <b>Palisades Diabase</b> = very dark gray-black, dense, fine-grained (NJ ridge across Hudson) ·
+  <b>Granite / Gneiss</b> = speckled pink/white/black crystals or light-dark bands (Hudson Highlands / Bronx, 20–50+ mi N) ·
+  <b>Red Sandstone</b> = reddish-brown sandy layers (Newark Basin, NJ/NY).
+</div>
 <div class="scroll"><table>
-  <thead><tr><th>Year carved</th><th>Stone (marble / granite / brownstone)</th><th>Legibility 1–5</th><th>Year carved</th><th>Stone</th><th>Legibility 1–5</th></tr></thead>
-  <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  <thead><tr><th>#</th><th>Size (fist / desk / car)</th><th>Shape (angular / rounded)</th><th>Color &amp; texture (crystals, layers, sparkle)</th><th>Rock type &amp; likely origin (N/NW)</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>4</td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
 </table></div>
-
-
-<h2>Station 4 · Erratic hunt (12:40, walking toward Battle Hill)</h2>
-<p class="tip">Natural boulders only, never carved stones or monuments. Look, don't touch fragile stones.</p>
-<div class="scroll"><table>
-  <thead><tr><th>#</th><th>Size (fist / desk / car)</th><th>Shape (angular / rounded)</th><th>Color and texture</th><th>Rock type guess</th></tr></thead>
-  <tbody><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td></tr></tbody>
-</table></div>
-<p>Do the boulders match each other? Is there any solid bedrock showing? What does that tell you?</p>
-<div class="line"></div><div class="line"></div>
-
-
-<h2>Station 5 · Battle Hill summit (1:10)</h2>
-<div class="row"><div>Elevation (ft) <div class="line"></div></div><div>Height above the gate (ft) <div class="line"></div></div></div>
-<p>Face southwest toward the harbor. Which direction does the land get flatter? <span class="tip">(Use a compass direction.)</span></p>
+<p><b>The Gravedigger Clue:</b> Green-Wood gravediggers must pass a 40-day hand-digging test because one grave hits clay, sand, gravel, and car-sized boulders jumbled together. Does <b>ice</b> or <b>flowing water</b> dump unsorted sediment like that? Explain.</p>
 <div class="line"></div>
-<p><b>Sketch a cross-section</b> from north to south. Label: <i>ice sheet · moraine (Battle Hill) · outwash plain · ocean</i>. Add a dashed line for where sea level was 20,000 years ago (about 120 m / 400 ft lower than today).</p>
-<div class="box"></div>
+<div class="line"></div>
 
-<h2>Claim · Evidence · Reasoning</h2>
-<p><b>Claim:</b> Battle Hill <i>is / is not</i> a glacial moraine.</p>
-<p><b>Evidence</b> (at least two of your own measurements or observations):</p>
-<div class="line"></div><div class="line"></div><div class="line"></div>
-<p><b>Reasoning:</b> How does your evidence connect to how ice sheets move, melt and drop sediment? What made the ice sheet melt back? <span class="tip">(Think about Earth's orbit and tilt.)</span></p>
-<div class="line"></div><div class="line"></div><div class="line"></div>
-<p class="tip">Be respectful: Green-Wood is an active cemetery. Stay on drives and paths, don't sit on or touch monuments, no rubbings, and go quiet near any funeral.</p>
+<h2>Station 4 · Battle Hill Summit (~216 ft): Reconstructing the Ice Wall <span>12:45</span></h2>
+<div class="row">
+  <div>Summit elevation (ft) <div class="line"></div></div>
+  <div>Height above Main Gate (ft) <div class="line"></div></div>
+  <div>Direction land flattens out (compass) <div class="line"></div></div>
+</div>
+<p><b>360° Horizon Check</b> (from Minerva facing the Statue of Liberty): Look <b>N/NW</b> (where 1,000+ ft of ice towered over Manhattan), <b>SW</b> across the Narrows (the same Harbor Hill Moraine continues onto Staten Island's Todt Hill), and <b>S/SE</b> (flat South Brooklyn outwash plain). <b>Sketch a North → South cross-section</b> and check off every label:</p>
+<ul class="checks">
+  <li>Laurentide Ice Sheet (N)</li>
+  <li>Terminal moraine (Battle Hill, 216 ft)</li>
+  <li>Kettle pond hollow</li>
+  <li>Outwash plain (S)</li>
+  <li>Modern sea level (0 ft)</li>
+  <li>Ice-Age sea level (−120 m / −400 ft)</li>
+  <li>Coastline 75–100 mi SE</li>
+</ul>
+<div class="box" style="min-height:138px"></div>
+
+<h2>Station 5 · Unit 4 Claim · Evidence · Reasoning <span>1:40 Consensus Circle</span></h2>
+<p><b>Claim:</b> Green-Wood's Battle Hill and ponds <i>were / were not</i> built at the edge of the Laurentide Ice Sheet.</p>
+<p><b>Evidence</b> (cite at least <b>three</b> specific observations or measurements from Stations 1–4 — topography, kettle ponds, erratics/till, or outwash view):</p>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+<p><b>Reasoning (connect to Unit 4):</b> How did the ice sheet build these landforms — and what shifts in <b>Earth's orbit/tilt (Milankovitch)</b> plus <b>climate feedbacks</b> melted it back? If today's Greenland &amp; Antarctic ice sheets keep melting, what happens to the harbor you saw from Battle Hill?</p>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+<p class="tip"><b>Respect Green-Wood:</b> Active cemetery. Stay on paved drives and paths; never sit on, climb, or touch monuments; no rubbings; go silent and give way near any funeral. Pack out all lunch trash.</p>
 </body>
 </html>

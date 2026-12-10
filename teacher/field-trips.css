@@ -40,3 +40,9 @@
   details.key>.keybody{display:block}
 }
 .ft-trip[data-kind="walk"]{--ft:var(--ochre)}
+.ft-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ft-fbtn{font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:38px}
+.ft-fbtn[aria-pressed="true"]{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+:root[data-theme="dark"] .ft-fbtn[aria-pressed="true"]{color:#0E1518}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ft-fbtn[aria-pressed="true"]{color:#0E1518}}
+
