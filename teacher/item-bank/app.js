@@ -68,6 +68,14 @@
   }
   const cmp = (a, b) => { const x = sortKey(a), y = sortKey(b); for (let k = 0; k < x.length; k++) if (x[k] !== y[k]) return x[k] - y[k]; return 0; };
 
+  // Link to the textbook section (or chapter) for this question's topic + standard.
+  function bookLink(i, cls) {
+    if (!i.book) return null;
+    const ch = topicBy[i.book.page];
+    const where = [ch ? ch.title : "", i.book.section].filter(Boolean).join(": ");
+    return el("a", { className: cls, href: i.book.url, target: "_blank", rel: "noopener",
+                     textContent: "📖 Textbook", title: `Open in the textbook: ${where}` });
+  }
   function renderList() {
     const list = items.filter(matches).sort(cmp);
     $("count").textContent = `${list.length} question${list.length === 1 ? "" : "s"}`;
@@ -90,7 +98,8 @@
         el("label", { className: "add" }, box, "Add"),
         el("div", { className: "what" }, el("div", { className: "desc", textContent: i.desc || "(no description)" }),
           el("div", { className: "muted", textContent: `${label(i)}${i.set ? " · " + i.set : ""}` }), tags),
-        el("div", { className: "side" }, view, i.fmt === "MC" && i.key ? el("span", { className: "muted", textContent: `key ${i.key}` }) : null));
+        el("div", { className: "side" }, view, bookLink(i, "book mini"),
+          i.fmt === "MC" && i.key ? el("span", { className: "muted", textContent: `key ${i.key}` }) : null));
     }));
   }
   function onFilter() {
@@ -213,8 +222,14 @@
     const sec = el("section", { className: "qprev" });
     if (!printing) {
       const t = topicBy[i.topic];
-      sec.append(el("p", { className: "muted qmeta", textContent:
-        `${num ? `Question ${num} · ` : ""}${label(i)} · ${i.pes.join(", ")} · ${skillBy[i.sep] || i.sep} · ${t ? t.title : ""}` }));
+      const meta = el("p", { className: "muted qmeta", textContent:
+        `${num ? `Question ${num} · ` : ""}${label(i)} · ${i.pes.join(", ")} · ${skillBy[i.sep] || i.sep} · ${t ? t.title : ""}` });
+      const b = bookLink(i, "book");
+      if (b) {
+        b.textContent = `📖 ${b.title.replace("Open in the textbook: ", "")}`;
+        meta.append(" · ", b);
+      }
+      sec.append(meta);
     }
     const mode = printing ? "print" : "view";
     for (const [f, q] of e.earlier) sec.append(piece(i, f, `From earlier in this set (exam Q${q}).`, mode));
