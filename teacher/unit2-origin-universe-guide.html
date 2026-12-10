@@ -207,13 +207,15 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
 <link rel="stylesheet" href="section-tracker.css">
 <script src="section-tracker.js?v=3" defer></script>
 <link rel="stylesheet" href="guide-editor.css">
-<script src="guide-editor.js?v=2" defer></script>
+<link rel="stylesheet" href="field-trips.css">
+<script src="guide-editor.js?v=3" defer></script>
 <script>(function(){try{var t=localStorage.getItem("ess-teacher-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body data-topic="origin-universe">
 <nav class="bar" aria-label="Days">
   <div class="wrap" id="chips">
     <a class="chip" data-phase="overview" href="#overview"><i></i>Before you teach</a>
+    <a class="chip" data-phase="field" href="#field-trips"><i></i>🥾 Field trips</a>
     <a class="chip" data-phase="engage" href="#day-1"><i></i>Day 1</a>
     <a class="chip" data-phase="explore" href="#day-2"><i></i>Day 2</a>
     <a class="chip" data-phase="explore" href="#day-3"><i></i>Day 3</a>
@@ -435,6 +437,87 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
   </section>
 
   <div class="pager"><span></span><a class="next" href="#day-1"><small>Start</small>Day 1 · Engage →</a></div>
+</div>
+
+<!-- ===================== FIELD TRIPS ===================== -->
+<div class="view" id="field-trips" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Optional · Field trips</div>
+    <h2>Field trips for this 5E</h2>
+    <p class="q">Waves you can hear, and 13.8 billion years you can walk.</p>
+    <div class="tags"><span class="tag">Prospect Park is 2 blocks away</span><span class="tag">45-min periods · 90-min lab days</span><span class="tag">Real data, collected by students</span></div>
+  </header>
+  <section class="block">
+    <p>None of these replace a day in the guide. Each trip is matched to the day it supports, so you can run it as that day's activity, use a lab day, or add it as an extra. Every trip has students <b>collect real data</b> or real evidence that feeds the packet.</p>
+    <div class="ft-formats">
+  <div class="card"><div class="lbl">🌳 45-minute park trip</div><b>One regular period</b>About 25 minutes on site at the Prospect Park spot nearest your entrance. Uses the normal schedule; send the write-up home.</div>
+  <div class="card"><div class="lbl">🥾 90-minute lab day</div><b>One lab session</b>Deeper Prospect Park sites (Lookout Hill, the Ravine, the watercourse), Brooklyn Botanic Garden, the Gowanus, or a tight Green-Wood visit.</div>
+  <div class="card"><div class="lbl">🚇 Half or full day</div><b>Subway trips</b>Museums, Central Park bedrock, the waterfront. Needs full trip paperwork and coverage for your other classes.</div>
+</div>
+    <p class="ft-noprint"><a class="ft-planner-link" href="field-trips.html">Open the full Field Trip Planner →</a> All units, Green-Wood field sheet, permission and safety checklist.</p>
+    <ul class="ft-toc"><li><a href="#ft-pp-doppler">🌳 Hearing the Doppler Shift<small>45 min</small></a></li><li><a href="#ft-pp-deeptime">🌳 Deep-Time Walk: 4.5 Billion Years in 454 Meters<small>45 min</small></a></li><li><a href="#ft-amnh-space">🚇 AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites<small>Half day (subway)</small></a></li></ul>
+  </section>
+  <section class="block">
+<article class="ft-trip" data-kind="pp" id="ft-pp-doppler">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 2 Origin of the Universe</span></div>
+<h3>Hearing the Doppler Shift</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow loop path (wide, flat, car-free sections) or a quiet park drive</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<div class="ft-slot"><b>When in this 5E:</b> Fits <b>Days 2–3 (Sound Waves; Pitch, Piano &amp; Moving Galaxies)</b>: real Doppler data before the light models.</div>
+<p class="ft-why">A speaker playing a steady tone moves past the class. Students hear and measure the pitch rise as it comes toward them and drop as it moves away. That is the same shift astronomers see in light from galaxies (redshift). Using a phone app, students record actual frequencies, so they have their own data to compare with Models 1–3 in the packet.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: a Bluetooth speaker playing a steady 1,000 Hz tone, phones with the free <b>phyphox</b> app (Audio Spectrum or Doppler experiment), a bike or scooter rider if your school allows it (or a fast walker/jogger).</p></div></li>
+<li><div class="t">4–9</div><div><h4>Set up</h4><p>Line students up 2 m off the path. Mark a 30 m run with cones.</p></div></li>
+<li><div class="t">9–28</div><div><h4>Runs</h4><p>The mover passes at walking speed, then at jogging speed. Recorders note the frequency before, at and after passing. Rotate who records.</p></div></li>
+<li><div class="t">28–35</div><div><h4>Compare</h4><p>Higher speed → bigger shift? Toward = higher frequency, away = lower. Connect: light from receding galaxies is shifted to <b>red</b> (longer wavelength).</p></div></li>
+<li><div class="t">35–40</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">40–45</div><div><h4>Exit slip</h4><p><i>A galaxy's light is shifted toward red. Is it moving toward or away from us? How do you know from today?</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Frequency approaching, passing, receding (Hz) for 2 speeds</li><li>Shift size for each speed</li><li>Claim: how shift relates to speed</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Keep the mover on the path and students off it; pick an off-peak, car-free time.</li><li>Expected size: at 3 m/s (jog) the shift is about ±1% (~9 Hz on 1,000 Hz), since sound travels about 343 m/s. Faster movers make it easier to hear.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Your data showed a bigger shift for a faster mover. What does Hubble's observation, that farther galaxies are more redshifted, tell us?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>phyphox (RWTH Aachen University), phyphox.org</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-deeptime">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 2 Coevolution · Unit 2 Origin of the Universe</span></div>
+<h3>Deep-Time Walk: 4.5 Billion Years in 454 Meters</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow path, Prospect Park</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<div class="ft-slot"><b>When in this 5E:</b> Use the 1,380 m cosmic version for <b>Day 6 (Running the Universe Backward)</b>.</div>
+<p class="ft-why">At <b>1 m = 10 million years</b>, Earth's history is 454 m of lawn. Students walk most of it with no visible life beyond microbes. Animals show up in the last 54 m, and all of human history fits in the last few centimeters. This makes the coevolution question "Why did it take so long?" physical. For the Origin of the Universe 5E, keep walking: the Big Bang is 1,380 m back, about the length of the Long Meadow. If you can't fit that, use 1 m = 20 million years.</p>
+<p class="ft-where"><b>Numbers:</b> Scale 1 m = 10 million years. Measure back from a "TODAY" flag.</p><div class="scroll"><table><thead><tr><th>Event</th><th>Age</th><th>Distance from TODAY</th></tr></thead><tbody><tr><td>Big Bang (Origin 5E only)</td><td>13.8 billion yr</td><td>1,380 m</td></tr><tr><td>Sun and Earth form</td><td>4.54 billion yr</td><td>454 m</td></tr><tr><td>Oldest mineral grains (zircons)</td><td>4.4 billion yr</td><td>440 m</td></tr><tr><td>Oldest widely accepted fossils (stromatolites)</td><td>~3.5 billion yr</td><td>350 m</td></tr><tr><td>Great Oxidation Event: O₂ builds up in air</td><td>~2.4 billion yr</td><td>240 m</td></tr><tr><td>Snowball Earth glaciations</td><td>~720–635 million yr</td><td>72–64 m</td></tr><tr><td>Cambrian explosion of animals</td><td>538 million yr</td><td>53.8 m</td></tr><tr><td>First land plants</td><td>~470 million yr</td><td>47 m</td></tr><tr><td>End-Permian extinction (largest)</td><td>252 million yr</td><td>25.2 m</td></tr><tr><td>End-Cretaceous extinction (dinosaurs)</td><td>66 million yr</td><td>6.6 m</td></tr><tr><td>Ice sheet reaches Brooklyn (Harbor Hill moraine)</td><td>~20,000 yr</td><td>2 mm</td></tr><tr><td>Homo sapiens</td><td>~300,000 yr</td><td>3 cm</td></tr></tbody></table></div>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Each pair gets one event card (table) and a flag.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk to the meadow</h4><p>Plant the TODAY flag at the end nearest your entrance. Pairs guess where their event goes.</p></div></li>
+<li><div class="t">9–30</div><div><h4>Walk back in time</h4><p>Use a 50 m tape (or paces, 1 pace ≈ 0.75 m) and walk to 454 m, planting flags as you pass each event. Stop at 240 m: <i>For the 210 m we just walked, the only life was microbes. What were they doing to the air?</i></p></div></li>
+<li><div class="t">30–36</div><div><h4>Look forward</h4><p>Stand at 454 m and look back at the flags. Most of them are crowded in the last 54 m.</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4><p>Pick up flags.</p></div></li>
+<li><div class="t">41–45</div><div><h4>Exit slip</h4><p><i>Oxygen-making life appeared long before animals. Use the distances to explain the delay.</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Your guess vs. the real distance for your event</li><li>The fraction of the walk with only microbial life</li><li>One sentence: what had to change in the atmosphere first</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Pre-measure with a phone map: if the meadow from your entrance is shorter than 454 m, use 1 m = 20 million years (227 m).</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Coevolution: name one way life changed Earth, and one way Earth changed life, using two flags.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>International Commission on Stratigraphy, International Chronostratigraphic Chart (v2024)</li><li>NASA, Age of the Universe (WMAP/Planck): 13.8 billion years</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-amnh-space">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Half day (subway)</span><span class="ft-badge">Unit 1 · Unit 2 Origin of the Universe · Unit 2 Asteroid Orbits</span></div>
+<h3>AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites</h3>
+<p class="ft-where"><b>Where:</b> American Museum of Natural History, Central Park West at 79th St (Rose Center for Earth and Space, Hall of the Universe, Arthur Ross Hall of Meteorites)</p>
+<p class="ft-travel"><b>Getting there:</b> B or C to 81 St–Museum of Natural History; or 2/3 to 72 St / 1 to 79 St and walk. About 45–60 min each way from the Prospect Park area (B/Q at Prospect Park/7 Av, 2/3 at Grand Army Plaza).</p>
+<div class="ft-slot"><b>When in this 5E:</b> The Cosmic Pathway and Big Bang exhibits match <b>Days 6–7</b>.</div>
+<p class="ft-why">The <b>Cosmic Pathway</b> is a ramp that walks 13 billion years of cosmic history, with all of human history in the width of a hair at the end. <b>Scales of the Universe</b> compares sizes from galaxies to atoms. The <b>Willamette Meteorite</b> (15.5 tons, iron) and the 34-ton Cape York meteorite <b>Ahnighito</b> are real asteroid fragments students can touch or stand next to. The Hayden Planetarium space show is an optional add-on.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Before: assign each group one hall and 3 "find and photograph" targets tied to the packet (e.g., a redshifted spectrum; an iron meteorite's crystal pattern; where the Sun is on the Cosmic Pathway).</li><li>On site (~2 hrs): Cosmic Pathway → Scales of the Universe → Hall of the Universe (Willamette) → Hall of Meteorites. Optional: Hayden space show.</li><li>After: each group teaches its 3 finds in a 2-minute gallery share.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>3 photos + captions linking each exhibit to a packet idea</li><li>One number per hall (age, distance, mass) with the exhibit as the source</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>NYC school groups get free general admission on weekdays (the free offer currently also covers some ticketed exhibitions). Book through AMNH Central Reservations, 212-769-5200 (Mon–Fri, 9–5); payment or a purchase order is due 2 weeks before. Space shows cost extra. Confirm current terms when you call.</li><li>Check the museum's Temporary Hall Closures page the week before.</li><li>Travel after 9:30 a.m. to avoid rush hour; ask your school about student OMNY cards / trip passes.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>On the Cosmic Pathway, how far in did you walk before Earth formed? Use it to explain why the Big Bang can't be observed directly.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>AMNH, Field Trips for School and Camp Groups (amnh.org/plan-your-visit/field-trips)</li></ul></div>
+</article>
+  </section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Before you teach</a><a class="next" href="#day-1"><small>Start</small>Day 1 →</a></div>
 </div>
 
 <!-- ===================== DAY 1 ===================== -->
@@ -1475,15 +1558,15 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
   }
 
   function show(){
-    var id = (location.hash || '').slice(1);
-    if (ids.indexOf(id) === -1) id = 'overview';
+    var id = (location.hash || '').slice(1), ftTarget = null;
+    if (ids.indexOf(id) === -1) { var ftEl = id && document.getElementById(id); var ftHost = ftEl && ftEl.closest ? ftEl.closest('.view') : null; if (ftHost) { ftTarget = ftEl; id = ftHost.id; } else id = 'overview'; }
     views.forEach(function(v){ v.hidden = v.id !== id; });
     chips.forEach(function(c){
       if (c.getAttribute('href') === '#' + id) { c.setAttribute('aria-current','page'); var r=c.parentNode; r.scrollLeft = c.offsetLeft - (r.clientWidth - c.offsetWidth)/2; }
       else c.removeAttribute('aria-current');
     });
     syncToggle();
-    window.scrollTo({top:0,left:0,behavior:'instant'});
+    if (ftTarget) ftTarget.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:'instant'});
   }
   window.addEventListener('hashchange', show);
   show();

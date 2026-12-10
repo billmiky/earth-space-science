@@ -168,13 +168,15 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
 <link rel="stylesheet" href="section-tracker.css">
 <script src="section-tracker.js?v=2" defer></script>
 <link rel="stylesheet" href="guide-editor.css">
-<script src="guide-editor.js?v=2" defer></script>
+<link rel="stylesheet" href="field-trips.css">
+<script src="guide-editor.js?v=3" defer></script>
 <script>(function(){try{var t=localStorage.getItem("ess-teacher-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body data-topic="asteroid-orbits">
 <nav class="bar" aria-label="Days">
   <div class="wrap" id="chips">
     <a class="chip" data-phase="overview" href="#overview"><i></i>Before you teach</a>
+    <a class="chip" data-phase="field" href="#field-trips"><i></i>🥾 Field trips</a>
     <a class="chip" data-phase="engage" href="#day-1"><i></i>Day 1</a>
     <a class="chip" data-phase="explore" href="#day-2"><i></i>Day 2</a>
     <a class="chip" data-phase="explore" href="#day-3"><i></i>Day 3</a>
@@ -338,6 +340,97 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
   </section>
 
   <div class="pager"><span></span><a class="next" href="#day-1"><small>Start</small>Day 1 · Engage →</a></div>
+</div>
+
+<!-- ===================== FIELD TRIPS ===================== -->
+<div class="view" id="field-trips" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Optional · Field trips</div>
+    <h2>Field trips for this 5E</h2>
+    <p class="q">Orbits too big to see, built at a scale you can walk.</p>
+    <div class="tags"><span class="tag">Prospect Park is 2 blocks away</span><span class="tag">45-min periods · 90-min lab days</span><span class="tag">Real data, collected by students</span></div>
+  </header>
+  <section class="block">
+    <p>None of these replace a day in the guide. Each trip is matched to the day it supports, so you can run it as that day's activity, use a lab day, or add it as an extra. Every trip has students <b>collect real data</b> or real evidence that feeds the packet.</p>
+    <div class="ft-formats">
+  <div class="card"><div class="lbl">🌳 45-minute park trip</div><b>One regular period</b>About 25 minutes on site at the Prospect Park spot nearest your entrance. Uses the normal schedule; send the write-up home.</div>
+  <div class="card"><div class="lbl">🥾 90-minute lab day</div><b>One lab session</b>Deeper Prospect Park sites (Lookout Hill, the Ravine, the watercourse), Brooklyn Botanic Garden, the Gowanus, or a tight Green-Wood visit.</div>
+  <div class="card"><div class="lbl">🚇 Half or full day</div><b>Subway trips</b>Museums, Central Park bedrock, the waterfront. Needs full trip paperwork and coverage for your other classes.</div>
+</div>
+    <p class="ft-noprint"><a class="ft-planner-link" href="field-trips.html">Open the full Field Trip Planner →</a> All units, Green-Wood field sheet, permission and safety checklist.</p>
+    <ul class="ft-toc"><li><a href="#ft-pp-orbits">🌳 Walking Apophis's Orbit: Kepler on the Lawn<small>90-min lab day</small></a></li><li><a href="#ft-pp-solar">🌳 A Solar System on the Long Meadow<small>45 min · or 90-min lab day</small></a></li><li><a href="#ft-amnh-space">🚇 AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites<small>Half day (subway)</small></a></li></ul>
+  </section>
+  <section class="block">
+<article class="ft-trip" data-kind="pp" id="ft-pp-orbits">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 90-min lab day</span><span class="ft-badge">Unit 2 Asteroid Orbits</span></div>
+<h3>Walking Apophis's Orbit: Kepler on the Lawn</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow or the Nethermead, Prospect Park</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<div class="ft-slot"><b>When in this 5E:</b> The lab-day version of <b>Day 2 (Orbit Shapes and Equal Sweeps)</b>; revisit the crossing on <b>Day 6 (Will Apophis Hit Earth?)</b>.</div>
+<p class="ft-why">Students build a <b>to-scale ellipse</b> of asteroid Apophis's orbit with two stakes and a rope, then lay Earth's nearly circular orbit on top of it. They see where the two orbits cross, and why that is where a close pass can happen. Walking the orbit at a steady beat shows Kepler's 2nd law: the asteroid moves faster near the Sun.</p>
+<p class="ft-where"><b>Numbers:</b> Scale 1 AU = 21.5 m (Sun = 20 cm ball). Apophis orbit before its April 2029 close pass (JPL Small-Body Database).</p><div class="scroll"><table><thead><tr><th>Quantity</th><th>Real</th><th>Scaled</th></tr></thead><tbody><tr><td>Earth's orbit radius</td><td>1.00 AU</td><td>21.5 m (draw a circle with a rope tied to the Sun stake)</td></tr><tr><td>Apophis semi-major axis a</td><td>0.922 AU</td><td>19.8 m</td></tr><tr><td>Apophis eccentricity e</td><td>0.191</td><td>—</td></tr><tr><td>Distance between foci 2c = 2ae</td><td>0.35 AU</td><td>7.6 m (Sun stake at one focus)</td></tr><tr><td>String for the ellipse (tied to both stakes) = 2a</td><td>1.84 AU</td><td>39.7 m</td></tr><tr><td>Perihelion · aphelion</td><td>0.746 · 1.099 AU</td><td>16.0 m · 23.6 m</td></tr></tbody></table></div>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Groups of four: two stake holders, one rope walker, one recorder. Gear: 2 tent stakes, a 40 m cord, 50 m tape, sidewalk chalk or 20 small flags, a 20 cm ball.</p></div></li>
+<li><div class="t">5–15</div><div><h4>Walk to the meadow</h4><p>Find a flat patch at least 50 m across.</p></div></li>
+<li><div class="t">15–35</div><div><h4>Draw Earth's orbit</h4><p>Tie a 21.5 m cord to the Sun stake and walk a circle, dropping a flag every 10 paces. Ask: <i>How round is Earth's orbit, really?</i> (e = 0.017: it is very nearly a circle.)</p></div></li>
+<li><div class="t">35–55</div><div><h4>Draw Apophis's orbit</h4><p>Put the second stake 7.6 m from the Sun stake. Tie a 39.7 m cord between them and keep it taut while walking around: that traces the ellipse. Flag it in another color. Mark perihelion and aphelion.</p></div></li>
+<li><div class="t">55–70</div><div><h4>Equal areas, equal times</h4><p>One student walks Apophis's ellipse while the class claps a steady beat. Rule: sweep the same "slice" of lawn each beat. They must speed up near the Sun and slow down far away. Mark where the two orbits cross.</p></div></li>
+<li><div class="t">70–80</div><div><h4>Walk back</h4><p>Collect stakes and flags.</p></div></li>
+<li><div class="t">80–90</div><div><h4>Debrief</h4><p><i>Apophis crosses Earth's orbit twice. Why doesn't that mean it will hit us?</i> (Both bodies have to be at the crossing at the same time.)</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Measured perihelion and aphelion distances (m) → convert back to AU</li><li>Sketch of both orbits with the crossing points</li><li>Estimated eccentricity e = c ÷ a from your own stakes</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Have students practice the two-pins-and-string trick on a desk with a pencil first.</li><li>Cord: cheap mason's line works. Pre-mark 21.5 m and 39.7 m with tape.</li><li>Chalk only on paths; on lawn use flags and pull them all.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Use your lawn orbit to explain why astronomers need many observations of an asteroid's position before they can predict 2029.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>JPL Small-Body Database, 99942 Apophis (ssd.jpl.nasa.gov)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-solar">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min · or 90-min lab day</span><span class="ft-badge">Unit 1 · Unit 2 Asteroid Orbits</span></div>
+<h3>A Solar System on the Long Meadow</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow, Prospect Park (about a mile of open lawn)</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<div class="ft-slot"><b>When in this 5E:</b> A 45-minute hook for <b>Day 1 (Asteroids in the Solar System)</b>: where the belt is, and how empty it is.</div>
+<p class="ft-why">Students pace out the solar system at one true scale. With the Sun as a 20 cm (8 in) ball, Earth is a 1.8 mm grain 21.5 m away and Neptune is 647 m away, which still fits on the Long Meadow. Most students have never seen how empty space is. The 45-minute version goes out to Jupiter; the 90-minute version goes to Neptune.</p>
+<p class="ft-where"><b>Numbers:</b> Scale 1 : 7 billion (Sun = 20 cm ball). Distances from the Sun; one adult pace ≈ 0.75 m.</p><div class="scroll"><table><thead><tr><th>Object</th><th>Real distance (AU)</th><th>Scaled distance</th><th>Scaled size</th></tr></thead><tbody><tr><td>Sun</td><td>—</td><td>0 m</td><td>20 cm ball</td></tr><tr><td>Mercury</td><td>0.39</td><td>8.3 m (~11 paces)</td><td>0.7 mm</td></tr><tr><td>Venus</td><td>0.72</td><td>15.5 m (~21 paces)</td><td>1.7 mm</td></tr><tr><td>Earth (Moon 5.5 cm away)</td><td>1.00</td><td>21.5 m (~29 paces)</td><td>1.8 mm</td></tr><tr><td>Mars</td><td>1.52</td><td>32.8 m (~44 paces)</td><td>1.0 mm</td></tr><tr><td>Main asteroid belt</td><td>2.2–3.2</td><td>47–69 m</td><td>dust</td></tr><tr><td>Jupiter</td><td>5.20</td><td>112 m (~150 paces)</td><td>20 mm (grape)</td></tr><tr><td>Saturn</td><td>9.58</td><td>206 m</td><td>17 mm</td></tr><tr><td>Uranus</td><td>19.2</td><td>413 m</td><td>7 mm</td></tr><tr><td>Neptune</td><td>30.1</td><td>647 m</td><td>7 mm</td></tr><tr><td>Proxima Centauri (nearest star)</td><td>268,000</td><td>≈ 5,800 km — about as far as London</td><td>—</td></tr></tbody></table></div>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Line up with the field sheet, a 20 cm ball (the Sun), and a bag of labeled planet beads/peppercorns on index cards.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk to the Long Meadow</h4><p>Set the Sun at one end of the meadow. Ask: <i>How far away do you think Earth goes?</i> Students write a guess in paces.</p></div></li>
+<li><div class="t">9–30</div><div><h4>Pace it out</h4><p>Pairs carry one planet each and stop at their distance (table). Each pair records its guess vs. the real distance. At Earth, hold the Moon card 5.5 cm away.</p></div></li>
+<li><div class="t">30–35</div><div><h4>Look back</h4><p>From Jupiter, look back at the Sun ball. Ask: <i>Could you see Earth from here? What fills the space between?</i></p></div></li>
+<li><div class="t">35–40</div><div><h4>Walk back</h4><p>On the way, each student names one surprise.</p></div></li>
+<li><div class="t">40–45</div><div><h4>Exit slip</h4><p>In class: <i>Why do asteroids rarely hit each other, even in the asteroid belt?</i></p></div></li>
+</ol>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Same as above, plus a 50 m tape.</p></div></li>
+<li><div class="t">5–15</div><div><h4>Walk</h4><p>Set up at the north end of the Long Meadow.</p></div></li>
+<li><div class="t">15–45</div><div><h4>Inner solar system + Jupiter</h4><p>As in the 45-minute version.</p></div></li>
+<li><div class="t">45–70</div><div><h4>Outer planets</h4><p>Small groups jog out to Saturn, Uranus and Neptune with a tape and phones. Groups text a photo back to the Sun. They estimate how long light takes to cross each gap (Sun to Earth is about 8.3 minutes).</p></div></li>
+<li><div class="t">70–80</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">80–90</div><div><h4>Debrief</h4><p>Scale question: at this scale, where is the nearest star?</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Your guess vs. scaled distance for each planet</li><li>Ratio: Neptune distance ÷ Earth distance (≈ 30)</li><li>One sketch of the Sun ball as seen from Jupiter</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Use real planet sizes (NASA Planetary Fact Sheet). A peppercorn is close for Earth (1.8 mm).</li><li>Pick a weekday morning when the meadow is open, and avoid dog off-leash hours (before 9 a.m.).</li><li>Assign an adult to the far end in the 90-minute version; everyone stays in sight lines.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Kepler's laws describe orbits we can't see from one place. Which part of today's model did you <b>have</b> to trust numbers for?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NASA Planetary Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-amnh-space">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Half day (subway)</span><span class="ft-badge">Unit 1 · Unit 2 Origin of the Universe · Unit 2 Asteroid Orbits</span></div>
+<h3>AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites</h3>
+<p class="ft-where"><b>Where:</b> American Museum of Natural History, Central Park West at 79th St (Rose Center for Earth and Space, Hall of the Universe, Arthur Ross Hall of Meteorites)</p>
+<p class="ft-travel"><b>Getting there:</b> B or C to 81 St–Museum of Natural History; or 2/3 to 72 St / 1 to 79 St and walk. About 45–60 min each way from the Prospect Park area (B/Q at Prospect Park/7 Av, 2/3 at Grand Army Plaza).</p>
+<div class="ft-slot"><b>When in this 5E:</b> The Willamette and Ahnighito meteorites make <b>Day 7 (Deflecting Asteroids)</b> concrete.</div>
+<p class="ft-why">The <b>Cosmic Pathway</b> is a ramp that walks 13 billion years of cosmic history, with all of human history in the width of a hair at the end. <b>Scales of the Universe</b> compares sizes from galaxies to atoms. The <b>Willamette Meteorite</b> (15.5 tons, iron) and the 34-ton Cape York meteorite <b>Ahnighito</b> are real asteroid fragments students can touch or stand next to. The Hayden Planetarium space show is an optional add-on.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Before: assign each group one hall and 3 "find and photograph" targets tied to the packet (e.g., a redshifted spectrum; an iron meteorite's crystal pattern; where the Sun is on the Cosmic Pathway).</li><li>On site (~2 hrs): Cosmic Pathway → Scales of the Universe → Hall of the Universe (Willamette) → Hall of Meteorites. Optional: Hayden space show.</li><li>After: each group teaches its 3 finds in a 2-minute gallery share.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>3 photos + captions linking each exhibit to a packet idea</li><li>One number per hall (age, distance, mass) with the exhibit as the source</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>NYC school groups get free general admission on weekdays (the free offer currently also covers some ticketed exhibitions). Book through AMNH Central Reservations, 212-769-5200 (Mon–Fri, 9–5); payment or a purchase order is due 2 weeks before. Space shows cost extra. Confirm current terms when you call.</li><li>Check the museum's Temporary Hall Closures page the week before.</li><li>Travel after 9:30 a.m. to avoid rush hour; ask your school about student OMNY cards / trip passes.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>On the Cosmic Pathway, how far in did you walk before Earth formed? Use it to explain why the Big Bang can't be observed directly.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>AMNH, Field Trips for School and Camp Groups (amnh.org/plan-your-visit/field-trips)</li></ul></div>
+</article>
+  </section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Before you teach</a><a class="next" href="#day-1"><small>Start</small>Day 1 →</a></div>
 </div>
 
 <!-- ===================== DAY 1 ===================== -->
@@ -1117,14 +1210,14 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
   var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
   var ids = views.map(function(v){return v.id});
   function show(){
-    var id = (location.hash || '').slice(1);
-    if (ids.indexOf(id) === -1) id = 'overview';
+    var id = (location.hash || '').slice(1), ftTarget = null;
+    if (ids.indexOf(id) === -1) { var ftEl = id && document.getElementById(id); var ftHost = ftEl && ftEl.closest ? ftEl.closest('.view') : null; if (ftHost) { ftTarget = ftEl; id = ftHost.id; } else id = 'overview'; }
     views.forEach(function(v){ v.hidden = v.id !== id; });
     chips.forEach(function(c){
       if (c.getAttribute('href') === '#' + id) { c.setAttribute('aria-current','page'); var r=c.parentNode; r.scrollLeft = c.offsetLeft - (r.clientWidth - c.offsetWidth)/2; }
       else c.removeAttribute('aria-current');
     });
-    window.scrollTo({top:0,left:0,behavior:'instant'});
+    if (ftTarget) ftTarget.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:'instant'});
   }
   window.addEventListener('hashchange', show);
   show();

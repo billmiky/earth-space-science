@@ -168,13 +168,15 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
 <link rel="stylesheet" href="section-tracker.css">
 <script src="section-tracker.js?v=2" defer></script>
 <link rel="stylesheet" href="guide-editor.css">
-<script src="guide-editor.js?v=2" defer></script>
+<link rel="stylesheet" href="field-trips.css">
+<script src="guide-editor.js?v=3" defer></script>
 <script>(function(){try{var t=localStorage.getItem("ess-teacher-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body data-topic="land-use">
 <nav class="bar" aria-label="Days">
   <div class="wrap" id="chips">
     <a class="chip" data-phase="overview" href="#overview"><i></i>Before you teach</a>
+    <a class="chip" data-phase="field" href="#field-trips"><i></i>🥾 Field trips</a>
     <a class="chip" data-phase="engage" href="#day-1"><i></i>Day 1</a>
     <a class="chip" data-phase="explore" href="#day-2"><i></i>Day 2</a>
     <a class="chip" data-phase="explore" href="#day-3"><i></i>Day 3</a>
@@ -383,6 +385,108 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
   </section>
 
   <div class="pager"><span></span><a class="next" href="#day-1"><small>Start</small>Day 1 · Engage →</a></div>
+</div>
+
+<!-- ===================== FIELD TRIPS ===================== -->
+<div class="view" id="field-trips" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Optional · Field trips</div>
+    <h2>Field trips for this 5E</h2>
+    <p class="q">Collect your own heat-island data a block from school.</p>
+    <div class="tags"><span class="tag">Prospect Park is 2 blocks away</span><span class="tag">45-min periods · 90-min lab days</span><span class="tag">Real data, collected by students</span></div>
+  </header>
+  <section class="block">
+    <p>None of these replace a day in the guide. Each trip is matched to the day it supports, so you can run it as that day's activity, use a lab day, or add it as an extra. Every trip has students <b>collect real data</b> or real evidence that feeds the packet.</p>
+    <div class="ft-formats">
+  <div class="card"><div class="lbl">🌳 45-minute park trip</div><b>One regular period</b>About 25 minutes on site at the Prospect Park spot nearest your entrance. Uses the normal schedule; send the write-up home.</div>
+  <div class="card"><div class="lbl">🥾 90-minute lab day</div><b>One lab session</b>Deeper Prospect Park sites (Lookout Hill, the Ravine, the watercourse), Brooklyn Botanic Garden, the Gowanus, or a tight Green-Wood visit.</div>
+  <div class="card"><div class="lbl">🚇 Half or full day</div><b>Subway trips</b>Museums, Central Park bedrock, the waterfront. Needs full trip paperwork and coverage for your other classes.</div>
+</div>
+    <p class="ft-noprint"><a class="ft-planner-link" href="field-trips.html">Open the full Field Trip Planner →</a> All units, Green-Wood field sheet, permission and safety checklist.</p>
+    <ul class="ft-toc"><li><a href="#ft-pp-heat">🌳 Surface Temperature Survey: Park vs. Pavement<small>45 min</small></a></li><li><a href="#ft-bbg">🚇 Brooklyn Botanic Garden: A Green Roof Up Close<small>90-min lab day (walk; next to Prospect Park)</small></a></li><li><a href="#ft-pp-bio">🌳 BioBlitz: Brooklyn's Last Forest vs. the Lawn<small>45 min · or 90-min lab day</small></a></li><li><a href="#ft-freshkills">🚇 Freshkills Park: From Landfill to Park<small>Full day (subway + ferry + bus)</small></a></li></ul>
+  </section>
+  <section class="block">
+<article class="ft-trip" data-kind="pp" id="ft-pp-heat">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 6 Land Use · Unit 4 Climate Feedbacks</span></div>
+<h3>Surface Temperature Survey: Park vs. Pavement</h3>
+<p class="ft-where"><b>Where:</b> Your nearest park entrance and the street outside it: asphalt, concrete, lawn in sun, lawn in shade, under tree canopy, and the Lake if it's close</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<div class="ft-slot"><b>When in this 5E:</b> <b>Day 2 (Land Use and Heat in NYC: Collecting Data)</b>, done outside with your own thermometers.</div>
+<p class="ft-why">Students collect a real data set of surface and air temperatures across land covers. For <b>Land Use</b> (Day 2: Land Use and Heat in NYC: Collecting Data) this is their own version of the heat-island data. For <b>Climate Feedbacks</b> (Day 6: Ice and Radiation) it tests the packet's claim that dark surfaces absorb more sunlight than light ones, which is the albedo idea behind the ice-albedo loop.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: 1 IR thermometer per group (cheap ones work), 1 air thermometer, phones for photos, white and black paper squares.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Assign each group 2 land covers. Measure on the street before entering the park.</p></div></li>
+<li><div class="t">9–28</div><div><h4>Measure</h4><p>At each site: 3 IR readings of the surface, air temp at 1 m in shade, sun/cloud, photo. Lay the white and black squares in the sun for 5 minutes and measure both.</p></div></li>
+<li><div class="t">28–33</div><div><h4>Share</h4><p>Groups call out averages; a recorder fills the class table.</p></div></li>
+<li><div class="t">33–38</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">38–45</div><div><h4>Graph and exit</h4><p>Bar graph by land cover. Exit slip: <i>Which surface would you replace to cool your block? What's the tradeoff?</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Surface temp (3 readings, average) for each land cover</li><li>Air temp at 1 m</li><li>Black vs. white square temps</li><li>Time, sky cover, date</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Works best on a sunny day; the differences can be 20 °F or more in warm months but shrink in winter.</li><li>Compare against the city-wide map used in the Land Use packet so students see their data fit the pattern.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Your data: which land cover was hottest? Connect it to absorbing vs. reflecting sunlight, and to why melting sea ice speeds warming.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Student-collected data (record date, time and sky conditions)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-bbg">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ 90-min lab day (walk; next to Prospect Park)</span><span class="ft-badge">Unit 6 Land Use (Green Roofs performance task) · Unit 4 Climate Feedbacks</span></div>
+<h3>Brooklyn Botanic Garden: A Green Roof Up Close</h3>
+<p class="ft-where"><b>Where:</b> Brooklyn Botanic Garden (next to Prospect Park, entrances on Washington Ave, Eastern Pkwy and Flatbush Ave)</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from the park's east side; or 2/3 to Eastern Pkwy–Brooklyn Museum, B/Q/S to Prospect Park.</p>
+<div class="ft-slot"><b>When in this 5E:</b> Evidence for <b>Day 8 (Return to the Performance Task: Green Roofs)</b>.</div>
+<p class="ft-why">BBG's Visitor Center has a <b>living green roof</b> you can see from the ground and the garden paths. Students take IR temperature readings on the green roof's planted slope (from paths), on paved surfaces and on lawns, the same survey as the Prospect Park heat trip, then use them as evidence for the <b>Green Roofs</b> performance task (Land Use Day 8). Rain gardens and the garden's stormwater design add Unit 5 connections.</p>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Claim to test: <i>Green roofs keep buildings cooler than dark roofs.</i></p></div></li>
+<li><div class="t">5–20</div><div><h4>Walk</h4><p>To the Washington Ave entrance (Visitor Center).</p></div></li>
+<li><div class="t">20–45</div><div><h4>Green roof and paving</h4><p>IR readings (3 each) on the planted roof edge visible from the path, paved plaza, building walls, lawn. Photos.</p></div></li>
+<li><div class="t">45–65</div><div><h4>Stormwater</h4><p>Find rain gardens / water features; where does roof water go?</p></div></li>
+<li><div class="t">65–80</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">80–90</div><div><h4>Exit slip</h4><p><i>Use today's numbers in one sentence of your green roofs argument.</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Surface temperatures: green roof vs. paving vs. lawn</li><li>Two photos as evidence</li><li>One tradeoff of green roofs (cost, weight, maintenance)</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Book a school group visit with BBG in advance; group admission rules and fees change, so confirm when booking.</li><li>Don't step on the roof or plantings; measure from paths.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Your data: how much cooler was the planted roof than pavement? Is that enough to justify the cost on your school?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Brooklyn Botanic Garden (bbg.org), Visitor Center green roof</li><li>Student-collected data</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-bio">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min · or 90-min lab day</span><span class="ft-badge">Unit 6 Land Use · Unit 6 Mining</span></div>
+<h3>BioBlitz: Brooklyn's Last Forest vs. the Lawn</h3>
+<p class="ft-where"><b>Where:</b> The Ravine (Brooklyn's last forest, per Prospect Park Alliance) vs. the Long Meadow lawn</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<div class="ft-slot"><b>When in this 5E:</b> Pairs with <b>Day 7 (Deforestation of the Amazon)</b>: forest vs. lawn biodiversity.</div>
+<p class="ft-why">Students count species in a 5 m × 5 m plot of forest and one of mowed lawn and post the observations to <b>iNaturalist</b>, where they become real biodiversity data that scientists use. It gives them a local, measured example of what land conversion does, before they read about the Amazon (Land Use Day 7) or mountaintop removal (Mining Days 1 and 4).</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: 4 tent stakes + 20 m string per group, phones with iNaturalist (or Seek for students under 13), hand lens.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Lawn plot first if it's closer.</p></div></li>
+<li><div class="t">9–20</div><div><h4>Plot 1</h4><p>Stake a 5 m × 5 m square. Count all species you can tell apart (plants, insects, fungi, birds that land). Photograph each new one.</p></div></li>
+<li><div class="t">20–32</div><div><h4>Plot 2</h4><p>Same, in the other habitat.</p></div></li>
+<li><div class="t">32–36</div><div><h4>Tally</h4><p>Number of species and total organisms; which plot has more layers (canopy, shrubs, ground)?</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">41–45</div><div><h4>Exit slip</h4><p><i>If the forest plot were paved, which species would lose their home first? Why?</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Species count and abundance for each plot</li><li>Number of vegetation layers</li><li>Links to your iNaturalist observations</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Stay on paths in the Ravine; set the forest plot at a path edge, not inside restoration fencing.</li><li>No collecting. Photos only.</li><li>iNaturalist's minimum age is 13; younger students can use Seek or share a teacher account.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Biodiversity is a resource. Use your counts to argue whether a new development should replace forest or lawn, and name a tradeoff.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>iNaturalist (California Academy of Sciences & National Geographic)</li><li>Prospect Park Alliance (the Ravine as Brooklyn's last forest)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-freshkills">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Full day (subway + ferry + bus)</span><span class="ft-badge">Unit 6 Land Use · Unit 6 Burning Fossil Fuels</span></div>
+<h3>Freshkills Park: From Landfill to Park</h3>
+<p class="ft-where"><b>Where:</b> Freshkills Park, Staten Island (former Fresh Kills Landfill)</p>
+<p class="ft-travel"><b>Getting there:</b> R/1 to Whitehall/South Ferry, Staten Island Ferry (free), then bus. About 2 hours each way, so this is a full day.</p>
+<div class="ft-slot"><b>When in this 5E:</b> Full-day option: a landfill becoming a park.</div>
+<p class="ft-why">Once the world's largest landfill, Freshkills is being turned into a park almost three times the size of Central Park. Methane from the buried garbage is collected and sold as natural gas. Students see land-use change, a greenhouse-gas source being captured, and habitat recovery, all in one place.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Staten Island Ferry (harbor geology and Statue of Liberty view on the way).</li><li>NYC Parks guided Freshkills tour (seasonal; book ahead).</li><li>Debrief on the ferry back.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Before/after land-use sketch</li><li>Where the methane goes and why it matters for climate</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Freshkills is open only for scheduled tours/events; book through NYC Parks (freshkillspark.org).</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Is turning a landfill into a park a good land-use solution? Criteria and tradeoffs.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NYC Parks, Freshkills Park (freshkillspark.org)</li></ul></div>
+</article>
+  </section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Before you teach</a><a class="next" href="#day-1"><small>Start</small>Day 1 →</a></div>
 </div>
 
 <!-- ===================== DAY 1 ===================== -->
@@ -1376,14 +1480,14 @@ footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
   var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
   var ids = views.map(function(v){return v.id});
   function show(){
-    var id = (location.hash || '').slice(1);
-    if (ids.indexOf(id) === -1) id = 'overview';
+    var id = (location.hash || '').slice(1), ftTarget = null;
+    if (ids.indexOf(id) === -1) { var ftEl = id && document.getElementById(id); var ftHost = ftEl && ftEl.closest ? ftEl.closest('.view') : null; if (ftHost) { ftTarget = ftEl; id = ftHost.id; } else id = 'overview'; }
     views.forEach(function(v){ v.hidden = v.id !== id; });
     chips.forEach(function(c){
       if (c.getAttribute('href') === '#' + id) { c.setAttribute('aria-current','page'); var r=c.parentNode; r.scrollLeft = c.offsetLeft - (r.clientWidth - c.offsetWidth)/2; }
       else c.removeAttribute('aria-current');
     });
-    window.scrollTo({top:0,left:0,behavior:'instant'});
+    if (ftTarget) ftTarget.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:'instant'});
   }
   window.addEventListener('hashchange', show);
   show();

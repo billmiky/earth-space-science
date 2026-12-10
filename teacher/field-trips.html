@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="teacher-gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Field Trip Planner · ESS Teacher Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky day bar on top, one day visible at a time, single reading column (~760px). Days are "rock layers" colored by 5E phase. */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#15212A; --muted:#55646B; --line:#D5DDDB; --tint:#E7EDEB;
+  --iron:#AE4229; --ocean:#1C6784; --ochre:#A8731A; --moss:#4C7634; --dusk:#5A4A8C;
+  --ok:#2E7D4F; --warn:#9A5B00;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1518; --surface:#162026; --ink:#E5ECEA; --muted:#9BAAAF; --line:#2A3A41; --tint:#1C2A30;
+  --iron:#E27A5F; --ocean:#5DB2D2; --ochre:#E0AD52; --moss:#8FBE6E; --dusk:#A897E0; --ok:#6FCB94; --warn:#E6A54A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1518; --surface:#162026; --ink:#E5ECEA; --muted:#9BAAAF; --line:#2A3A41; --tint:#1C2A30;
+  --iron:#E27A5F; --ocean:#5DB2D2; --ochre:#E0AD52; --moss:#8FBE6E; --dusk:#A897E0; --ok:#6FCB94; --warn:#E6A54A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--ocean)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* phase colors */
+[data-phase="engage"]{--ph:var(--ochre)} [data-phase="explore"]{--ph:var(--iron)} [data-phase="explain"]{--ph:var(--ocean)}
+[data-phase="elaborate"]{--ph:var(--moss)} [data-phase="evaluate"]{--ph:var(--dusk)} [data-phase="overview"]{--ph:var(--ink)}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--ph)}
+.chip[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ocean);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:28px 8px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero h1{font-size:clamp(32px,7vw,52px);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
+.dq{font-size:clamp(18px,3.4vw,22px);color:var(--ink);max-width:40ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;color:var(--muted);font-size:15px}
+.meta b{color:var(--ink)}
+
+/* strata bar */
+.strata{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:22px 0 6px;border-radius:10px;overflow:hidden}
+.strata a{display:flex;flex-direction:column;justify-content:flex-end;min-height:76px;padding:8px 7px;background:var(--ph);color:#fff;text-decoration:none;font-size:12px;line-height:1.2;position:relative}
+.strata a::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(0,0,0,.10) 9px 11px);pointer-events:none}
+.strata b{font-family:var(--f-display);font-size:20px;display:block}
+.strata span{opacity:.92}
+.strata-cap{font-size:13px;color:var(--muted)}
+@media (max-width:520px){.strata span{display:none}.strata a{min-height:56px}}
+
+/* views */
+.view{padding-block:8px 48px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+.view[hidden]{display:none!important}
+.dayhead{padding-block:26px 6px;border-bottom:4px solid var(--ph);margin-bottom:8px}
+.dayhead .eyebrow{color:var(--ph)}
+.dayhead h2{font-size:clamp(28px,5.6vw,40px);font-weight:800;margin:6px 0 8px;letter-spacing:-.01em}
+.dayhead .q{font-style:italic;color:var(--muted);margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tag{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--tint);color:var(--ink)}
+
+section.block{padding-block:18px 4px}
+section.block>h3{font-size:22px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
+section.block>h3 small{font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--muted)}
+p{margin:0 0 10px} ul,ol{margin:0 0 10px;padding-left:22px} li{margin-bottom:5px}
+
+/* goals */
+.goals{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ph);border-radius:8px;padding:14px 16px}
+.goals h3{font-size:17px;margin-bottom:8px}
+.goals ul{margin:0}
+
+/* schedule */
+.sched{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.sched li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 0 12px 22px;margin:0;position:relative}
+.sched li::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--ph)}
+.t{font-family:var(--f-mono);font-size:14px;color:var(--ph);font-weight:500;padding-top:2px;font-variant-numeric:tabular-nums}
+.t small{display:block;color:var(--muted);font-size:12px}
+.sched h4{font-size:17px;font-weight:600;margin-bottom:3px}
+.sched p,.sched ul{font-size:16px;color:var(--ink);margin-bottom:4px}
+.sched .say{border-left:3px solid var(--tint);padding-left:10px;color:var(--muted);font-style:italic}
+@media (max-width:480px){.sched li{grid-template-columns:1fr;gap:2px}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card .lbl{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ph);margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.ans b{color:var(--ok)}
+
+/* conferring */
+.confer{list-style:none;padding:0;display:grid;gap:8px}
+.confer li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
+.confer li span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+
+/* CFU */
+.cfu{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.cfu h4{font-size:16px;margin-bottom:6px;font-family:var(--f-body);font-weight:700}
+.opts{list-style:none;padding:0;margin:6px 0}
+.opts li{padding:5px 10px;border-radius:6px;margin-bottom:4px;background:var(--tint)}
+.opts li.right{outline:2px solid var(--ok)}
+.opts li em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.when{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* answer key */
+.key{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.key>summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.key>summary::-webkit-details-marker{display:none}
+.key>summary::after{content:"+";font-family:var(--f-mono);font-size:20px;color:var(--ph)}
+.key[open]>summary::after{content:"−"}
+.key>summary small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.keybody{padding:2px 16px 14px;border-top:1px solid var(--line)}
+.qa{padding:10px 0;border-bottom:1px solid var(--tint)}
+.qa:last-child{border-bottom:0}
+.qa .qq{font-weight:700;margin-bottom:4px}
+.qa .aa{margin:0}
+.note{font-size:15px;background:var(--tint);border-radius:8px;padding:10px 12px;margin:8px 0}
+.note b{color:var(--warn)}
+.scroll{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tint);font-weight:700}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* homework */
+.hw{background:var(--surface);border:2px solid var(--ph);border-radius:12px;padding:16px}
+.hw h4{font-size:20px;font-weight:800;margin-bottom:6px}
+.hw .why{font-size:15px;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding-left:24px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:700}
+
+/* overview bits */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:6px}
+.glance .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:2px}
+.prep{list-style:none;padding:0}
+.prep li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--tint);margin:0}
+.prep input{width:20px;height:20px;margin-top:3px;accent-color:var(--ocean);flex:0 0 auto}
+.prep label{flex:1;min-width:0}
+.prep .when{display:block}
+.mis{display:grid;gap:8px}
+.mis div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.mis s{color:var(--iron);text-decoration-thickness:2px}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pager a small{display:block;color:var(--muted);font-size:13px}
+.pager a.next{text-align:right}
+footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.strata-11{grid-template-columns:repeat(11,1fr)}
+@media (max-width:420px){.strata-11 a{padding:8px 3px}.strata-11 b{font-size:15px}}
+</style>
+<link rel="stylesheet" href="guide-bg.css">
+<link rel="stylesheet" href="field-trips.css">
+<script>(function(){try{var t=localStorage.getItem("ess-teacher-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body data-topic="field-trips">
+<nav class="bar" aria-label="Sections">
+  <div class="wrap" id="chips">
+    <a class="chip" data-phase="overview" href="#overview"><i></i>Overview</a>
+    <a class="chip" data-phase="field" href="#prospect-park"><i></i>🌳 Prospect Park</a>
+    <a class="chip" data-phase="field" href="#green-wood"><i></i>🪨 Green-Wood</a>
+    <a class="chip" data-phase="field" href="#subway"><i></i>🚇 Subway</a>
+    <a class="chip" data-phase="field" href="#logistics"><i></i>✅ Checklist</a>
+  </div>
+</nav>
+<main class="wrap">
+<div class="view" id="overview" data-phase="overview">
+  <header class="hero">
+    <div class="eyebrow">Teacher guide · Earth &amp; Space Science · All units</div>
+    <h1>Field Trip Planner</h1>
+    <p class="dq">Prospect Park is two blocks away. Use it as an outdoor lab all year, go to Green-Wood for the ice age, and take the subway when a unit needs more.</p>
+    <div class="meta"><span><b>13</b> Prospect Park trips</span><span><b>2</b> Green-Wood trips</span><span><b>11</b> subway trips</span><span><b>Periods</b> 45 min · lab days 90 min</span></div>
+  </header>
+
+  <section class="block">
+    <h3>How this is organized</h3>
+    <div class="ft-formats">
+  <div class="card"><div class="lbl">🌳 45-minute park trip</div><b>One regular period</b>About 25 minutes on site at the Prospect Park spot nearest your entrance. Uses the normal schedule; send the write-up home.</div>
+  <div class="card"><div class="lbl">🥾 90-minute lab day</div><b>One lab session</b>Deeper Prospect Park sites (Lookout Hill, the Ravine, the watercourse), Brooklyn Botanic Garden, the Gowanus, or a tight Green-Wood visit.</div>
+  <div class="card"><div class="lbl">🚇 Half or full day</div><b>Subway trips</b>Museums, Central Park bedrock, the waterfront. Needs full trip paperwork and coverage for your other classes.</div>
+</div>
+    <p>Each 5E guide now has a <b>🥾 Field trips</b> tab (next to "Before you teach") with the trips matched to its days. This planner holds every trip in one place, plus the all-year map and the paperwork checklist.</p>
+    <ul class="ft-toc">
+      <li><a href="#prospect-park">🌳 Prospect Park outdoor lab<small>13 trips · 45 min or lab day</small></a></li>
+      <li><a href="#green-wood">🪨 Green-Wood glaciers and stones<small>Lab day or half day</small></a></li>
+      <li><a href="#subway">🚇 Subway trips<small>11 trips · half or full day</small></a></li>
+      <li><a href="field-trips-greenwood-sheet.html">🖨 Printable Green-Wood student field sheet<small>opens a print page</small></a></li>
+      <li><a href="#logistics">✅ Permission, safety and gear checklist<small>do this first</small></a></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>The year at a glance</h3>
+    <p>If you only do a few, these give the most per minute: <b>Green-Wood Glaciers</b> (Unit 4), <b>Surface Temperature Survey</b> (Unit 6 Land Use and Unit 4 Feedbacks), <b>Park Weather Station</b> (Unit 5 Wind), <b>Gowanus tides</b> (Unit 5 Flooding), and <b>Central Park bedrock</b> (Unit 3).</p>
+    <div class="scroll"><table><thead><tr><th>Unit</th><th>Guide</th><th>Trip</th><th>Format</th><th>When</th></tr></thead><tbody><tr><td>Unit 1</td><td>Dashboard guide</td><td><a href="#ft-pp-solar">🌳 A Solar System on the Long Meadow</a></td><td>45 min · or 90-min lab day</td><td>Planets and Orbits: the scale walk.</td></tr><tr><td>Unit 1</td><td>Dashboard guide</td><td><a href="#ft-pp-shadow">🌳 Noon Shadow Station</a></td><td>45 min · repeat monthly</td><td>How the Sun Works: the Sun's daily and seasonal path.</td></tr><tr><td>Unit 1</td><td>Dashboard guide</td><td><a href="#ft-amnh-space">🚇 AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites</a></td><td>Half day (subway)</td><td>Stars, the Sun and exoplanets at the Rose Center.</td></tr><tr><td>Unit 2</td><td><a href="unit2-coevolution-guide.html#field-trips">Coevolution</a></td><td><a href="#ft-pp-deeptime">🌳 Deep-Time Walk: 4.5 Billion Years in 454 Meters</a></td><td>45 min</td><td>Best after Day 2 (Building the Fossil Timeline), or as the hook for Day 8 (Why Did It Take So Long?).</td></tr><tr><td>Unit 2</td><td><a href="unit2-coevolution-guide.html#field-trips">Coevolution</a></td><td><a href="#ft-amnh-earth">🚇 AMNH Hall of Planet Earth and the Halls of Gems and Minerals</a></td><td>Half day (subway)</td><td>Pairs with Day 4 (Oxygen in Earth's History): banded iron formations and stromatolites are the evidence in the packet.</td></tr><tr><td>Unit 2</td><td><a href="unit2-coevolution-guide.html#field-trips">Coevolution</a></td><td><a href="#ft-pp-bio">🌳 BioBlitz: Brooklyn's Last Forest vs. the Lawn</a></td><td>45 min · or 90-min lab day</td><td>Optional extension after Day 7 (Mass Extinctions): what does biodiversity look like today, in a forest vs. a lawn?</td></tr><tr><td>Unit 2</td><td><a href="unit2-origin-universe-guide.html#field-trips">Origin Universe</a></td><td><a href="#ft-pp-doppler">🌳 Hearing the Doppler Shift</a></td><td>45 min</td><td>Fits Days 2–3 (Sound Waves; Pitch, Piano &amp; Moving Galaxies): real Doppler data before the light models.</td></tr><tr><td>Unit 2</td><td><a href="unit2-origin-universe-guide.html#field-trips">Origin Universe</a></td><td><a href="#ft-pp-deeptime">🌳 Deep-Time Walk: 4.5 Billion Years in 454 Meters</a></td><td>45 min</td><td>Use the 1,380 m cosmic version for Day 6 (Running the Universe Backward).</td></tr><tr><td>Unit 2</td><td><a href="unit2-origin-universe-guide.html#field-trips">Origin Universe</a></td><td><a href="#ft-amnh-space">🚇 AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites</a></td><td>Half day (subway)</td><td>The Cosmic Pathway and Big Bang exhibits match Days 6–7.</td></tr><tr><td>Unit 2</td><td><a href="unit2-asteroid-orbits-guide.html#field-trips">Asteroid Orbits</a></td><td><a href="#ft-pp-orbits">🌳 Walking Apophis's Orbit: Kepler on the Lawn</a></td><td>90-min lab day</td><td>The lab-day version of Day 2 (Orbit Shapes and Equal Sweeps); revisit the crossing on Day 6 (Will Apophis Hit Earth?).</td></tr><tr><td>Unit 2</td><td><a href="unit2-asteroid-orbits-guide.html#field-trips">Asteroid Orbits</a></td><td><a href="#ft-pp-solar">🌳 A Solar System on the Long Meadow</a></td><td>45 min · or 90-min lab day</td><td>A 45-minute hook for Day 1 (Asteroids in the Solar System): where the belt is, and how empty it is.</td></tr><tr><td>Unit 2</td><td><a href="unit2-asteroid-orbits-guide.html#field-trips">Asteroid Orbits</a></td><td><a href="#ft-amnh-space">🚇 AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites</a></td><td>Half day (subway)</td><td>The Willamette and Ahnighito meteorites make Day 7 (Deflecting Asteroids) concrete.</td></tr><tr><td>Unit 3</td><td><a href="unit3-earth-interior-guide.html#field-trips">Earth Interior</a></td><td><a href="#ft-pp-interior">🌳 Earth's Interior to Scale + Human Seismic Waves</a></td><td>45 min</td><td>Fits Day 4 (P Waves, S Waves and Gravity) or Day 5 (Modeling Earth's Interior).</td></tr><tr><td>Unit 3</td><td><a href="unit3-earth-interior-guide.html#field-trips">Earth Interior</a></td><td><a href="#ft-amnh-earth">🚇 AMNH Hall of Planet Earth and the Halls of Gems and Minerals</a></td><td>Half day (subway)</td><td>Pairs with Day 6 (What Are the Layers Made Of?): real mantle and core-analog samples.</td></tr><tr><td>Unit 3</td><td><a href="unit3-earth-interior-guide.html#field-trips">Earth Interior</a></td><td><a href="#ft-central-park">🚇 Central Park Bedrock and Weather: Umpire Rock, Belvedere Castle</a></td><td>Half day (subway) · combine with AMNH for a full day</td><td>Optional: Manhattan Schist formed deep in the crust; Day 8 extension.</td></tr><tr><td>Unit 3</td><td><a href="unit3-energy-matter-guide.html#field-trips">Energy Matter</a></td><td><a href="#ft-amnh-earth">🚇 AMNH Hall of Planet Earth and the Halls of Gems and Minerals</a></td><td>Half day (subway)</td><td>Pairs with Days 2–3 (Modeling Interior Processes; Density and Earth's Heat): black smoker, convection exhibits.</td></tr><tr><td>Unit 3</td><td><a href="unit3-energy-matter-guide.html#field-trips">Energy Matter</a></td><td><a href="#ft-inwood">🚇 Inwood Hill Park: Marble, Potholes and the Palisades</a></td><td>Full day (subway)</td><td>The Palisades are rift-valley rock: a perfect real example for Day 4 (Explaining the Great Rift Valley).</td></tr><tr><td>Unit 3</td><td><a href="unit3-energy-matter-guide.html#field-trips">Energy Matter</a></td><td><a href="#ft-gw-stones">🪨 Gravestone Weathering and Where the Stones Came From</a></td><td>90-min lab day · or add to the glacier half day</td><td>Optional for Day 5 (Energy and Minerals): where building stone comes from and how it formed.</td></tr><tr><td>Unit 3</td><td><a href="unit3-plate-boundaries-guide.html#field-trips">Plate Boundaries</a></td><td><a href="#ft-central-park">🚇 Central Park Bedrock and Weather: Umpire Rock, Belvedere Castle</a></td><td>Half day (subway) · combine with AMNH for a full day</td><td>The field version of Day 8 (Constructing New York State): schist from an ancient collision.</td></tr><tr><td>Unit 3</td><td><a href="unit3-plate-boundaries-guide.html#field-trips">Plate Boundaries</a></td><td><a href="#ft-pp-moraine">🌳 Riding the Moraine: Lookout Hill to the Lake</a></td><td>90-min lab day · or 45-min short version</td><td>A 45-minute local add-on to Day 8: erratic boulders brought here by ice from rocks to the north.</td></tr><tr><td>Unit 3</td><td><a href="unit3-plate-boundaries-guide.html#field-trips">Plate Boundaries</a></td><td><a href="#ft-gw-glacier">🪨 Green-Wood Glaciers: Standing on the Edge of the Ice Age</a></td><td>90-min lab day (tight) · half day recommended</td><td>If you're going anyway for Unit 4: the boulder and stone stops add plate-tectonics evidence.</td></tr><tr><td>Unit 3</td><td><a href="unit3-plate-boundaries-guide.html#field-trips">Plate Boundaries</a></td><td><a href="#ft-inwood">🚇 Inwood Hill Park: Marble, Potholes and the Palisades</a></td><td>Full day (subway)</td><td>Full-day alternative: marble, schist and the Palisades rift in one park.</td></tr><tr><td>Unit 4</td><td><a href="unit4-seasons-guide.html#field-trips">Seasons</a></td><td><a href="#ft-pp-shadow">🌳 Noon Shadow Station</a></td><td>45 min · repeat monthly</td><td>Launch on Day 1 (Why Do We Have Seasons?), then repeat monthly; compare with Day 3 Part C (Spread of Light).</td></tr><tr><td>Unit 4</td><td><a href="unit4-seasons-guide.html#field-trips">Seasons</a></td><td><a href="#ft-pp-heat">🌳 Surface Temperature Survey: Park vs. Pavement</a></td><td>45 min</td><td>Optional: same patch of lawn, IR temperature in Sept vs. Dec, for Day 5–6.</td></tr><tr><td>Unit 4</td><td><a href="unit4-earth-sun-dynamics-guide.html#field-trips">Earth Sun Dynamics</a></td><td><a href="#ft-gw-glacier">🪨 Green-Wood Glaciers: Standing on the Edge of the Ice Age</a></td><td>90-min lab day (tight) · half day recommended</td><td>Best right after Day 5 (Vostok and Milankovitch), as evidence for Day 6 (Class Consensus: Earth's Position and Ice Sheets).</td></tr><tr><td>Unit 4</td><td><a href="unit4-earth-sun-dynamics-guide.html#field-trips">Earth Sun Dynamics</a></td><td><a href="#ft-pp-moraine">🌳 Riding the Moraine: Lookout Hill to the Lake</a></td><td>90-min lab day · or 45-min short version</td><td>A shorter alternative (or warm-up) inside Prospect Park.</td></tr><tr><td>Unit 4</td><td><a href="unit4-earth-sun-dynamics-guide.html#field-trips">Earth Sun Dynamics</a></td><td><a href="#ft-pp-shadow">🌳 Noon Shadow Station</a></td><td>45 min · repeat monthly</td><td>Optional on Day 2 (Orbital Factors): tilt changes the noon sun; measure it.</td></tr><tr><td>Unit 4</td><td><a href="unit4-climate-feedbacks-guide.html#field-trips">Climate Feedbacks</a></td><td><a href="#ft-pp-heat">🌳 Surface Temperature Survey: Park vs. Pavement</a></td><td>45 min</td><td>The field version of Day 6 (Ice and Radiation: Surfaces and Color).</td></tr><tr><td>Unit 4</td><td><a href="unit4-climate-feedbacks-guide.html#field-trips">Climate Feedbacks</a></td><td><a href="#ft-pp-carbon">🌳 How Much Carbon Is in That Tree?</a></td><td>45 min</td><td>Pairs with Day 2 (CO₂ Over Time and the Carbon Cycle) and Day 4 (Human Fingerprints).</td></tr><tr><td>Unit 4</td><td><a href="unit4-climate-feedbacks-guide.html#field-trips">Climate Feedbacks</a></td><td><a href="#ft-bbg">🚇 Brooklyn Botanic Garden: A Green Roof Up Close</a></td><td>90-min lab day (walk; next to Prospect Park)</td><td>Optional: green roof vs. dark surfaces as a feedback-breaking solution.</td></tr><tr><td>Unit 4</td><td><a href="unit4-past-future-guide.html#field-trips">Past Future</a></td><td><a href="#ft-gw-glacier">🪨 Green-Wood Glaciers: Standing on the Edge of the Ice Age</a></td><td>90-min lab day (tight) · half day recommended</td><td>Flagship trip. Run it as the lab day for Day 1–2 (We Have Been Here Before; Melting Ice in a Tank): students stand where the ice ended, then model the melt.</td></tr><tr><td>Unit 4</td><td><a href="unit4-past-future-guide.html#field-trips">Past Future</a></td><td><a href="#ft-pp-moraine">🌳 Riding the Moraine: Lookout Hill to the Lake</a></td><td>90-min lab day · or 45-min short version</td><td>A 45-minute version in Prospect Park if Green-Wood isn't available, or as a pre-trip.</td></tr><tr><td>Unit 4</td><td><a href="unit4-past-future-guide.html#field-trips">Past Future</a></td><td><a href="#ft-bbp">🚇 Brooklyn Bridge Park: Designing for Rising Water</a></td><td>Half day (subway)</td><td>Pairs with Days 5–6 (Forecasting the Future; Beyond Rising Seas).</td></tr><tr><td>Unit 4</td><td><a href="unit4-past-future-guide.html#field-trips">Past Future</a></td><td><a href="#ft-coney">🚇 Coney Island: Sea Breeze, Beach and Storm Surge</a></td><td>Half day (subway)</td><td>Alternative for Days 5–6: the shoreline that moved 75–100 miles since the ice age.</td></tr><tr><td>Unit 5</td><td><a href="unit5-wind-guide.html#field-trips">Wind</a></td><td><a href="#ft-pp-weather">🌳 Park Weather Station: Wind, Humidity, Pressure</a></td><td>45 min</td><td>The field version of Days 7–8 (Drawing Weather Maps; Station Models).</td></tr><tr><td>Unit 5</td><td><a href="unit5-wind-guide.html#field-trips">Wind</a></td><td><a href="#ft-coney">🚇 Coney Island: Sea Breeze, Beach and Storm Surge</a></td><td>Half day (subway)</td><td>A sea breeze is Explore 1 Model 1 (the bottles) at full scale; also fits Day 10 (Mitigating Hurricane Winds).</td></tr><tr><td>Unit 5</td><td><a href="unit5-wind-guide.html#field-trips">Wind</a></td><td><a href="#ft-central-park">🚇 Central Park Bedrock and Weather: Umpire Rock, Belvedere Castle</a></td><td>Half day (subway) · combine with AMNH for a full day</td><td>Visit the NWS Central Park observing site that reported Jonas's 27.5 inches.</td></tr><tr><td>Unit 5</td><td><a href="unit5-water-guide.html#field-trips">Water</a></td><td><a href="#ft-pp-weather">🌳 Park Weather Station: Wind, Humidity, Pressure</a></td><td>45 min</td><td>Run it with a humidity focus on Day 3 (Air Masses, Local and Global): dew point and relative humidity, with your own readings.</td></tr><tr><td>Unit 5</td><td><a href="unit5-water-guide.html#field-trips">Water</a></td><td><a href="#ft-pp-water">🌳 Where Does the Rain Go? Infiltration and the Park Watercourse</a></td><td>90-min lab day · or 45-min infiltration-only version</td><td>Pairs with Day 6 (Precipitation in a Changing Climate): heavier rain, and where it goes.</td></tr><tr><td>Unit 5</td><td><a href="unit5-water-guide.html#field-trips">Water</a></td><td><a href="#ft-gowanus">🚇 Gowanus Canal: Tides, Sewers and Sandy</a></td><td>90-min lab day (walk from the park's west side) · or half day</td><td>Optional: what extreme rain does to a city sewer system.</td></tr><tr><td>Unit 5</td><td><a href="unit5-flooding-guide.html#field-trips">Flooding</a></td><td><a href="#ft-pp-moon">🌳 Daytime Moon: Phases in Real Sunlight</a></td><td>45 min</td><td>Fits Days 2–3 (Moon Phases and Eclipses; Making Sense): time it to the first-quarter Moon.</td></tr><tr><td>Unit 5</td><td><a href="unit5-flooding-guide.html#field-trips">Flooding</a></td><td><a href="#ft-gowanus">🚇 Gowanus Canal: Tides, Sewers and Sandy</a></td><td>90-min lab day (walk from the park's west side) · or half day</td><td>The field version of Days 5–8 (tides, spring tides, Why Sandy Flooded); walkable from the park.</td></tr><tr><td>Unit 5</td><td><a href="unit5-flooding-guide.html#field-trips">Flooding</a></td><td><a href="#ft-bbp">🚇 Brooklyn Bridge Park: Designing for Rising Water</a></td><td>Half day (subway)</td><td>Pairs with Day 9 (Designing Solutions for Worsening Floods).</td></tr><tr><td>Unit 5</td><td><a href="unit5-flooding-guide.html#field-trips">Flooding</a></td><td><a href="#ft-pp-water">🌳 Where Does the Rain Go? Infiltration and the Park Watercourse</a></td><td>90-min lab day · or 45-min infiltration-only version</td><td>Infiltration data for Day 9 solutions (green infrastructure).</td></tr><tr><td>Unit 5</td><td><a href="unit5-flooding-guide.html#field-trips">Flooding</a></td><td><a href="#ft-coney">🚇 Coney Island: Sea Breeze, Beach and Storm Surge</a></td><td>Half day (subway)</td><td>Alternative: Sandy's surge, dunes and tides on the beach.</td></tr><tr><td>Unit 5</td><td><a href="unit5-flooding-guide.html#field-trips">Flooding</a></td><td><a href="#ft-jamaica-bay">🚇 Jamaica Bay Wildlife Refuge: Marshes, Breaches and Birds</a></td><td>Full day (subway)</td><td>Full-day alternative: salt marsh as a natural flood barrier.</td></tr><tr><td>Unit 6</td><td><a href="unit6-fossil-fuels-guide.html#field-trips">Fossil Fuels</a></td><td><a href="#ft-newtown">🚇 Newtown Creek: The Legacy of Oil and the City's Wastewater</a></td><td>Half day (subway)</td><td>Pairs with Days 1–2 (Death from Fossil Fuels; Health Investigation).</td></tr><tr><td>Unit 6</td><td><a href="unit6-fossil-fuels-guide.html#field-trips">Fossil Fuels</a></td><td><a href="#ft-gw-stones">🪨 Gravestone Weathering and Where the Stones Came From</a></td><td>90-min lab day · or add to the glacier half day</td><td>The field version of Day 7 (Ocean Acidification): acid dissolving carbonate, on a 180-year record.</td></tr><tr><td>Unit 6</td><td><a href="unit6-fossil-fuels-guide.html#field-trips">Fossil Fuels</a></td><td><a href="#ft-pp-carbon">🌳 How Much Carbon Is in That Tree?</a></td><td>45 min</td><td>Pairs with Day 6 (Modeling the Carbon Cycle).</td></tr><tr><td>Unit 6</td><td><a href="unit6-land-use-guide.html#field-trips">Land Use</a></td><td><a href="#ft-pp-heat">🌳 Surface Temperature Survey: Park vs. Pavement</a></td><td>45 min</td><td>Day 2 (Land Use and Heat in NYC: Collecting Data), done outside with your own thermometers.</td></tr><tr><td>Unit 6</td><td><a href="unit6-land-use-guide.html#field-trips">Land Use</a></td><td><a href="#ft-bbg">🚇 Brooklyn Botanic Garden: A Green Roof Up Close</a></td><td>90-min lab day (walk; next to Prospect Park)</td><td>Evidence for Day 8 (Return to the Performance Task: Green Roofs).</td></tr><tr><td>Unit 6</td><td><a href="unit6-land-use-guide.html#field-trips">Land Use</a></td><td><a href="#ft-pp-bio">🌳 BioBlitz: Brooklyn's Last Forest vs. the Lawn</a></td><td>45 min · or 90-min lab day</td><td>Pairs with Day 7 (Deforestation of the Amazon): forest vs. lawn biodiversity.</td></tr><tr><td>Unit 6</td><td><a href="unit6-land-use-guide.html#field-trips">Land Use</a></td><td><a href="#ft-freshkills">🚇 Freshkills Park: From Landfill to Park</a></td><td>Full day (subway + ferry + bus)</td><td>Full-day option: a landfill becoming a park.</td></tr><tr><td>Unit 6</td><td><a href="unit6-mining-guide.html#field-trips">Mining</a></td><td><a href="#ft-gw-stones">🪨 Gravestone Weathering and Where the Stones Came From</a></td><td>90-min lab day · or add to the glacier half day</td><td>Pairs with Days 6–7 (Minerals of New York; Mining in New York): every stone was quarried somewhere.</td></tr><tr><td>Unit 6</td><td><a href="unit6-mining-guide.html#field-trips">Mining</a></td><td><a href="#ft-amnh-earth">🚇 AMNH Hall of Planet Earth and the Halls of Gems and Minerals</a></td><td>Half day (subway)</td><td>The Gems and Minerals halls: ores and what we make from them (Day 2–3 and Day 6).</td></tr><tr><td>Unit 6</td><td><a href="unit6-mining-guide.html#field-trips">Mining</a></td><td><a href="#ft-pp-bio">🌳 BioBlitz: Brooklyn's Last Forest vs. the Lawn</a></td><td>45 min · or 90-min lab day</td><td>Pairs with Day 1 (Cancer and Biodiversity Loss) and Day 4 (Mountaintop Removal).</td></tr></tbody></table></div>
+  </section>
+
+  <section class="block">
+    <h3>Ground rules for every trip</h3>
+    <div class="mis">
+      <div><b>Real data only.</b> Students measure, count, photograph or read official records (NWS, NOAA tides, USGS, NASA). If a number on a sign disagrees with a primary source, say so. One example: an NYC Parks sign at Inwood dates the glacier to 50,000 years ago, while the ice that built Brooklyn's moraine was here roughly 20,000 years ago.</div>
+      <div><b>Every trip ends with evidence that feeds the packet:</b> a table, graph, sketch or photo set the class uses on the matching day.</div>
+      <div><b>Leave no trace.</b> No collecting rocks, plants or animals in city parks or Green-Wood. Photos only.</div>
+      <div><b>Never look at the Sun</b> (shadow, Moon and solar trips).</div>
+    </div>
+  </section>
+  <div class="pager"><span></span><a class="next" href="#prospect-park"><small>Start</small>Prospect Park trips →</a></div>
+</div>
+<div class="view" id="prospect-park" data-phase="field" hidden>
+  <header class="dayhead"><div class="eyebrow">Field Trip Planner</div><h2>Prospect Park: the outdoor lab</h2><p class="q">Two blocks from school. Most of these fit in a single 45-minute period.</p></header>
+  <section class="block"><ul class="ft-toc"><li><a href="#ft-pp-solar" data-j="ft-pp-solar">A Solar System on the Long Meadow<small>Unit 1 · Unit 2 Asteroid Orbits</small></a></li><li><a href="#ft-pp-orbits" data-j="ft-pp-orbits">Walking Apophis's Orbit: Kepler on the Lawn<small>Unit 2 Asteroid Orbits</small></a></li><li><a href="#ft-pp-deeptime" data-j="ft-pp-deeptime">Deep-Time Walk: 4.5 Billion Years in 454 Meters<small>Unit 2 Coevolution · Unit 2 Origin of the Universe</small></a></li><li><a href="#ft-pp-doppler" data-j="ft-pp-doppler">Hearing the Doppler Shift<small>Unit 2 Origin of the Universe</small></a></li><li><a href="#ft-pp-interior" data-j="ft-pp-interior">Earth's Interior to Scale + Human Seismic Waves<small>Unit 3 Earth's Interior</small></a></li><li><a href="#ft-pp-moraine" data-j="ft-pp-moraine">Riding the Moraine: Lookout Hill to the Lake<small>Unit 4 Earth–Sun Dynamics · Unit 4 Past & Future · Unit 3 Plate Boundaries</small></a></li><li><a href="#ft-pp-shadow" data-j="ft-pp-shadow">Noon Shadow Station<small>Unit 4 Seasons</small></a></li><li><a href="#ft-pp-heat" data-j="ft-pp-heat">Surface Temperature Survey: Park vs. Pavement<small>Unit 6 Land Use · Unit 4 Climate Feedbacks</small></a></li><li><a href="#ft-pp-carbon" data-j="ft-pp-carbon">How Much Carbon Is in That Tree?<small>Unit 6 Burning Fossil Fuels · Unit 4 Climate Feedbacks</small></a></li><li><a href="#ft-pp-weather" data-j="ft-pp-weather">Park Weather Station: Wind, Humidity, Pressure<small>Unit 5 Wind · Unit 5 Water</small></a></li><li><a href="#ft-pp-water" data-j="ft-pp-water">Where Does the Rain Go? Infiltration and the Park Watercourse<small>Unit 5 Water · Unit 5 Flooding · Unit 6 Land Use</small></a></li><li><a href="#ft-pp-moon" data-j="ft-pp-moon">Daytime Moon: Phases in Real Sunlight<small>Unit 5 Flooding (Moon Phases)</small></a></li><li><a href="#ft-pp-bio" data-j="ft-pp-bio">BioBlitz: Brooklyn's Last Forest vs. the Lawn<small>Unit 6 Land Use · Unit 6 Mining</small></a></li></ul></section>
+  <section class="block"><article class="ft-trip" data-kind="pp" id="ft-pp-solar">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min · or 90-min lab day</span><span class="ft-badge">Unit 1 · Unit 2 Asteroid Orbits</span></div>
+<h3>A Solar System on the Long Meadow</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow, Prospect Park (about a mile of open lawn)</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Students pace out the solar system at one true scale. With the Sun as a 20 cm (8 in) ball, Earth is a 1.8 mm grain 21.5 m away and Neptune is 647 m away, which still fits on the Long Meadow. Most students have never seen how empty space is. The 45-minute version goes out to Jupiter; the 90-minute version goes to Neptune.</p>
+<p class="ft-where"><b>Numbers:</b> Scale 1 : 7 billion (Sun = 20 cm ball). Distances from the Sun; one adult pace ≈ 0.75 m.</p><div class="scroll"><table><thead><tr><th>Object</th><th>Real distance (AU)</th><th>Scaled distance</th><th>Scaled size</th></tr></thead><tbody><tr><td>Sun</td><td>—</td><td>0 m</td><td>20 cm ball</td></tr><tr><td>Mercury</td><td>0.39</td><td>8.3 m (~11 paces)</td><td>0.7 mm</td></tr><tr><td>Venus</td><td>0.72</td><td>15.5 m (~21 paces)</td><td>1.7 mm</td></tr><tr><td>Earth (Moon 5.5 cm away)</td><td>1.00</td><td>21.5 m (~29 paces)</td><td>1.8 mm</td></tr><tr><td>Mars</td><td>1.52</td><td>32.8 m (~44 paces)</td><td>1.0 mm</td></tr><tr><td>Main asteroid belt</td><td>2.2–3.2</td><td>47–69 m</td><td>dust</td></tr><tr><td>Jupiter</td><td>5.20</td><td>112 m (~150 paces)</td><td>20 mm (grape)</td></tr><tr><td>Saturn</td><td>9.58</td><td>206 m</td><td>17 mm</td></tr><tr><td>Uranus</td><td>19.2</td><td>413 m</td><td>7 mm</td></tr><tr><td>Neptune</td><td>30.1</td><td>647 m</td><td>7 mm</td></tr><tr><td>Proxima Centauri (nearest star)</td><td>268,000</td><td>≈ 5,800 km — about as far as London</td><td>—</td></tr></tbody></table></div>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Line up with the field sheet, a 20 cm ball (the Sun), and a bag of labeled planet beads/peppercorns on index cards.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk to the Long Meadow</h4><p>Set the Sun at one end of the meadow. Ask: <i>How far away do you think Earth goes?</i> Students write a guess in paces.</p></div></li>
+<li><div class="t">9–30</div><div><h4>Pace it out</h4><p>Pairs carry one planet each and stop at their distance (table). Each pair records its guess vs. the real distance. At Earth, hold the Moon card 5.5 cm away.</p></div></li>
+<li><div class="t">30–35</div><div><h4>Look back</h4><p>From Jupiter, look back at the Sun ball. Ask: <i>Could you see Earth from here? What fills the space between?</i></p></div></li>
+<li><div class="t">35–40</div><div><h4>Walk back</h4><p>On the way, each student names one surprise.</p></div></li>
+<li><div class="t">40–45</div><div><h4>Exit slip</h4><p>In class: <i>Why do asteroids rarely hit each other, even in the asteroid belt?</i></p></div></li>
+</ol>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Same as above, plus a 50 m tape.</p></div></li>
+<li><div class="t">5–15</div><div><h4>Walk</h4><p>Set up at the north end of the Long Meadow.</p></div></li>
+<li><div class="t">15–45</div><div><h4>Inner solar system + Jupiter</h4><p>As in the 45-minute version.</p></div></li>
+<li><div class="t">45–70</div><div><h4>Outer planets</h4><p>Small groups jog out to Saturn, Uranus and Neptune with a tape and phones. Groups text a photo back to the Sun. They estimate how long light takes to cross each gap (Sun to Earth is about 8.3 minutes).</p></div></li>
+<li><div class="t">70–80</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">80–90</div><div><h4>Debrief</h4><p>Scale question: at this scale, where is the nearest star?</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Your guess vs. scaled distance for each planet</li><li>Ratio: Neptune distance ÷ Earth distance (≈ 30)</li><li>One sketch of the Sun ball as seen from Jupiter</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Use real planet sizes (NASA Planetary Fact Sheet). A peppercorn is close for Earth (1.8 mm).</li><li>Pick a weekday morning when the meadow is open, and avoid dog off-leash hours (before 9 a.m.).</li><li>Assign an adult to the far end in the 90-minute version; everyone stays in sight lines.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Kepler's laws describe orbits we can't see from one place. Which part of today's model did you <b>have</b> to trust numbers for?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NASA Planetary Fact Sheet (nssdc.gsfc.nasa.gov/planetary/factsheet)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-orbits">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 90-min lab day</span><span class="ft-badge">Unit 2 Asteroid Orbits</span></div>
+<h3>Walking Apophis's Orbit: Kepler on the Lawn</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow or the Nethermead, Prospect Park</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Students build a <b>to-scale ellipse</b> of asteroid Apophis's orbit with two stakes and a rope, then lay Earth's nearly circular orbit on top of it. They see where the two orbits cross, and why that is where a close pass can happen. Walking the orbit at a steady beat shows Kepler's 2nd law: the asteroid moves faster near the Sun.</p>
+<p class="ft-where"><b>Numbers:</b> Scale 1 AU = 21.5 m (Sun = 20 cm ball). Apophis orbit before its April 2029 close pass (JPL Small-Body Database).</p><div class="scroll"><table><thead><tr><th>Quantity</th><th>Real</th><th>Scaled</th></tr></thead><tbody><tr><td>Earth's orbit radius</td><td>1.00 AU</td><td>21.5 m (draw a circle with a rope tied to the Sun stake)</td></tr><tr><td>Apophis semi-major axis a</td><td>0.922 AU</td><td>19.8 m</td></tr><tr><td>Apophis eccentricity e</td><td>0.191</td><td>—</td></tr><tr><td>Distance between foci 2c = 2ae</td><td>0.35 AU</td><td>7.6 m (Sun stake at one focus)</td></tr><tr><td>String for the ellipse (tied to both stakes) = 2a</td><td>1.84 AU</td><td>39.7 m</td></tr><tr><td>Perihelion · aphelion</td><td>0.746 · 1.099 AU</td><td>16.0 m · 23.6 m</td></tr></tbody></table></div>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Groups of four: two stake holders, one rope walker, one recorder. Gear: 2 tent stakes, a 40 m cord, 50 m tape, sidewalk chalk or 20 small flags, a 20 cm ball.</p></div></li>
+<li><div class="t">5–15</div><div><h4>Walk to the meadow</h4><p>Find a flat patch at least 50 m across.</p></div></li>
+<li><div class="t">15–35</div><div><h4>Draw Earth's orbit</h4><p>Tie a 21.5 m cord to the Sun stake and walk a circle, dropping a flag every 10 paces. Ask: <i>How round is Earth's orbit, really?</i> (e = 0.017: it is very nearly a circle.)</p></div></li>
+<li><div class="t">35–55</div><div><h4>Draw Apophis's orbit</h4><p>Put the second stake 7.6 m from the Sun stake. Tie a 39.7 m cord between them and keep it taut while walking around: that traces the ellipse. Flag it in another color. Mark perihelion and aphelion.</p></div></li>
+<li><div class="t">55–70</div><div><h4>Equal areas, equal times</h4><p>One student walks Apophis's ellipse while the class claps a steady beat. Rule: sweep the same "slice" of lawn each beat. They must speed up near the Sun and slow down far away. Mark where the two orbits cross.</p></div></li>
+<li><div class="t">70–80</div><div><h4>Walk back</h4><p>Collect stakes and flags.</p></div></li>
+<li><div class="t">80–90</div><div><h4>Debrief</h4><p><i>Apophis crosses Earth's orbit twice. Why doesn't that mean it will hit us?</i> (Both bodies have to be at the crossing at the same time.)</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Measured perihelion and aphelion distances (m) → convert back to AU</li><li>Sketch of both orbits with the crossing points</li><li>Estimated eccentricity e = c ÷ a from your own stakes</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Have students practice the two-pins-and-string trick on a desk with a pencil first.</li><li>Cord: cheap mason's line works. Pre-mark 21.5 m and 39.7 m with tape.</li><li>Chalk only on paths; on lawn use flags and pull them all.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Use your lawn orbit to explain why astronomers need many observations of an asteroid's position before they can predict 2029.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>JPL Small-Body Database, 99942 Apophis (ssd.jpl.nasa.gov)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-deeptime">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 2 Coevolution · Unit 2 Origin of the Universe</span></div>
+<h3>Deep-Time Walk: 4.5 Billion Years in 454 Meters</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow path, Prospect Park</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">At <b>1 m = 10 million years</b>, Earth's history is 454 m of lawn. Students walk most of it with no visible life beyond microbes. Animals show up in the last 54 m, and all of human history fits in the last few centimeters. This makes the coevolution question "Why did it take so long?" physical. For the Origin of the Universe 5E, keep walking: the Big Bang is 1,380 m back, about the length of the Long Meadow. If you can't fit that, use 1 m = 20 million years.</p>
+<p class="ft-where"><b>Numbers:</b> Scale 1 m = 10 million years. Measure back from a "TODAY" flag.</p><div class="scroll"><table><thead><tr><th>Event</th><th>Age</th><th>Distance from TODAY</th></tr></thead><tbody><tr><td>Big Bang (Origin 5E only)</td><td>13.8 billion yr</td><td>1,380 m</td></tr><tr><td>Sun and Earth form</td><td>4.54 billion yr</td><td>454 m</td></tr><tr><td>Oldest mineral grains (zircons)</td><td>4.4 billion yr</td><td>440 m</td></tr><tr><td>Oldest widely accepted fossils (stromatolites)</td><td>~3.5 billion yr</td><td>350 m</td></tr><tr><td>Great Oxidation Event: O₂ builds up in air</td><td>~2.4 billion yr</td><td>240 m</td></tr><tr><td>Snowball Earth glaciations</td><td>~720–635 million yr</td><td>72–64 m</td></tr><tr><td>Cambrian explosion of animals</td><td>538 million yr</td><td>53.8 m</td></tr><tr><td>First land plants</td><td>~470 million yr</td><td>47 m</td></tr><tr><td>End-Permian extinction (largest)</td><td>252 million yr</td><td>25.2 m</td></tr><tr><td>End-Cretaceous extinction (dinosaurs)</td><td>66 million yr</td><td>6.6 m</td></tr><tr><td>Ice sheet reaches Brooklyn (Harbor Hill moraine)</td><td>~20,000 yr</td><td>2 mm</td></tr><tr><td>Homo sapiens</td><td>~300,000 yr</td><td>3 cm</td></tr></tbody></table></div>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Each pair gets one event card (table) and a flag.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk to the meadow</h4><p>Plant the TODAY flag at the end nearest your entrance. Pairs guess where their event goes.</p></div></li>
+<li><div class="t">9–30</div><div><h4>Walk back in time</h4><p>Use a 50 m tape (or paces, 1 pace ≈ 0.75 m) and walk to 454 m, planting flags as you pass each event. Stop at 240 m: <i>For the 210 m we just walked, the only life was microbes. What were they doing to the air?</i></p></div></li>
+<li><div class="t">30–36</div><div><h4>Look forward</h4><p>Stand at 454 m and look back at the flags. Most of them are crowded in the last 54 m.</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4><p>Pick up flags.</p></div></li>
+<li><div class="t">41–45</div><div><h4>Exit slip</h4><p><i>Oxygen-making life appeared long before animals. Use the distances to explain the delay.</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Your guess vs. the real distance for your event</li><li>The fraction of the walk with only microbial life</li><li>One sentence: what had to change in the atmosphere first</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Pre-measure with a phone map: if the meadow from your entrance is shorter than 454 m, use 1 m = 20 million years (227 m).</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Coevolution: name one way life changed Earth, and one way Earth changed life, using two flags.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>International Commission on Stratigraphy, International Chronostratigraphic Chart (v2024)</li><li>NASA, Age of the Universe (WMAP/Planck): 13.8 billion years</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-doppler">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 2 Origin of the Universe</span></div>
+<h3>Hearing the Doppler Shift</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow loop path (wide, flat, car-free sections) or a quiet park drive</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">A speaker playing a steady tone moves past the class. Students hear and measure the pitch rise as it comes toward them and drop as it moves away. That is the same shift astronomers see in light from galaxies (redshift). Using a phone app, students record actual frequencies, so they have their own data to compare with Models 1–3 in the packet.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: a Bluetooth speaker playing a steady 1,000 Hz tone, phones with the free <b>phyphox</b> app (Audio Spectrum or Doppler experiment), a bike or scooter rider if your school allows it (or a fast walker/jogger).</p></div></li>
+<li><div class="t">4–9</div><div><h4>Set up</h4><p>Line students up 2 m off the path. Mark a 30 m run with cones.</p></div></li>
+<li><div class="t">9–28</div><div><h4>Runs</h4><p>The mover passes at walking speed, then at jogging speed. Recorders note the frequency before, at and after passing. Rotate who records.</p></div></li>
+<li><div class="t">28–35</div><div><h4>Compare</h4><p>Higher speed → bigger shift? Toward = higher frequency, away = lower. Connect: light from receding galaxies is shifted to <b>red</b> (longer wavelength).</p></div></li>
+<li><div class="t">35–40</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">40–45</div><div><h4>Exit slip</h4><p><i>A galaxy's light is shifted toward red. Is it moving toward or away from us? How do you know from today?</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Frequency approaching, passing, receding (Hz) for 2 speeds</li><li>Shift size for each speed</li><li>Claim: how shift relates to speed</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Keep the mover on the path and students off it; pick an off-peak, car-free time.</li><li>Expected size: at 3 m/s (jog) the shift is about ±1% (~9 Hz on 1,000 Hz), since sound travels about 343 m/s. Faster movers make it easier to hear.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Your data showed a bigger shift for a faster mover. What does Hubble's observation, that farther galaxies are more redshifted, tell us?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>phyphox (RWTH Aachen University), phyphox.org</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-interior">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 3 Earth's Interior</span></div>
+<h3>Earth's Interior to Scale + Human Seismic Waves</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow or the Nethermead, Prospect Park</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">At <b>1 m = 100 km</b>, a 63.7 m line of cones is Earth's radius. The crust is a sidewalk-chalk sliver, and the deepest hole ever drilled is 12 cm long. Then students become the waves: a push wave (P) travels down a line of students through solid and "liquid" zones, and a side-to-side shake wave (S) stops at the liquid outer core. This is the shadow-zone logic from the packet.</p>
+<p class="ft-where"><b>Numbers:</b> Scale 1 m = 100 km (USGS layer depths).</p><div class="scroll"><table><thead><tr><th>Boundary</th><th>Depth</th><th>Scaled</th></tr></thead><tbody><tr><td>Ocean crust · continental crust (average)</td><td>~7 km · ~35 km</td><td>7 cm · 35 cm</td></tr><tr><td>Deepest borehole ever drilled (Kola, Russia)</td><td>12.3 km</td><td>12 cm</td></tr><tr><td>Base of the mantle / top of the outer core</td><td>~2,900 km</td><td>29 m</td></tr><tr><td>Top of the inner core</td><td>~5,150 km</td><td>51.5 m</td></tr><tr><td>Earth's center</td><td>6,371 km</td><td>63.7 m</td></tr></tbody></table></div>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: 50 m tape, 5 cones, sidewalk chalk, a slinky per group.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Start a straight line at a path edge (the surface).</p></div></li>
+<li><div class="t">9–20</div><div><h4>Lay out the layers</h4><p>Groups place cones at each boundary and stand in the layer they predict is liquid. Reveal: only the outer core is liquid.</p></div></li>
+<li><div class="t">20–32</div><div><h4>Human waves</h4><p>Fifteen students stand shoulder to shoulder along the line. <b>P wave</b>: each one bumps the next (compression); it passes through everyone. <b>S wave</b>: each moves the next side to side. The "outer core" students are liquid and can't pass a sideways shake. Repeat with slinkies.</p></div></li>
+<li><div class="t">32–36</div><div><h4>Look around</h4><p>Ask: <i>Is there any bedrock showing in this park?</i> (No. Brooklyn's bedrock is buried under glacial sediment; the boulders were carried here by ice.)</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">41–45</div><div><h4>Exit slip</h4><p><i>Seismographs on the far side of Earth record P waves but no S waves. What does that tell us?</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Your prediction vs. real layer depths</li><li>Which layers passed P and S waves in the model</li><li>Crust thickness as a % of radius (≈ 0.5%)</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Give the line a gentle rule: bump shoulders, no shoving.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Use today's line to explain the S-wave shadow zone on the Day 4 diagram.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>USGS, "The Interior of the Earth" (pubs.usgs.gov/gip/interior)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-moraine">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 90-min lab day · or 45-min short version</span><span class="ft-badge">Unit 4 Earth–Sun Dynamics · Unit 4 Past & Future · Unit 3 Plate Boundaries</span></div>
+<h3>Riding the Moraine: Lookout Hill to the Lake</h3>
+<p class="ft-where"><b>Where:</b> Prospect Park: Battle Pass → the Ravine / Boulder Bridge → Lookout Hill → Lake shore (Peninsula)</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Prospect Park sits on the edge of the last ice sheet. The <b>Harbor Hill terminal moraine</b>, a ridge of sediment the ice dropped where it stopped, gives the park its hilly north half. South of it, meltwater spread sand and gravel into the flat <b>outwash plain</b>, where Olmsted and Vaux dug the Lake. Students measure the elevation change with phone altimeters, look for erratic boulders, and find the edge. Use it as the warm-up for Green-Wood, or in place of Green-Wood if you can't book it.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Short version: choose only the closest two stops (e.g., Lookout Hill + Lake, or Battle Pass + Long Meadow).</p></div></li>
+<li><div class="t">4–12</div><div><h4>Stop 1</h4><p>Elevation reading; describe the slope and sediment.</p></div></li>
+<li><div class="t">12–28</div><div><h4>Stop 2</h4><p>Elevation reading; boulder comparison.</p></div></li>
+<li><div class="t">28–36</div><div><h4>Profile</h4><p>Sketch a cross-section: ice → moraine → outwash plain.</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">41–45</div><div><h4>Exit slip</h4></div></li>
+</ol>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Hypothesis: <i>If the hills are a pile the ice dropped, then the land should drop off to the south and be full of mixed-up, rounded boulders.</i> Roles: altimeter, recorder, rock spotter.</p></div></li>
+<li><div class="t">5–15</div><div><h4>Walk to Battle Pass</h4><p>Elevation reading #1. This gap in the moraine ridge is where Americans tried to hold the British on Aug 27, 1776 (Battle of Long Island). The ridge was the defensive line.</p></div></li>
+<li><div class="t">15–35</div><div><h4>The Ravine and Boulder Bridge</h4><p>Steep valley cut into glacial deposits. Boulder Bridge is built of glacial erratics. Rock spotters compare 3 boulders: size, roundness, rock type. Are they the same rock? Is any bedrock exposed? (No.)</p></div></li>
+<li><div class="t">35–50</div><div><h4>Lookout Hill</h4><p>Elevation reading #2 at the summit (~186 ft, the park's high point). Look south: the land flattens out.</p></div></li>
+<li><div class="t">50–65</div><div><h4>Down to the Lake</h4><p>Elevation readings every 2 minutes on the way down. At the shore (reading #3), ask: <i>Why is the flat land here, and the hills there?</i></p></div></li>
+<li><div class="t">65–78</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">78–90</div><div><h4>Build the profile</h4><p>Groups plot elevation vs. distance and label moraine, outwash plain, and the ice margin. Exit slip below.</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Elevation at each stop (phone GPS/barometer altimeter, ft)</li><li>Boulder table: size, roundness, rock type</li><li>Cross-section sketch labeled moraine / outwash plain / ice edge</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Phone altimeters drift; take two readings and average, and calibrate at the Lake (about the same level all day).</li><li>Stay on paths in the Ravine (restoration areas are fenced).</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>About 20,000 years ago the ice front stood here. Use your profile to argue where it was, and what Earth's orbit had to do with it melting.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NYC Landmarks Preservation Commission, Prospect Park Scenic Landmark report (1975): moraine, Lookout Hill 186 ft</li><li>NYC Parks, "Hot Rocks: A Geological History of NYC Parks" (Boulder Bridge erratics)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-shadow">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min · repeat monthly</span><span class="ft-badge">Unit 4 Seasons</span></div>
+<h3>Noon Shadow Station</h3>
+<p class="ft-where"><b>Where:</b> Any open spot near your entrance: Long Meadow edge, or the schoolyard</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school (or stay in the schoolyard).</p>
+<p class="ft-why">Students measure the noon shadow of a 1.00 m stick and compare it with the shadow predicted from Brooklyn's latitude (40.7° N) and the date. Repeating it every month, or at least near the equinox and in December, gives them their own seasons data set for the packet's "spread of light" ideas.</p>
+<p class="ft-where"><b>Numbers:</b> Predicted noon shadow of a vertical 1.00 m stick at 40.66° N (computed: sun altitude = 90° − 40.66° + solar declination).</p><div class="scroll"><table><thead><tr><th>Date</th><th>Noon sun altitude</th><th>Shadow length</th></tr></thead><tbody><tr><td>Sep 15</td><td>52°</td><td>0.77 m</td></tr><tr><td>Oct 15</td><td>41°</td><td>1.16 m</td></tr><tr><td>Nov 15</td><td>31°</td><td>1.67 m</td></tr><tr><td>Dec 21 (solstice)</td><td>26°</td><td>2.06 m</td></tr><tr><td>Jan 15</td><td>28°</td><td>1.87 m</td></tr><tr><td>Feb 15</td><td>37°</td><td>1.34 m</td></tr><tr><td>Mar 20 (equinox)</td><td>49°</td><td>0.86 m</td></tr><tr><td>Apr 15</td><td>59°</td><td>0.60 m</td></tr><tr><td>May 15</td><td>68°</td><td>0.40 m</td></tr><tr><td>Jun 15</td><td>73°</td><td>0.31 m</td></tr></tbody></table></div>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: meter stick, small level or plumb line, tape measure, protractor, IR thermometer (optional). Schedule the period that contains solar noon.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Set up</h4><p>Stand the stick vertically on flat ground (check with the level).</p></div></li>
+<li><div class="t">9–25</div><div><h4>Measure</h4><p>Measure shadow length at 5-minute intervals around solar noon; the shortest is noon. Measure the sun's angle two ways: protractor along a string from the stick top to the shadow tip, and calculate it from tan(angle) = 1.00 ÷ shadow.</p></div></li>
+<li><div class="t">25–32</div><div><h4>Surface heat</h4><p>Optional: IR thermometer on the same patch of grass in sun this month vs. last month.</p></div></li>
+<li><div class="t">32–37</div><div><h4>Compare</h4><p>Compare with the prediction table and the previous months' data on the class chart.</p></div></li>
+<li><div class="t">37–42</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">42–45</div><div><h4>Exit slip</h4><p><i>Our shadow got longer from September to December. Explain why it was colder, using the angle.</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Date, time of shortest shadow, shadow length</li><li>Measured sun angle vs. predicted</li><li>Running class graph: shadow length by month</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li><b>Never look at the Sun.</b> Measure only the shadow.</li><li>Solar noon in Brooklyn falls between about 11:40 and 12:10 EST (12:40–1:10 EDT); get the exact time for your date from the NOAA Solar Calculator (gml.noaa.gov/grad/solcalc).</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Is the noon Sun ever directly overhead in NYC? Use the table to prove it.</i> (No: the highest is 73° in June.)</p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NOAA Global Monitoring Laboratory Solar Calculator</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-heat">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 6 Land Use · Unit 4 Climate Feedbacks</span></div>
+<h3>Surface Temperature Survey: Park vs. Pavement</h3>
+<p class="ft-where"><b>Where:</b> Your nearest park entrance and the street outside it: asphalt, concrete, lawn in sun, lawn in shade, under tree canopy, and the Lake if it's close</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Students collect a real data set of surface and air temperatures across land covers. For <b>Land Use</b> (Day 2: Land Use and Heat in NYC: Collecting Data) this is their own version of the heat-island data. For <b>Climate Feedbacks</b> (Day 6: Ice and Radiation) it tests the packet's claim that dark surfaces absorb more sunlight than light ones, which is the albedo idea behind the ice-albedo loop.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: 1 IR thermometer per group (cheap ones work), 1 air thermometer, phones for photos, white and black paper squares.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Assign each group 2 land covers. Measure on the street before entering the park.</p></div></li>
+<li><div class="t">9–28</div><div><h4>Measure</h4><p>At each site: 3 IR readings of the surface, air temp at 1 m in shade, sun/cloud, photo. Lay the white and black squares in the sun for 5 minutes and measure both.</p></div></li>
+<li><div class="t">28–33</div><div><h4>Share</h4><p>Groups call out averages; a recorder fills the class table.</p></div></li>
+<li><div class="t">33–38</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">38–45</div><div><h4>Graph and exit</h4><p>Bar graph by land cover. Exit slip: <i>Which surface would you replace to cool your block? What's the tradeoff?</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Surface temp (3 readings, average) for each land cover</li><li>Air temp at 1 m</li><li>Black vs. white square temps</li><li>Time, sky cover, date</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Works best on a sunny day; the differences can be 20 °F or more in warm months but shrink in winter.</li><li>Compare against the city-wide map used in the Land Use packet so students see their data fit the pattern.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Your data: which land cover was hottest? Connect it to absorbing vs. reflecting sunlight, and to why melting sea ice speeds warming.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Student-collected data (record date, time and sky conditions)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-carbon">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 6 Burning Fossil Fuels · Unit 4 Climate Feedbacks</span></div>
+<h3>How Much Carbon Is in That Tree?</h3>
+<p class="ft-where"><b>Where:</b> Any stand of large trees near your entrance (Long Meadow edges, Concert Grove, Ravine paths)</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Students measure real trees and estimate the carbon each one has pulled from the air, using the USDA Forest Service <b>i-Tree MyTree</b> tool. Then they compare that number with the CO₂ from a car trip or a year of a household's electricity. This puts the carbon-cycle model (Fossil Fuels Day 6; Feedbacks Day 2) in kilograms they measured themselves.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: tape measures (cloth), field sheet, phones.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4></div></li>
+<li><div class="t">9–27</div><div><h4>Measure 3 trees per group</h4><p>Circumference at 1.37 m (4.5 ft, "breast height"); divide by π for diameter (DBH). Identify species (use iNaturalist or the leaf key). Note sun exposure and condition.</p></div></li>
+<li><div class="t">27–33</div><div><h4>Run i-Tree</h4><p>Enter species, DBH and location in i-Tree MyTree (mytree.itreetools.org) to get carbon stored and sequestered per year.</p></div></li>
+<li><div class="t">33–38</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">38–45</div><div><h4>Compare</h4><p>Per year, how many trees would it take to offset one student's daily round trip by car? (Use EPA: about 400 g CO₂ per mile for an average car.)</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Species, circumference, DBH for 3 trees</li><li>i-Tree: carbon stored (kg) and CO₂ removed per year</li><li>Trees needed to offset your chosen activity</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Don't harm bark: no tacks or nails; tape measure only.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Trees are a carbon reservoir. Where does that carbon go if the tree burns or rots? What about carbon in coal?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>USDA Forest Service i-Tree MyTree</li><li>U.S. EPA, Greenhouse Gas Emissions from a Typical Passenger Vehicle (~400 g CO₂/mile)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-weather">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 5 Wind · Unit 5 Water</span></div>
+<h3>Park Weather Station: Wind, Humidity, Pressure</h3>
+<p class="ft-where"><b>Where:</b> Long Meadow (open) vs. a sheltered spot: the Ravine or the lee side of a hill/tree line</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Students take the same observations that go into a <b>station model</b>: temperature, dew point, pressure, wind speed and direction, and cloud cover. They take them in two places 200 m apart and see how much trees and hills change the wind. Back in class they compare their station model with the official NWS observation from Central Park (KNYC) at the same hour.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear per group: thermometer, sling psychrometer (or a digital hygrometer), handheld anemometer if you have one, a strip of flagging tape on a stick, compass (phone), phone barometer app.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Open site first.</p></div></li>
+<li><div class="t">9–20</div><div><h4>Open site</h4><p>Record temp, wet- and dry-bulb (→ dew point and relative humidity with the ESRT charts), pressure (mb), wind speed, direction (where it comes <b>from</b>), and cloud cover in eighths.</p></div></li>
+<li><div class="t">20–31</div><div><h4>Sheltered site</h4><p>Same observations. Look for storm damage: snapped limbs, uprooted trees, which side they fell toward.</p></div></li>
+<li><div class="t">31–36</div><div><h4>Station model</h4><p>Each group draws one station model for each site.</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">41–45</div><div><h4>Compare to NWS</h4><p>Pull up KNYC/KLGA hourly observations (forecast.weather.gov/data/obhistory/KNYC.html). How close were you? Why might the wind differ?</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Two full sets of observations (open vs. sheltered)</li><li>Two station models</li><li>Difference from the NWS observation at the same hour</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Wind tends to peak midafternoon; pressure changes are clearest on a day a front is passing (check the NWS forecast discussion).</li><li>Wind Day 8 (station models) or Water Day 3 (air masses) are good fits.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Explain why the wind was weaker in the sheltered spot, and how that idea might become a solution for wind damage (windbreaks, tree planting) with one tradeoff.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NWS New York observations (forecast.weather.gov/data/obhistory/KNYC.html)</li><li>NYS ESS Reference Tables: Dew Point and Relative Humidity charts</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-water">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 90-min lab day · or 45-min infiltration-only version</span><span class="ft-badge">Unit 5 Water · Unit 5 Flooding · Unit 6 Land Use</span></div>
+<h3>Where Does the Rain Go? Infiltration and the Park Watercourse</h3>
+<p class="ft-where"><b>Where:</b> Prospect Park watercourse: the Pools → Ambergill Falls → Binnen Falls → Lullwater → the Lake; plus lawn, path and woodland test spots</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Students time how fast water soaks into lawn, woodland mulch and compacted ground, which is real infiltration data. Then they follow the park's watercourse down to <b>Brooklyn's only lake</b>. The surprise: the "stream" is fed by a <b>city water pipe</b>, not a spring, because glacial sand drains so fast. It's a designed watershed, which makes it a good model for flood-control design.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Nearest lawn + path.</p></div></li>
+<li><div class="t">9–30</div><div><h4>Infiltration tests</h4><p>As in the long version, three surfaces, two trials.</p></div></li>
+<li><div class="t">30–36</div><div><h4>Storm drain hunt</h4><p>Map where runoff from the paved drive goes.</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">41–45</div><div><h4>Exit slip</h4></div></li>
+</ol>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Gear per group: a metal can or 15 cm PVC ring with both ends open, a 500 mL bottle of water, a timer, a ruler.</p></div></li>
+<li><div class="t">5–15</div><div><h4>Walk to the Pools</h4><p>Near Park West / the Long Meadow's west edge.</p></div></li>
+<li><div class="t">15–35</div><div><h4>Infiltration tests</h4><p>Push the ring 2 cm into the ground, pour in 500 mL, and time until it's gone. Test lawn, woodland mulch, the compacted edge of a path, and a bare dirt spot. Run 2 trials each.</p></div></li>
+<li><div class="t">35–60</div><div><h4>Follow the water</h4><p>Walk downstream: the Pools → Ambergill Falls → Binnen Falls → the Lullwater. At each stop: where would rain falling here end up? Look for storm drains and catch basins on the paved drives.</p></div></li>
+<li><div class="t">60–70</div><div><h4>The Lake</h4><p>The Lake is the low point (the outwash plain). It collects runoff from paths and drives. Is it tidal? (No: fresh water, not connected to the harbor.)</p></div></li>
+<li><div class="t">70–80</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">80–90</div><div><h4>Graph</h4><p>Infiltration rate (mL/min) by surface; exit slip.</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Infiltration time and rate for each surface (2 trials)</li><li>Map of where rain on 3 surfaces ends up</li><li>Claim: which surface makes flooding worse, with evidence</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>The watercourse's source is a city supply pipe at Fallkill Falls (Prospect Park Alliance).</li><li>Do not let students touch or wade in the Lake: summer harmful algal blooms happen; check NYS DEC HABs notices.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Your street is mostly asphalt. Use your infiltration rates to explain why Hurricane Ida's 2021 rain flooded basement apartments, and pick a design that would help.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Prospect Park Alliance, "Explore Prospect Park's Waterways" (city-supply-fed watercourse; Brooklyn's only lake)</li><li>Student-collected data</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-moon">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min</span><span class="ft-badge">Unit 5 Flooding (Moon Phases)</span></div>
+<h3>Daytime Moon: Phases in Real Sunlight</h3>
+<p class="ft-where"><b>Where:</b> Any open lawn near your entrance (the Long Meadow is ideal)</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Around <b>first quarter</b>, the Moon is up in the afternoon sky. Students hold a white ball at arm's length in real sunlight next to the real Moon. The ball shows the <b>same phase</b> as the Moon because the Sun lights both from the same side. Then they measure the Sun–Moon angle with their fists: about 90° at first quarter. This is the Day 2–3 phase model done outside.</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: a white ball (styrofoam or ping-pong) on a pencil for each student or pair. Choose a clear day 1–4 days after new moon or near first quarter, in an afternoon period.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk and find the Moon</h4><p>Look east to south. <b>Never look at the Sun.</b></p></div></li>
+<li><div class="t">9–25</div><div><h4>Moon-ball</h4><p>Stand with your back partly to the Sun; hold the ball up next to the Moon and match its phase. Turn slowly and watch the ball's phase change.</p></div></li>
+<li><div class="t">25–32</div><div><h4>Measure the angle</h4><p>A fist at arm's length ≈ 10°. Count fists from the Moon to a point well away from the Sun (point at the Sun only with your arm, never your eyes). Expect about 90° at first quarter.</p></div></li>
+<li><div class="t">32–37</div><div><h4>Predict</h4><p>Where and when will the Moon be in 4 days? 7 days?</p></div></li>
+<li><div class="t">37–42</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">42–45</div><div><h4>Exit slip</h4><p><i>Explain why the ball and the Moon looked the same, using Sun, Moon and Earth positions.</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Sketch of the Moon's phase and the ball's phase</li><li>Sun–Moon angle in fists → degrees</li><li>Date and time; prediction for next week</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Check exact dates on the USNO Moon Phases table (aa.usno.navy.mil/data/MoonPhases).</li><li>Strict rule: no one looks at the Sun, with or without sunglasses.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>The Lake has no tides, but the Gowanus Canal does. Why?</i> (The Lake isn't connected to the ocean; tides are a whole-ocean bulge.)</p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>U.S. Naval Observatory, Phases of the Moon</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="pp" id="ft-pp-bio">
+<div class="ft-badges"><span class="ft-badge k">🌳 Prospect Park</span><span class="ft-badge">⏱ 45 min · or 90-min lab day</span><span class="ft-badge">Unit 6 Land Use · Unit 6 Mining</span></div>
+<h3>BioBlitz: Brooklyn's Last Forest vs. the Lawn</h3>
+<p class="ft-where"><b>Where:</b> The Ravine (Brooklyn's last forest, per Prospect Park Alliance) vs. the Long Meadow lawn</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from school.</p>
+<p class="ft-why">Students count species in a 5 m × 5 m plot of forest and one of mowed lawn and post the observations to <b>iNaturalist</b>, where they become real biodiversity data that scientists use. It gives them a local, measured example of what land conversion does, before they read about the Amazon (Land Use Day 7) or mountaintop removal (Mining Days 1 and 4).</p>
+<h4 class="ft-sub">Minute by minute · 45-minute period</h4>
+<p class="ft-where">Times assume your nearest Prospect Park entrance is about a 5-minute walk from school. Pick the site closest to that entrance for 45-minute trips.</p>
+<ol class="sched" aria-label="Minute by minute, 45 minutes">
+<li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear: 4 tent stakes + 20 m string per group, phones with iNaturalist (or Seek for students under 13), hand lens.</p></div></li>
+<li><div class="t">4–9</div><div><h4>Walk</h4><p>Lawn plot first if it's closer.</p></div></li>
+<li><div class="t">9–20</div><div><h4>Plot 1</h4><p>Stake a 5 m × 5 m square. Count all species you can tell apart (plants, insects, fungi, birds that land). Photograph each new one.</p></div></li>
+<li><div class="t">20–32</div><div><h4>Plot 2</h4><p>Same, in the other habitat.</p></div></li>
+<li><div class="t">32–36</div><div><h4>Tally</h4><p>Number of species and total organisms; which plot has more layers (canopy, shrubs, ground)?</p></div></li>
+<li><div class="t">36–41</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">41–45</div><div><h4>Exit slip</h4><p><i>If the forest plot were paved, which species would lose their home first? Why?</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Species count and abundance for each plot</li><li>Number of vegetation layers</li><li>Links to your iNaturalist observations</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Stay on paths in the Ravine; set the forest plot at a path edge, not inside restoration fencing.</li><li>No collecting. Photos only.</li><li>iNaturalist's minimum age is 13; younger students can use Seek or share a teacher account.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Biodiversity is a resource. Use your counts to argue whether a new development should replace forest or lawn, and name a tradeoff.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>iNaturalist (California Academy of Sciences & National Geographic)</li><li>Prospect Park Alliance (the Ravine as Brooklyn's last forest)</li></ul></div>
+</article></section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Overview</a><span></span></div>
+</div>
+<div class="view" id="green-wood" data-phase="field" hidden>
+  <header class="dayhead"><div class="eyebrow">Field Trip Planner</div><h2>Green-Wood: glaciers and stones</h2><p class="q">Brooklyn's highest hill is a pile the ice sheet left behind. <a href="field-trips-greenwood-sheet.html">Print the student field sheet →</a></p></header>
+  <section class="block"><ul class="ft-toc"><li><a href="#ft-gw-glacier" data-j="ft-gw-glacier">Green-Wood Glaciers: Standing on the Edge of the Ice Age<small>Unit 4 Past &amp; Future · Unit 4 Earth–Sun Dynamics · Unit 3 Plate Boundaries</small></a></li><li><a href="#ft-gw-stones" data-j="ft-gw-stones">Gravestone Weathering and Where the Stones Came From<small>Unit 6 Burning Fossil Fuels · Unit 6 Mining · Unit 3 Plate Boundaries</small></a></li></ul></section>
+  <section class="block"><article class="ft-trip" data-kind="gw" id="ft-gw-glacier">
+<div class="ft-badges"><span class="ft-badge k">🪨 Green-Wood</span><span class="ft-badge">⏱ 90-min lab day (tight) · half day recommended</span><span class="ft-badge">Unit 4 Past &amp; Future · Unit 4 Earth–Sun Dynamics · Unit 3 Plate Boundaries</span></div>
+<h3>Green-Wood Glaciers: Standing on the Edge of the Ice Age</h3>
+<p class="ft-where"><b>Where:</b> Green-Wood Cemetery: Battle Hill (Brooklyn's highest natural point, ~216 ft), the glacial kettle ponds (Sylvan Water, Valley Water and others), and erratic boulders along the drives</p>
+<p class="ft-travel"><b>Getting there:</b> Walk, or take the R to 25 St for the Main Gate (5th Ave &amp; 25th St). Green-Wood also has a Fort Hamilton Parkway gate (F/G to Fort Hamilton Pkwy) and other gates; use the one on your confirmation. <b>The gates are far apart.</b></p>
+<p class="ft-why">Green-Wood is built on the <b>Harbor Hill terminal moraine</b>, the pile of rock and sediment the Laurentide Ice Sheet left at its southern edge about 20,000 years ago. The cemetery's designers kept the hills and its <b>kettle ponds</b>, which formed where buried blocks of ice melted and left closed hollows. Students collect the evidence a geologist would use: elevation, hollows with no stream feeding them, mixed boulders that don't match each other, and the view south to the flat outwash plain. At the summit they reconstruct a world where the ice front stood here, sea level was about 120 m (400 ft) lower, and the coast was roughly 75–100 miles southeast. That is the Unit 4 story: orbital changes (Milankovitch) plus feedbacks ended the ice age.</p>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief (in class)</h4><p>Hand out the field sheet. Claim to test: <i>Battle Hill is made of material the ice sheet dumped.</i> Groups of 3: navigator/altimeter, recorder, observer.</p></div></li>
+<li><div class="t">5–25</div><div><h4>Travel</h4><p>Walk or take the R to the Main Gate (or the gate on your booking). Elevation reading #1 at the gate. Rules (below).</p></div></li>
+<li><div class="t">25–40</div><div><h4>Battle Hill summit</h4><p>Elevation reading #2. Face southwest toward the harbor (Minerva statue saluting the Statue of Liberty). <b>Sketch:</b> ice to the north, the moraine here, the flat outwash plain to the south. Read aloud: sea level 120 m lower; the Hudson flowed across dry land to the edge of the continental shelf. On Aug 27, 1776, fighting in the Battle of Long Island reached this ridge.</p></div></li>
+<li><div class="t">40–55</div><div><h4>Kettle pond</h4><p>At the nearest pond: walk part of the edge. Is there a stream flowing in? (None by nature; the pond sits in a closed hollow.) Ask: <i>How could a hole form in the middle of a pile of sediment?</i> Introduce buried ice blocks.</p></div></li>
+<li><div class="t">55–65</div><div><h4>Erratic hunt</h4><p>On the way out, find 3 natural boulders (not carved stones). Record size, roundness and rock type. Do they match each other? Brooklyn's bedrock is buried deep, so these came from somewhere else.</p></div></li>
+<li><div class="t">65–85</div><div><h4>Travel back</h4></div></li>
+<li><div class="t">85–90</div><div><h4>Exit slip</h4><p><i>Name two pieces of evidence that the ice sheet stopped at Battle Hill.</i></p></div></li>
+</ol>
+<h4 class="ft-sub">Half-day version · clock from departure</h4>
+<ol class="sched" aria-label="Minute by minute, half day">
+<li><div class="t">0:00</div><div><h4>Brief</h4><p>Same as above, at school.</p></div></li>
+<li><div class="t">0:20</div><div><h4>Arrive</h4><p>Gate check-in, restrooms, rules.</p></div></li>
+<li><div class="t">0:35</div><div><h4>Battle Hill</h4><p>As above, plus a 360° sketch and an elevation transect down the south slope (a reading every 50 m).</p></div></li>
+<li><div class="t">1:05</div><div><h4>Kettle ponds</h4><p>Visit two ponds; compare depth/shape; sketch a cross-section of a kettle forming.</p></div></li>
+<li><div class="t">1:35</div><div><h4>Erratics + stone survey</h4><p>Erratic hunt, then a headstone weathering mini-study (see the Gravestone Weathering trip): 10 marble and 10 granite stones, date vs. legibility.</p></div></li>
+<li><div class="t">2:15</div><div><h4>Data circle</h4><p>Groups share; build the class claim at the pond edge.</p></div></li>
+<li><div class="t">2:30</div><div><h4>Travel back</h4></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Elevation at gate, summit, pond (and transect if half day)</li><li>Kettle pond: inflow? outflow? shape sketch</li><li>Erratic table: size, roundness, rock type</li><li>Summit sketch: ice → moraine → outwash plain, with sea level and coastline 20,000 years ago</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li><b>Book it.</b> Green-Wood is an active cemetery. Email education@green-wood.com about a self-guided high school visit, or request a <b>custom program</b> at least 4 weeks ahead. Their glacier program ("Frozen in Time") is designed for grades 2–5, but a custom version can be built. Standard school programs are booked at least 2 weeks ahead, run Mon–Fri 10 a.m.–1 p.m., hold up to 30 people including chaperones, and in 2026 cost $120 (Title I) / $180 (public) walking. Schools in Assembly District 44 may get one free.</li><li><b>Gate:</b> arrive at the exact gate on your confirmation; wrong-gate arrivals can be cancelled.</li><li><b>Respect:</b> stay on drives and paths; never sit on, climb or touch monuments; no gravestone rubbings; go quiet and give way if you see a funeral.</li><li>Routes are hilly and not ADA-compliant; tell Green-Wood about mobility needs (their trolley program is accessible).</li><li>Winter is fine, even better: with the leaves down you can see the landforms. Bring water; refill stations are by the Main and Fort Hamilton Parkway gates.</li><li>Scout the route on Green-Wood's map (green-wood.com) the week before; pick the pond nearest your route to Battle Hill.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Earth–Sun Dynamics: what changed in Earth's orbit and tilt to end the ice age that built Battle Hill? Past &amp; Future: if all of today's ice melted, where would the coastline go?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Green-Wood Cemetery, School Programs (green-wood.com/on-site-programs)</li><li>NYC Landmarks Preservation Commission and Wikipedia, Green-Wood Cemetery / Battle Hill (Harbor Hill moraine; kettle ponds; 216 ft)</li><li>Sea level ~120 m lower at the Last Glacial Maximum: NOAA / IPCC AR6 WG1 Ch. 9</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="gw" id="ft-gw-stones">
+<div class="ft-badges"><span class="ft-badge k">🪨 Green-Wood</span><span class="ft-badge">⏱ 90-min lab day · or add to the glacier half day</span><span class="ft-badge">Unit 6 Burning Fossil Fuels · Unit 6 Mining · Unit 3 Plate Boundaries</span></div>
+<h3>Gravestone Weathering and Where the Stones Came From</h3>
+<p class="ft-where"><b>Where:</b> Green-Wood Cemetery: any older section with 19th-century marble, brownstone and granite stones (near the Main Gate is fine)</p>
+<p class="ft-travel"><b>Getting there:</b> Walk, or take the R to 25 St (Main Gate). Use the gate on your confirmation.</p>
+<p class="ft-why">Every headstone has a <b>date</b> carved on it, so a cemetery is a weathering experiment that has run for 180 years. Students score how readable marble and granite stones are against their dates. Marble is calcium carbonate, which dissolves in acid rain from burning coal and oil; granite barely changes. That is the same carbonate chemistry as <b>ocean acidification</b> (Fossil Fuels Day 7). Then they ask where each stone was <b>quarried</b>: brownstone from rift-basin sandstone, marble from metamorphosed limestone, granite from cooled magma. That connects to Mining and to how New York's rocks formed (Plate Boundaries Day 8).</p>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Legibility scale 1–5 (5 = sharp edges; 1 = unreadable). Each group gets a section and a quota: 10 marble, 10 granite, any brownstone.</p></div></li>
+<li><div class="t">5–25</div><div><h4>Travel</h4><p>To the gate on your booking.</p></div></li>
+<li><div class="t">25–60</div><div><h4>Survey</h4><p>For each stone: carved death date, rock type (marble: white/gray, sugary, fizzes in acid; we will NOT test it, use sugary texture; granite: speckled crystals; brownstone: reddish-brown, sandy layers), legibility score, which side faces the weather, photo.</p></div></li>
+<li><div class="t">60–65</div><div><h4>Quick look</h4><p>Compare two stones of the same age: one marble, one granite.</p></div></li>
+<li><div class="t">65–85</div><div><h4>Travel back</h4></div></li>
+<li><div class="t">85–90</div><div><h4>Plan the graph</h4><p>Each group graphs legibility vs. year for each rock type (finish for homework or next day).</p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Table: year, rock type, legibility 1–5, facing direction (20+ stones)</li><li>Scatter plot: legibility vs. year, one color per rock type</li><li>Rock type → how it formed → where it was likely quarried</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li><b>No acid tests, no rubbings, no touching fragile stones.</b> Identify by look only.</li><li>Same booking and conduct rules as the glacier trip (education@green-wood.com).</li><li>Brownstone in NYC came largely from Portland, Connecticut and New Jersey quarries in Triassic–Jurassic rift-basin sandstone. Present that as typical, not certain for any single stone.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Marble stones from the 1800s are worse than granite stones of the same age. Use the carbonate chemistry from Day 7 to explain why, and predict what more acidic oceans do to shells.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>U.S. EPA, Acid Rain: Effects on Buildings and Materials</li><li>Student-collected data</li></ul></div>
+</article></section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Overview</a><span></span></div>
+</div>
+<div class="view" id="subway" data-phase="field" hidden>
+  <header class="dayhead"><div class="eyebrow">Field Trip Planner</div><h2>Subway trips</h2><p class="q">When a unit needs bedrock, a museum, or the ocean.</p></header>
+  <section class="block"><ul class="ft-toc"><li><a href="#ft-amnh-space" data-j="ft-amnh-space">AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites<small>Unit 1 · Unit 2 Origin of the Universe · Unit 2 Asteroid Orbits</small></a></li><li><a href="#ft-amnh-earth" data-j="ft-amnh-earth">AMNH Hall of Planet Earth and the Halls of Gems and Minerals<small>Unit 2 Coevolution · Unit 3 Earth's Interior · Unit 3 Energy &amp; Matter · Unit 3 Plate Boundaries · Unit 6 Mining</small></a></li><li><a href="#ft-central-park" data-j="ft-central-park">Central Park Bedrock and Weather: Umpire Rock, Belvedere Castle<small>Unit 3 Plate Boundaries (Constructing New York State) · Unit 3 Earth's Interior · Unit 5 Wind</small></a></li><li><a href="#ft-inwood" data-j="ft-inwood">Inwood Hill Park: Marble, Potholes and the Palisades<small>Unit 3 Plate Boundaries · Unit 3 Energy &amp; Matter</small></a></li><li><a href="#ft-gowanus" data-j="ft-gowanus">Gowanus Canal: Tides, Sewers and Sandy<small>Unit 5 Flooding · Unit 5 Water · Unit 6 Land Use</small></a></li><li><a href="#ft-coney" data-j="ft-coney">Coney Island: Sea Breeze, Beach and Storm Surge<small>Unit 5 Wind · Unit 5 Flooding · Unit 4 Past &amp; Future</small></a></li><li><a href="#ft-bbp" data-j="ft-bbp">Brooklyn Bridge Park: Designing for Rising Water<small>Unit 5 Flooding · Unit 4 Past &amp; Future</small></a></li><li><a href="#ft-jamaica-bay" data-j="ft-jamaica-bay">Jamaica Bay Wildlife Refuge: Marshes, Breaches and Birds<small>Unit 5 Flooding · Unit 6 Land Use</small></a></li><li><a href="#ft-newtown" data-j="ft-newtown">Newtown Creek: The Legacy of Oil and the City's Wastewater<small>Unit 6 Burning Fossil Fuels · Unit 6 Land Use</small></a></li><li><a href="#ft-bbg" data-j="ft-bbg">Brooklyn Botanic Garden: A Green Roof Up Close<small>Unit 6 Land Use (Green Roofs performance task) · Unit 4 Climate Feedbacks</small></a></li><li><a href="#ft-freshkills" data-j="ft-freshkills">Freshkills Park: From Landfill to Park<small>Unit 6 Land Use · Unit 6 Burning Fossil Fuels</small></a></li></ul></section>
+  <section class="block"><article class="ft-trip" data-kind="sub" id="ft-amnh-space">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Half day (subway)</span><span class="ft-badge">Unit 1 · Unit 2 Origin of the Universe · Unit 2 Asteroid Orbits</span></div>
+<h3>AMNH Rose Center: Cosmic Pathway and the Hall of Meteorites</h3>
+<p class="ft-where"><b>Where:</b> American Museum of Natural History, Central Park West at 79th St (Rose Center for Earth and Space, Hall of the Universe, Arthur Ross Hall of Meteorites)</p>
+<p class="ft-travel"><b>Getting there:</b> B or C to 81 St–Museum of Natural History; or 2/3 to 72 St / 1 to 79 St and walk. About 45–60 min each way from the Prospect Park area (B/Q at Prospect Park/7 Av, 2/3 at Grand Army Plaza).</p>
+<p class="ft-why">The <b>Cosmic Pathway</b> is a ramp that walks 13 billion years of cosmic history, with all of human history in the width of a hair at the end. <b>Scales of the Universe</b> compares sizes from galaxies to atoms. The <b>Willamette Meteorite</b> (15.5 tons, iron) and the 34-ton Cape York meteorite <b>Ahnighito</b> are real asteroid fragments students can touch or stand next to. The Hayden Planetarium space show is an optional add-on.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Before: assign each group one hall and 3 "find and photograph" targets tied to the packet (e.g., a redshifted spectrum; an iron meteorite's crystal pattern; where the Sun is on the Cosmic Pathway).</li><li>On site (~2 hrs): Cosmic Pathway → Scales of the Universe → Hall of the Universe (Willamette) → Hall of Meteorites. Optional: Hayden space show.</li><li>After: each group teaches its 3 finds in a 2-minute gallery share.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>3 photos + captions linking each exhibit to a packet idea</li><li>One number per hall (age, distance, mass) with the exhibit as the source</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>NYC school groups get free general admission on weekdays (the free offer currently also covers some ticketed exhibitions). Book through AMNH Central Reservations, 212-769-5200 (Mon–Fri, 9–5); payment or a purchase order is due 2 weeks before. Space shows cost extra. Confirm current terms when you call.</li><li>Check the museum's Temporary Hall Closures page the week before.</li><li>Travel after 9:30 a.m. to avoid rush hour; ask your school about student OMNY cards / trip passes.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>On the Cosmic Pathway, how far in did you walk before Earth formed? Use it to explain why the Big Bang can't be observed directly.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>AMNH, Field Trips for School and Camp Groups (amnh.org/plan-your-visit/field-trips)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-amnh-earth">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Half day (subway)</span><span class="ft-badge">Unit 2 Coevolution · Unit 3 Earth's Interior · Unit 3 Energy &amp; Matter · Unit 3 Plate Boundaries · Unit 6 Mining</span></div>
+<h3>AMNH Hall of Planet Earth and the Halls of Gems and Minerals</h3>
+<p class="ft-where"><b>Where:</b> American Museum of Natural History: David S. and Ruth L. Gottesman Hall of Planet Earth; Allison and Roberto Mignone Halls of Gems and Minerals</p>
+<p class="ft-travel"><b>Getting there:</b> B or C to 81 St–Museum of Natural History. About 45–60 min each way from the Prospect Park area.</p>
+<p class="ft-why">The Hall of Planet Earth is organized around real rock samples. It shows how Earth formed its layers, mantle convection and plates, a black smoker chimney from a mid-ocean ridge, and the record of early life and oxygen, including banded iron formations. The mineral halls show the ores that metals are mined from. One trip serves several 5Es; give each class its own scavenger targets.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Before: pick the targets for your 5E. Coevolution: banded iron formation, stromatolites, the oldest rocks. Interior/Energy &amp; Matter: core/mantle samples, black smoker, convection. Plate Boundaries: rocks that record collisions. Mining: ore minerals and what's made from them.</li><li>On site (~2 hrs): Hall of Planet Earth (90 min, by section) → Gems and Minerals (30 min).</li><li>After: a claim–evidence chart using only museum evidence.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>5 specimens: name, age or location, which packet question it helps answer</li><li>One sketch of a specimen with a label explaining how it formed</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Same booking as above: NYC school groups get free weekday general admission via AMNH Central Reservations (212-769-5200); choose the Hall of Planet Earth as your Hall of Focus.</li><li>Combine with Central Park's Umpire Rock (10-minute walk) for a full-day Unit 3 trip.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Which specimen was the strongest evidence for your 5E's big question, and why?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>AMNH, Gottesman Hall of Planet Earth and Mignone Halls (amnh.org/exhibitions/permanent)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-central-park">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Half day (subway) · combine with AMNH for a full day</span><span class="ft-badge">Unit 3 Plate Boundaries (Constructing New York State) · Unit 3 Earth's Interior · Unit 5 Wind</span></div>
+<h3>Central Park Bedrock and Weather: Umpire Rock, Belvedere Castle</h3>
+<p class="ft-where"><b>Where:</b> Central Park: Umpire Rock (near the Heckscher Ballfields, ~62nd St), Rat Rock, Vista Rock / Belvedere Castle (~79th St mid-park)</p>
+<p class="ft-travel"><b>Getting there:</b> B/Q from Prospect Park to 57 St–7 Av (Q) or 7 Av (B); or 2/3 to 59 St–Columbus Circle via transfer. Walk in at Columbus Circle. About 40–50 min.</p>
+<p class="ft-why">Brooklyn's bedrock is buried, but in Manhattan it sticks out. <b>Manhattan Schist</b> is metamorphic rock squeezed and heated when an ocean closed and an island arc collided with ancient North America, roughly 450 million years ago (the Taconic orogeny). That fits "Constructing New York State" exactly. Umpire Rock also has <b>glacial striations</b>, scratches cut by rocks dragged under the ice, and erratic boulders sit on top of the bedrock. Belvedere Castle on Vista Rock is next to the National Weather Service's <b>Central Park observing site</b>, the source of NYC's official weather records since 1869.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Stop 1 · Umpire Rock (30 min): foliation (parallel mica layers) vs. striations (scratches); measure striation direction with a phone compass; find an erratic. Climbing is common here, but keep students on the low, gentle slope.</li><li>Stop 2 · Rat Rock / nearby outcrops (15 min): same schist; sparkly mica, garnets.</li><li>Stop 3 · Belvedere Castle (30 min): walk up through the Ramble; view the fenced NWS instruments from outside; read the NWS Central Park numbers for today on a phone.</li><li>Optional: continue to AMNH (8 min walk west) for the Hall of Planet Earth.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Striation direction (compass bearing) → which way the ice moved</li><li>Rock description: texture, minerals, layering</li><li>Today's NWS Central Park temperature, wind, pressure vs. your own reading</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>AMNH's free Central Park geology field guide (amnh.org) has a stop-by-stop teacher guide.</li><li>Signs and some websites give very different ages for the ice; the ice covering NYC reached its maximum roughly 20,000+ years ago (an older NYC Parks sign at Inwood says 50,000).</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Use the striation direction and the schist's foliation to tell two different stories about forces that shaped New York: one 450 million years ago, one 20,000 years ago.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>AMNH, Field Guide for the Geology of Central Park and New York City (teacher's guide PDF)</li><li>Central Park Conservancy, Umpire Rock</li><li>NWS New York (OKX), Central Park climate records (since 1869)</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-inwood">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Full day (subway)</span><span class="ft-badge">Unit 3 Plate Boundaries · Unit 3 Energy &amp; Matter</span></div>
+<h3>Inwood Hill Park: Marble, Potholes and the Palisades</h3>
+<p class="ft-where"><b>Where:</b> Inwood Hill Park, northern tip of Manhattan (Inwood Marble, Manhattan Schist, glacial potholes, view of the Palisades across the Hudson)</p>
+<p class="ft-travel"><b>Getting there:</b> A to Inwood–207 St (end of the line); about 75 min from the Prospect Park area.</p>
+<p class="ft-why">Manhattan's last natural forest sits on <b>Inwood Marble</b> (metamorphosed limestone from an ancient sea) and <b>Manhattan Schist</b>, both squeezed in the collisions that built the Appalachians. Glacial meltwater drilled potholes into the rock. From the overlook you see the <b>Palisades</b> across the Hudson: a thick layer of magma that intruded about 200 million years ago as Pangaea <b>rifted apart</b>, the same process as the Great Rift Valley in Energy &amp; Matter Day 4. One view, three plate-tectonic chapters.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Morning: the Clove and the potholes; marble vs. schist side by side.</li><li>Midday: the Hudson overlook. Sketch the Palisades cliff and label it as rift-related igneous rock.</li><li>Afternoon: salt marsh at the Harlem River edge (tidal; links to Unit 5).</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Rock comparison table: marble vs. schist</li><li>Palisades sketch with a rifting cross-section</li><li>Tide stage at the salt marsh vs. NOAA prediction</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Long trip: get full-day approval and parent consent.</li><li>Trails are steep and rocky; closed-toe shoes.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Put three NYC rocks on one timeline: collision (schist/marble), rifting (Palisades), glaciation (potholes, erratics).</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Merguerian &amp; Merguerian, Field Guide to Isham, Inwood and Central Parks (NYSGA 2016)</li><li>NYC Parks, Inwood Hill Park</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-gowanus">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ 90-min lab day (walk from the park's west side) · or half day</span><span class="ft-badge">Unit 5 Flooding · Unit 5 Water · Unit 6 Land Use</span></div>
+<h3>Gowanus Canal: Tides, Sewers and Sandy</h3>
+<p class="ft-where"><b>Where:</b> Gowanus Canal, from the Union St / Carroll St bridges to the 3rd St bridge and the Gowanus Canal Conservancy's sites</p>
+<p class="ft-travel"><b>Getting there:</b> Walk west from Park Slope (about 15–20 min from Prospect Park West), or F/G to Carroll St or 4 Av–9 St, R to Union St.</p>
+<p class="ft-why">The Gowanus is a <b>tidal</b> canal built on a former salt marsh, and its water rises and falls with the harbor. During <b>Sandy</b> (Oct 29, 2012) the surge flooded the surrounding streets. Hard rain overloads the combined sewers and dumps sewage into the canal (<b>combined sewer overflow</b>). Students mark the water level against a bulkhead, compare it with NOAA's tide prediction for The Battery, and look at the new flood-resilient design along the rezoned waterfront. It's the Flooding 5E in a place they can walk to.</p>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Pull up today's tide prediction for The Battery (NOAA station 8518750). Will the water be rising or falling while we're there?</p></div></li>
+<li><div class="t">5–25</div><div><h4>Walk</h4><p>To the Union St or Carroll St bridge.</p></div></li>
+<li><div class="t">25–40</div><div><h4>Tide watch</h4><p>Mark the waterline on a bulkhead or piling with a photo + a reference object; repeat at the end. Rising or falling? Matches NOAA?</p></div></li>
+<li><div class="t">40–55</div><div><h4>Sewers and runoff</h4><p>Find a CSO outfall pipe (marked with a sign) and the green infrastructure (bioswales/rain gardens) on nearby streets. What happens here in a 2-inch rain?</p></div></li>
+<li><div class="t">55–65</div><div><h4>Flood design</h4><p>Look at newer buildings: raised ground floors, flood walls, open space at the water's edge. Which criteria do they meet? Tradeoffs?</p></div></li>
+<li><div class="t">65–70</div><div><h4>Second tide mark</h4></div></li>
+<li><div class="t">70–85</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">85–90</div><div><h4>Exit slip</h4><p><i>Sandy's surge plus a high tide flooded this area. Name two things that made the water that high.</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Water level change (cm) between two times; NOAA prediction for the same times</li><li>Map of CSO outfalls and green infrastructure you found</li><li>One flood solution observed: criteria met, tradeoff</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>No contact with canal water (it's a Superfund site).</li><li>The Battery is ~4 km away, so tide timing will differ by minutes. Fine for the comparison.</li><li>Gowanus Canal Conservancy (gowanuscanalconservancy.org) runs school programs; ask about a guided visit.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Sandy's storm tide at The Battery reached 14.06 ft above mean lower low water, a record. Use spring tides and surge to explain how both added up.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NOAA Tides &amp; Currents, The Battery, NY (8518750)</li><li>NHC Tropical Cyclone Report: Hurricane Sandy (AL182012): 14.06 ft MLLW at The Battery</li><li>NYC DEP, Combined Sewer Overflows</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-coney">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Half day (subway)</span><span class="ft-badge">Unit 5 Wind · Unit 5 Flooding · Unit 4 Past &amp; Future</span></div>
+<h3>Coney Island: Sea Breeze, Beach and Storm Surge</h3>
+<p class="ft-where"><b>Where:</b> Coney Island / Brighton Beach boardwalk and beach</p>
+<p class="ft-travel"><b>Getting there:</b> Q (or F) direct from the Prospect Park area to Coney Island–Stillwell Av, about 30–40 min.</p>
+<p class="ft-why">On a sunny spring or early-fall day, the beach is the <b>bottle model at full scale</b>: the land heats faster than the ocean, air rises over land, and a cool <b>sea breeze</b> blows in from the water. Students measure sand vs. water temperatures and the wind direction to show it. The same beach shows <b>storm surge</b>: Sandy flooded Coney Island and wrecked parts of the boardwalk. They see dunes, the beach, and rebuilt infrastructure as designed flood solutions. They can also mark the tide line, linking Flooding Days 5–8.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Stop 1 · Beach (40 min): IR temps of dry sand, wet sand, water; air temp on the boardwalk vs. at the waterline; wind direction with flagging tape every 10 min.</li><li>Stop 2 · Wrack line and dunes (20 min): find the high-tide line; compare it with the NOAA tide prediction; dune grass and fences as flood defense.</li><li>Stop 3 · Boardwalk (20 min): Sandy flood heights; what was rebuilt and how. Optional: the New York Aquarium (paid) for ocean connections.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Sand vs. water temperature; wind direction over time</li><li>Labeled sketch: land heating → rising air → sea breeze</li><li>One coastal defense: what it protects, tradeoff</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Sea breezes are strongest on warm, sunny afternoons in spring and early fall; in winter use the trip for flooding only.</li><li>No swimming. Stay above the waterline in groups.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Explain today's wind using Wind Model 1 (the bottles). Then explain why Sandy's surge was worst here.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Student-collected data</li><li>NOAA Tides &amp; Currents</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-bbp">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Half day (subway)</span><span class="ft-badge">Unit 5 Flooding · Unit 4 Past &amp; Future</span></div>
+<h3>Brooklyn Bridge Park: Designing for Rising Water</h3>
+<p class="ft-where"><b>Where:</b> Brooklyn Bridge Park, Piers 1–6 (salt marsh, berms, waterfront designed to flood safely)</p>
+<p class="ft-travel"><b>Getting there:</b> 2/3 to Clark St or A/C to High St, about 25 min from Grand Army Plaza / 7 Av.</p>
+<p class="ft-why">The park was designed with sea level rise and storm surge in mind: raised berms, salt marsh edges, and plantings chosen to survive salt water. Sandy tested it in 2012. Students evaluate it the way the Flooding Elaborate (Day 9) and Past &amp; Future Explore 2 ask: what criteria does it meet, what are the tradeoffs, and would it work in their neighborhood? It also has a clear view of the harbor for watching the tide.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Stop 1 · Pier 1 salt marsh and riprap (25 min): what absorbs wave energy?</li><li>Stop 2 · Berms and lawn elevations (25 min): phone altimeter readings from waterline to the Promenade.</li><li>Stop 3 · Tide watch (20 min): mark and compare with NOAA; read the NPCC sea level projections for NYC.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Elevation profile from water to street</li><li>3 design features: what each protects against</li><li>Criteria and tradeoffs table</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Mostly flat and accessible.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>The NYC Panel on Climate Change projects that sea level here will keep rising through 2100. Would this design still work? What would you add?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>New York City Panel on Climate Change (NPCC4, 2024) sea level projections</li><li>Brooklyn Bridge Park Conservancy</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-jamaica-bay">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Full day (subway)</span><span class="ft-badge">Unit 5 Flooding · Unit 6 Land Use</span></div>
+<h3>Jamaica Bay Wildlife Refuge: Marshes, Breaches and Birds</h3>
+<p class="ft-where"><b>Where:</b> Jamaica Bay Wildlife Refuge, Gateway National Recreation Area (Broad Channel, Queens)</p>
+<p class="ft-travel"><b>Getting there:</b> A (Rockaway-bound) to Broad Channel, then ~0.75 mile walk; about 75 min.</p>
+<p class="ft-why">Salt marshes are natural flood buffers, and New York has lost most of its original marsh. Sandy breached the refuge's West Pond in 2012, and the National Park Service rebuilt it. Students walk the West Pond loop and see marsh as a flood defense and as habitat at the same time. This gives a strong comparison with built defenses in the Flooding Elaborate, and it is an excellent biodiversity site for Land Use.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Visitor center: NPS ranger orientation (book ahead).</li><li>West Pond loop (1.5 mi): marsh zones, the Sandy breach and repair, bird counts.</li><li>Lunch and data share at the visitor center.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Bird and plant species list (iNaturalist)</li><li>Marsh vs. seawall: pros and cons from what you saw</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Contact Gateway NRA education staff (nps.gov/gate) to arrange a ranger-led program.</li><li>Exposed site: dress for wind; bring water and lunch.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Marsh or seawall: which better meets the criteria for protecting Broad Channel? Use evidence from today.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>National Park Service, Gateway National Recreation Area: Jamaica Bay Wildlife Refuge</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-newtown">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Half day (subway)</span><span class="ft-badge">Unit 6 Burning Fossil Fuels · Unit 6 Land Use</span></div>
+<h3>Newtown Creek: The Legacy of Oil and the City's Wastewater</h3>
+<p class="ft-where"><b>Where:</b> Newtown Creek Nature Walk, at the Newtown Creek Wastewater Resource Recovery Facility, Greenpoint (DEP)</p>
+<p class="ft-travel"><b>Getting there:</b> G direct from the Prospect Park area (15 St–Prospect Park / 7 Av) to Greenpoint Av, then about 10 min walk; about 35–40 min.</p>
+<p class="ft-why">Greenpoint sits on the site of one of the largest oil spills in U.S. history: an estimated 17–30 million gallons leaked from refineries and storage along Newtown Creek over decades. It is also an EPA Superfund site. The DEP's free public <b>Nature Walk</b> sits beside the plant's huge "digester eggs," which turn sewage sludge into biogas. Students see the health and land costs of fossil fuels up close (Fossil Fuels Days 1–2) and one example of capturing energy from waste.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Nature Walk (40 min): read the creek's history panels; sketch the digesters; note industry along the creek.</li><li>Neighborhood walk (30 min): former refinery land and the cleanup sites; air-quality questions.</li><li>Discussion (20 min): who bore the health costs? Link to the Limited Emissions Zones evaluation (Day 10).</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Timeline of the creek: marsh → industry → spill → cleanup</li><li>Cost/benefit chart for fossil fuel use, as seen here</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>The Nature Walk is free and open to the public; DEP has offered plant tours some years. Ask DEP education about current options.</li><li>No contact with creek water.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Who benefited from the refineries and who paid the health costs? Connect to the Fossil Fuels anchor phenomenon.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>U.S. EPA, Newtown Creek Superfund Site</li><li>NYS DEC, Greenpoint Petroleum Remediation (spill estimates 17–30 million gallons)</li><li>NYC DEP, Newtown Creek Nature Walk</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-bbg">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ 90-min lab day (walk; next to Prospect Park)</span><span class="ft-badge">Unit 6 Land Use (Green Roofs performance task) · Unit 4 Climate Feedbacks</span></div>
+<h3>Brooklyn Botanic Garden: A Green Roof Up Close</h3>
+<p class="ft-where"><b>Where:</b> Brooklyn Botanic Garden (next to Prospect Park, entrances on Washington Ave, Eastern Pkwy and Flatbush Ave)</p>
+<p class="ft-travel"><b>Getting there:</b> Walk from the park's east side; or 2/3 to Eastern Pkwy–Brooklyn Museum, B/Q/S to Prospect Park.</p>
+<p class="ft-why">BBG's Visitor Center has a <b>living green roof</b> you can see from the ground and the garden paths. Students take IR temperature readings on the green roof's planted slope (from paths), on paved surfaces and on lawns, the same survey as the Prospect Park heat trip, then use them as evidence for the <b>Green Roofs</b> performance task (Land Use Day 8). Rain gardens and the garden's stormwater design add Unit 5 connections.</p>
+<h4 class="ft-sub">Minute by minute · 90-minute lab day</h4>
+<ol class="sched" aria-label="Minute by minute, 90 minutes">
+<li><div class="t">0–5</div><div><h4>Brief</h4><p>Claim to test: <i>Green roofs keep buildings cooler than dark roofs.</i></p></div></li>
+<li><div class="t">5–20</div><div><h4>Walk</h4><p>To the Washington Ave entrance (Visitor Center).</p></div></li>
+<li><div class="t">20–45</div><div><h4>Green roof and paving</h4><p>IR readings (3 each) on the planted roof edge visible from the path, paved plaza, building walls, lawn. Photos.</p></div></li>
+<li><div class="t">45–65</div><div><h4>Stormwater</h4><p>Find rain gardens / water features; where does roof water go?</p></div></li>
+<li><div class="t">65–80</div><div><h4>Walk back</h4></div></li>
+<li><div class="t">80–90</div><div><h4>Exit slip</h4><p><i>Use today's numbers in one sentence of your green roofs argument.</i></p></div></li>
+</ol>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Surface temperatures: green roof vs. paving vs. lawn</li><li>Two photos as evidence</li><li>One tradeoff of green roofs (cost, weight, maintenance)</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Book a school group visit with BBG in advance; group admission rules and fees change, so confirm when booking.</li><li>Don't step on the roof or plantings; measure from paths.</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Your data: how much cooler was the planted roof than pavement? Is that enough to justify the cost on your school?</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>Brooklyn Botanic Garden (bbg.org), Visitor Center green roof</li><li>Student-collected data</li></ul></div>
+</article>
+<article class="ft-trip" data-kind="sub" id="ft-freshkills">
+<div class="ft-badges"><span class="ft-badge k">🚇 Subway trip</span><span class="ft-badge">⏱ Full day (subway + ferry + bus)</span><span class="ft-badge">Unit 6 Land Use · Unit 6 Burning Fossil Fuels</span></div>
+<h3>Freshkills Park: From Landfill to Park</h3>
+<p class="ft-where"><b>Where:</b> Freshkills Park, Staten Island (former Fresh Kills Landfill)</p>
+<p class="ft-travel"><b>Getting there:</b> R/1 to Whitehall/South Ferry, Staten Island Ferry (free), then bus. About 2 hours each way, so this is a full day.</p>
+<p class="ft-why">Once the world's largest landfill, Freshkills is being turned into a park almost three times the size of Central Park. Methane from the buried garbage is collected and sold as natural gas. Students see land-use change, a greenhouse-gas source being captured, and habitat recovery, all in one place.</p>
+<h4 class="ft-sub">Plan</h4><ul class="ft-itin"><li>Staten Island Ferry (harbor geology and Statue of Liberty view on the way).</li><li>NYC Parks guided Freshkills tour (seasonal; book ahead).</li><li>Debrief on the ferry back.</li></ul>
+<div class="card"><div class="lbl">Students record</div><ul class="checks"><li>Before/after land-use sketch</li><li>Where the methane goes and why it matters for climate</li></ul></div>
+<details class="key"><summary>Logistics and safety<small>booking, gear, rules</small></summary><div class="keybody"><ul><li>Freshkills is open only for scheduled tours/events; book through NYC Parks (freshkillspark.org).</li></ul></div></details>
+<details class="key"><summary>Back in class: debrief prompt<small>use as the next Do Now or exit slip</small></summary><div class="keybody"><p><i>Is turning a landfill into a park a good land-use solution? Criteria and tradeoffs.</i></p></div></details>
+<div class="ft-src"><b>Sources for the facts above:</b><ul><li>NYC Parks, Freshkills Park (freshkillspark.org)</li></ul></div>
+</article></section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Overview</a><span></span></div>
+</div>
+<div class="view" id="logistics" data-phase="field" hidden>
+  <header class="dayhead"><div class="eyebrow">Field Trip Planner</div><h2>Permission, safety and gear</h2><p class="q">Do the paperwork once in September and the park becomes a 45-minute option all year.</p></header>
+  <section class="block">
+    <h3>Prep checklist <small>check off as you go · saved on this device</small></h3>
+    <ul class="prep" id="prep">
+      <li><input type="checkbox" id="f1"><label for="f1"><span class="when">September</span>Ask your principal/AP how your school handles <b>walking trips to Prospect Park</b>. Many schools use one standing parent consent for local walking trips each year, with a notice before each trip. Use your school's DOE trip forms and approval process.</label></li>
+      <li><input type="checkbox" id="f2"><label for="f2"><span class="when">September</span>Confirm the <b>chaperone ratio</b> your school requires for walking trips and for subway trips, and who covers your other classes on lab days and half days.</label></li>
+      <li><input type="checkbox" id="f3"><label for="f3"><span class="when">September</span>Collect <b>medical needs</b> (EpiPens, inhalers, mobility) and plan routes accordingly. Green-Wood and the Ravine are hilly and not ADA-compliant; the Long Meadow, Brooklyn Bridge Park and the AMNH are accessible.</label></li>
+      <li><input type="checkbox" id="f4"><label for="f4"><span class="when">September</span>Build a <b>field kit</b>: 2 × 50 m tapes, cones/flags, 6 IR thermometers, thermometers, a sling psychrometer, flagging tape, clipboards, ziploc rain covers, a first-aid kit, and a class phone list.</label></li>
+      <li><input type="checkbox" id="f5"><label for="f5"><span class="when">4+ weeks out</span><b>Green-Wood:</b> email education@green-wood.com for a custom high-school glacier program or to arrange a self-guided group visit. Standard programs need 2 weeks; custom ones need 4.</label></li>
+      <li><input type="checkbox" id="f6"><label for="f6"><span class="when">4+ weeks out</span><b>AMNH:</b> call Central Reservations (212-769-5200). NYC school groups get free weekday general admission. Other sites: Gowanus Canal Conservancy, Gateway NRA (Jamaica Bay), Freshkills Park, BBG; each books ahead.</label></li>
+      <li><input type="checkbox" id="f7"><label for="f7"><span class="when">2 weeks out</span>Subway trips: ask your pupil transportation coordinator about <b>student OMNY cards / trip passes</b>. Travel between 9:30 a.m. and 2 p.m. to avoid crowded trains. Count heads at every platform.</label></li>
+      <li><input type="checkbox" id="f8"><label for="f8"><span class="when">1 week out</span>Scout the route yourself, time the walk, find restrooms, and pick a <b>rain plan</b> (most park trips can flip with another day of the guide).</label></li>
+      <li><input type="checkbox" id="f9"><label for="f9"><span class="when">Day of</span>Buddy pairs, a meeting point, a whistle signal, and each group's job card. Students carry the field sheet and a pencil, not a pen (pencils work in rain).</label></li>
+    </ul>
+  </section>
+  <section class="block">
+    <h3>Prospect Park sites at a glance</h3>
+    <div class="scroll"><table><thead><tr><th>Site</th><th>What it shows</th><th>Trips</th></tr></thead><tbody>
+      <tr><td>Long Meadow</td><td>A huge open lawn (about a mile long) for scale models, wind, shadows, the Moon</td><td>Solar system, deep time, interior, Doppler, shadows, Moon, weather</td></tr>
+      <tr><td>Battle Pass · the Ravine · Boulder Bridge</td><td>The Harbor Hill moraine; glacial erratics; Brooklyn's last forest</td><td>Moraine walk, BioBlitz, weather (sheltered site)</td></tr>
+      <tr><td>Lookout Hill (~186 ft)</td><td>The park's high point, on the moraine</td><td>Moraine walk</td></tr>
+      <tr><td>The Pools → Ambergill → Lullwater → the Lake</td><td>A designed watershed fed by a city pipe; the outwash plain; Brooklyn's only lake</td><td>Infiltration and watercourse</td></tr>
+      <tr><td>Park drives and entrances</td><td>Asphalt vs. lawn vs. canopy; storm drains</td><td>Surface temperature, tree carbon, infiltration</td></tr>
+    </tbody></table></div>
+  </section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Overview</a><span></span></div>
+</div>
+<footer><a href="index.html">← Back to Teacher Hub</a><br>Trip facts are cited on each trip. Booking terms (Green-Wood, AMNH and others) were checked in December 2026 and change; confirm when you book.</footer>
+</main>
+<script>
+(function(){
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var ids = views.map(function(v){return v.id});
+  function show(){
+    var id = (location.hash || '').slice(1), target = null;
+    if (ids.indexOf(id) === -1) {
+      var el = id && document.getElementById(id);
+      var host = el && el.closest ? el.closest('.view') : null;
+      if (host) { target = el; id = host.id; } else id = 'overview';
+    }
+    views.forEach(function(v){ v.hidden = v.id !== id; });
+    chips.forEach(function(c){
+      if (c.getAttribute('href') === '#' + id) { c.setAttribute('aria-current','page'); var r=c.parentNode; r.scrollLeft = c.offsetLeft - (r.clientWidth - c.offsetWidth)/2; }
+      else c.removeAttribute('aria-current');
+    });
+    if (target) target.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  window.addEventListener('hashchange', show);
+  show();
+  window.addEventListener('beforeprint', function(){ document.querySelectorAll('details').forEach(function(d){ d.open = true; }); });
+  var boxes = document.querySelectorAll('#prep input[type=checkbox]'), saved = {};
+  try { saved = JSON.parse(localStorage.getItem('field-trips-prep') || '{}'); } catch(e) {}
+  Array.prototype.forEach.call(boxes, function(b){
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener('change', function(){ saved[b.id] = b.checked; try { localStorage.setItem('field-trips-prep', JSON.stringify(saved)); } catch(e) {} });
+  });
+})();
+</script>
+</body>
+</html>
