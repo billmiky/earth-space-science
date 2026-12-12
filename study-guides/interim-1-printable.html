@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interim Assessment 1 · Printable Study Guide (Units 1 &amp; 2)</title>
+<meta name="description" content="Printable 4-page Earth &amp; Space Science study guide covering Units 1 and 2: the Sun, H-R diagrams, star life cycles, nucleosynthesis, Kepler's laws, Big Bang evidence, solar system history, coevolution, and 2024 ESSRT skills.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315212A'/%3E%3Crect x='14' y='12' width='36' height='40' rx='4' fill='none' stroke='%235DB2D2' stroke-width='3.5'/%3E%3Cline x1='22' y1='24' x2='42' y2='24' stroke='%23E0AD52' stroke-width='3'/%3E%3Cline x1='22' y1='33' x2='42' y2='33' stroke='%236FCB94' stroke-width='3'/%3E%3Cline x1='22' y1='42' x2='35' y2='42' stroke='%236FCB94' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #EEF2F1;
+  --paper: #FFFFFF;
+  --ink: #15212A;
+  --muted: #4C5C64;
+  --line: #BCC8C6;
+  --line-dark: #4B5B63;
+  --tint: #F1F6F5;
+  --u1: #1F5B82;
+  --u1-bg: #EEF5FA;
+  --u2: #2A6845;
+  --u2-bg: #EEF7F1;
+  --warn: #8F5608;
+  --warn-bg: #FDF7EA;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.42 var(--f-body);
+}
+
+/* ---------- Screen Toolbar ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+}
+.toolbar-inner {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 9px;
+  border: 1.5px solid var(--u1);
+  background: var(--u1);
+  color: #FFFFFF;
+  font: 600 14px/1 var(--f-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: #164665; border-color: #164665; }
+.btn.secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: var(--line-dark);
+}
+.btn.secondary:hover { background: var(--tint); }
+.print-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Page Container ---------- */
+main {
+  max-width: 840px;
+  margin: 18px auto 48px;
+  padding: 0 14px;
+}
+.page {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 26px 28px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 14px rgba(21, 33, 42, 0.06);
+}
+
+/* ---------- Typography & Headers ---------- */
+.doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 2.5px solid var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.kicker {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--u1);
+  margin: 0 0 2px;
+}
+h1 {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0;
+}
+.page-tag {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.name-row {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr;
+  gap: 14px;
+  margin: 8px 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.name-row div {
+  border-bottom: 1.2px solid var(--ink);
+  padding-top: 10px;
+}
+
+.unit-banner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  margin: 10px 0 8px;
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.unit-banner.u1 { background: var(--u1-bg); color: var(--u1); border-left: 4px solid var(--u1); }
+.unit-banner.u2 { background: var(--u2-bg); color: var(--u2); border-left: 4px solid var(--u2); }
+.unit-banner.skills { background: var(--tint); color: var(--ink); border-left: 4px solid var(--ink); }
+.unit-banner span { font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; opacity: 0.85; }
+
+h2 {
+  font-family: var(--f-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 10px 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1.4px solid var(--line-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+h2 .ref-code {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+h3 {
+  font-family: var(--f-display);
+  font-size: 13px;
+  font-weight: 700;
+  margin: 6px 0 3px;
+}
+p { margin: 3px 0 5px; }
+ul { margin: 3px 0 6px; padding-left: 17px; }
+li { margin-bottom: 2.5px; }
+
+/* ---------- Layout Helpers ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+  align-items: start;
+  margin: 4px 0 6px;
+}
+.two-col.even { grid-template-columns: 1fr 1fr; }
+.two-col.rev { grid-template-columns: 1fr 1.15fr; }
+@media (max-width: 640px) {
+  .page { padding: 18px 16px; }
+  .two-col, .two-col.even, .two-col.rev, .name-row { grid-template-columns: 1fr; }
+}
+
+.box {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 9px;
+  background: #FFFFFF;
+  margin: 5px 0;
+  break-inside: avoid;
+}
+.box.tint { background: var(--tint); }
+.box.warn {
+  background: var(--warn-bg);
+  border-color: #DFC48C;
+  border-left: 3.5px solid var(--warn);
+}
+.box-title {
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 3px;
+  color: var(--ink);
+}
+.box.warn .box-title { color: var(--warn); }
+
+.check-strip {
+  border: 1.2px dashed var(--line-dark);
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin: 5px 0 7px;
+  background: #FAFBFB;
+  font-size: 13px;
+  break-inside: avoid;
+}
+.check-strip b { color: var(--u1); }
+.check-strip.u2 b { color: var(--u2); }
+
+.svg-frame {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 6px;
+  background: #FFFFFF;
+  break-inside: avoid;
+}
+.svg-frame svg { display: block; width: 100%; height: auto; }
+.fig-cap { font-size: 11px; color: var(--muted); margin: 3px 0 0; line-height: 1.3; }
+
+/* ---------- Tables ---------- */
+.tbl-wrap { overflow-x: auto; margin: 4px 0 6px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.6px;
+  break-inside: avoid;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--tint);
+  font-weight: 700;
+  font-size: 12px;
+}
+.mono { font-family: var(--f-mono); font-size: 11.5px; }
+.center { text-align: center; }
+
+/* ---------- Writing Lines & Checkboxes ---------- */
+.blank {
+  display: inline-block;
+  border-bottom: 1.2px solid var(--ink);
+  min-width: 90px;
+  height: 13px;
+}
+.blank.sm { min-width: 58px; }
+.blank.lg { min-width: 165px; }
+.write-lines { margin: 3px 0 5px; }
+.write-lines span {
+  display: block;
+  height: 21px;
+  border-bottom: 1px solid var(--line);
+}
+.sq {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1.4px solid var(--ink);
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.prompt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 5px 0 7px;
+}
+@media (max-width: 640px) { .prompt-grid { grid-template-columns: 1fr; } }
+.prompt-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12.6px;
+  break-inside: avoid;
+}
+.prompt-card p { margin: 0 0 3px; font-weight: 600; line-height: 1.3; }
+
+.page-footer {
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ==================== PRINT STYLES (4 CRISP LETTER PAGES) ==================== */
+@page {
+  size: letter portrait;
+  margin: 0.38in 0.44in;
+}
+@media print {
+  .noprint { display: none !important; }
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 10.6pt;
+    line-height: 1.32;
+  }
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+  .page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+  h1 { font-size: 17.5pt; }
+  h2 { font-size: 11.5pt; margin: 7px 0 3px; break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 4px 0 2px; break-after: avoid; }
+  .unit-banner {
+    font-size: 11.8pt;
+    padding: 4px 8px;
+    margin: 6px 0 5px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .box, .check-strip, .svg-frame, th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .box { padding: 5px 7px; margin: 4px 0; }
+  .check-strip { padding: 5px 7px; margin: 4px 0 5px; font-size: 9.8pt; }
+  table { font-size: 9.6pt; }
+  th, td { padding: 3px 5px; }
+  .two-col { grid-template-columns: 1.15fr 1fr; gap: 10px; }
+  .two-col.even { grid-template-columns: 1fr 1fr; }
+  .two-col.rev { grid-template-columns: 1fr 1.15fr; }
+  .prompt-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .prompt-card { padding: 4px 6px; font-size: 9.2pt; }
+  .write-lines { margin: 2px 0 2px; }
+  .write-lines span { height: 14.5px; }
+  .page-p4 table { font-size: 8.9pt; }
+  .page-p4 th, .page-p4 td { padding: 2px 5px; }
+  .page-p4 .box { padding: 4px 7px; margin: 3px 0; }
+  .page-p4 h2 { margin: 5px 0 2.5px; }
+  .name-row { margin: 5px 0 8px; font-size: 9.5pt; }
+  .name-row div { padding-top: 7px; }
+  .page-footer { margin-top: 5px; font-size: 8.5pt; }
+  a { color: #000000; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar noprint">
+  <div class="toolbar-inner">
+    <div class="toolbar-group">
+      <button type="button" class="btn" onclick="window.print()">Print Study Guide (4 Pages)</button>
+      <a class="btn secondary" href="interim-1-adaptive.html">Launch Digital Adaptive Practice →</a>
+      <a class="btn secondary" href="../index.html">← Textbook</a>
+    </div>
+    <span class="print-note">Tip: Print double-sided (2 sheets) · Letter Portrait</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ====================================================================== -->
+  <!-- PAGE 1: OVERVIEW, 2024 ESSRT PREP, UNIT 1 PART A (SUN + H-R DIAGRAM)   -->
+  <!-- ====================================================================== -->
+  <section class="page">
+    <header class="doc-head">
+      <div>
+        <p class="kicker">Earth &amp; Space Science · Units 1 &amp; 2 Cumulative Review</p>
+        <h1>Interim Assessment 1 Study Guide</h1>
+      </div>
+      <span class="page-tag">PAGE 1 OF 4</span>
+    </header>
+
+    <div class="name-row">
+      <div>Name</div>
+      <div>Class / Period</div>
+      <div>Date</div>
+    </div>
+
+    <div class="box tint">
+      <div class="box-title">How to Prepare &amp; What to Use (2024 ESSRT)</div>
+      <p style="margin:0">This assessment tests how well you can <strong>apply Units 1 &amp; 2 concepts to models, graphs, and data tables</strong>—not memorize definitions. Practice locating these sections in your <strong>2024 Edition Reference Tables for Earth and Space Sciences (ESSRT)</strong>: <em>Star Characteristics / H-R Diagram</em>, <em>Life Cycles &amp; Nucleosynthesis</em>, <em>Solar System Data</em>, <em>Electromagnetic Spectrum</em>, and <em>Radioactive Decay / Geologic History</em>.</p>
+    </div>
+
+    <div class="unit-banner u1">
+      Unit 1: Discovering New Worlds
+      <span>HS-ESS1-1 · HS-ESS1-3 · HS-ESS1-4</span>
+    </div>
+
+    <!-- 1.1 SUN -->
+    <h2>1.1 How the Sun Works: Nuclear Fusion &amp; Solar Layers <span class="ref-code">earthspace.nyc/go/sun</span></h2>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li><strong>Nuclear Fusion in the Core:</strong> Crushing gravitational pressure and ~15 million K temperatures force <strong>hydrogen nuclei</strong> to fuse into <strong>helium nuclei</strong>.</li>
+          <li><strong>Where the Energy Comes From:</strong> The resulting helium nucleus has <em>slightly less mass</em> than the hydrogen nuclei that fused. That tiny mass difference converts directly into radiant energy (E = mc²).</li>
+          <li><strong>Space Weather:</strong> Magnetic loops and eruptions from the outer atmosphere (<strong>coronal mass ejections / solar flares</strong>) send charged plasma toward Earth, producing auroras and affecting satellites.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="box-title">Energy Path: Center to Space</div>
+        <ol style="margin:2px 0 0;padding-left:18px;font-size:12.4px">
+          <li><strong>Core:</strong> Fusion generates energy.</li>
+          <li><strong>Radiative Zone:</strong> Energy diffuses slowly outward as photons through dense plasma.</li>
+          <li><strong>Convective Zone:</strong> Rising hot plasma and sinking cooler plasma carry heat upward.</li>
+          <li><strong>Photosphere:</strong> Visible "surface" radiating sunlight.</li>
+          <li><strong>Chromosphere → Transition Region → Corona:</strong> Outer atmospheric layers extending into space.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="check-strip">
+      <b>Quick Check:</b> Why does fusion happen ONLY in the Sun's core and not in the photosphere? <span class="blank lg"></span>
+    </div>
+
+    <!-- 1.2 H-R DIAGRAM -->
+    <h2>1.2 Reading the Hertzsprung–Russell (H-R) Diagram <span class="ref-code">earthspace.nyc/go/stars</span></h2>
+    <div class="two-col rev">
+      <div class="svg-frame">
+        <svg viewBox="0 0 360 236" role="img" aria-label="Study guide H-R Diagram showing temperature decreasing left to right, absolute magnitude brighter at top, spectral classes O B A F G K M, and star regions">
+          <rect x="46" y="22" width="302" height="164" fill="#fff" stroke="#15212A" stroke-width="1.3"/>
+          <g stroke="#CBD5D3" stroke-width="0.8" stroke-dasharray="2.5 2.5">
+            <line x1="46" y1="55" x2="348" y2="55"/><line x1="46" y1="88" x2="348" y2="88"/>
+            <line x1="46" y1="121" x2="348" y2="121"/><line x1="46" y1="154" x2="348" y2="154"/>
+            <line x1="90" y1="22" x2="90" y2="186"/><line x1="133" y1="22" x2="133" y2="186"/>
+            <line x1="176" y1="22" x2="176" y2="186"/><line x1="219" y1="22" x2="219" y2="186"/>
+            <line x1="262" y1="22" x2="262" y2="186"/><line x1="305" y1="22" x2="305" y2="186"/>
+          </g>
+          <!-- Main sequence diagonal -->
+          <path d="M56,30 C110,66 165,92 215,114 C265,136 305,154 334,183 L344,171 C312,140 270,122 222,100 C172,78 118,52 69,25 Z" fill="#D4E2EA" stroke="#1F5B82" stroke-width="0.9"/>
+          <!-- Regions -->
+          <ellipse cx="252" cy="45" rx="76" ry="14" fill="#F1F4F4" stroke="#4B5B63" stroke-width="0.9"/>
+          <ellipse cx="294" cy="82" rx="44" ry="16" fill="#F1F4F4" stroke="#4B5B63" stroke-width="0.9"/>
+          <ellipse cx="144" cy="160" rx="58" ry="13" fill="#F1F4F4" stroke="#4B5B63" stroke-width="0.9"/>
+          <g font-family="Source Sans 3, sans-serif" font-size="9.5" font-weight="700" fill="#15212A" text-anchor="middle">
+            <text x="252" y="48">Supergiants</text>
+            <text x="294" y="85">Giants</text>
+            <text x="195" y="106" fill="#1F5B82">Main Sequence</text>
+            <text x="144" y="163">White Dwarfs</text>
+          </g>
+          <!-- Top colors -->
+          <g font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#4C5C64" text-anchor="middle">
+            <text x="72" y="15">Blue</text><text x="135" y="15">White</text><text x="198" y="15">Yellow</text>
+            <text x="262" y="15">Orange</text><text x="322" y="15">Red</text>
+          </g>
+          <!-- Y-axis -->
+          <g font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#15212A" text-anchor="end">
+            <text x="41" y="26">−10</text><text x="41" y="58">−5</text><text x="41" y="91">0</text>
+            <text x="41" y="124">+5</text><text x="41" y="157">+10</text><text x="41" y="187">+15</text>
+          </g>
+          <text x="12" y="104" transform="rotate(-90 12 104)" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9.5" font-weight="700" fill="#15212A">Absolute Magnitude (Brighter ↑)</text>
+          <!-- Spectral Class & Temp -->
+          <g font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#15212A" text-anchor="middle">
+            <text x="68" y="198">O</text><text x="111" y="198">B</text><text x="154" y="198">A</text>
+            <text x="197" y="198">F</text><text x="240" y="198">G</text><text x="283" y="198">K</text><text x="326" y="198">M</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#4C5C64" text-anchor="middle">
+            <text x="68" y="210">30,000</text><text x="154" y="210">10,000</text><text x="240" y="210">5,800</text><text x="326" y="210">3,000 K</text>
+          </g>
+          <text x="197" y="226" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9.2" font-weight="700" fill="#15212A">← Hotter · Surface Temperature (K) · Cooler →</text>
+        </svg>
+      </div>
+      <div>
+        <ul>
+          <li><strong>Color &amp; Temperature:</strong> Blue stars (Class <strong>O, B</strong>) are hottest; yellow (<strong>G</strong>) are medium; red stars (<strong>K, M</strong>) are coolest.</li>
+          <li><strong>Four Main Star Groups:</strong>
+            <ul>
+              <li><em>Main Sequence:</em> Diagonal band where stars spend ~90% of their lives fusing H → He.</li>
+              <li><em>Giants &amp; Supergiants:</em> Upper right — <strong>cooler</strong> surfaces, but huge size makes them <strong>very bright</strong>.</li>
+              <li><em>White Dwarfs:</em> Lower left — <strong>very hot</strong>, but tiny size makes them <strong>very dim</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="box warn" style="margin-top:5px">
+          <div class="box-title">Watch Out — Reversed Axes!</div>
+          <p style="margin:0;font-size:12px">1) <strong>Temperature DECREASES left → right</strong> (hot on left, cool on right).<br>2) <strong>Absolute Magnitude is LOWER/NEGATIVE for BRIGHTER stars</strong> (mag −5 is much brighter than mag +10).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Earth &amp; Space Science · Interim Assessment 1 Study Guide</span>
+      <span>Digital adaptive version: earthspace.nyc/go/interim-1</span>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- PAGE 2: UNIT 1 PART B (LIFECYCLES, NUCLEOSYNTHESIS, KEPLER'S LAWS)     -->
+  <!-- ====================================================================== -->
+  <section class="page page-break">
+    <header class="doc-head">
+      <div>
+        <p class="kicker">Unit 1 · Discovering New Worlds (Continued)</p>
+        <h1>Star Life Cycles, Nucleosynthesis &amp; Orbits</h1>
+      </div>
+      <span class="page-tag">PAGE 2 OF 4</span>
+    </header>
+
+    <!-- 1.3 STAR LIFECYCLES -->
+    <h2>1.3 Star Mass Determines Both Life Path &amp; Lifespan <span class="ref-code">earthspace.nyc/go/star-life</span></h2>
+    <p>During the main sequence, a star stays stable because <strong>inward gravity balances outward fusion pressure</strong>. The single factor that controls how a star evolves and how long it lives is its <strong>MASS</strong> (not its distance from Earth!). <strong>More mass = higher core pressure/temperature = faster fusion = MUCH SHORTER lifespan.</strong></p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:19%">Mass Category</th>
+            <th style="width:20%">Typical Lifespan</th>
+            <th style="width:40%">Life Cycle Pathway</th>
+            <th style="width:21%">Final Remnant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Low-Mass</strong><br><span class="mono">(Red Dwarfs)</span></td>
+            <td><strong>Trillions</strong> of years<br>(burns fuel very slowly)</td>
+            <td>Gas &amp; dust nebula → Red dwarf (main sequence) → slowly fades</td>
+            <td>Cool dwarf remnant</td>
+          </tr>
+          <tr>
+            <td><strong>Medium-Mass</strong><br><span class="mono">(Sun-like stars)</span></td>
+            <td><strong>Billions</strong> of years</td>
+            <td>Gas &amp; dust nebula → Main sequence → <strong>Red Giant</strong> (expands &amp; cools) → sheds outer layers (<strong>Planetary Nebula</strong>)</td>
+            <td><strong>White Dwarf</strong></td>
+          </tr>
+          <tr>
+            <td><strong>High-Mass</strong><br><span class="mono">(&gt; 8× Sun's mass)</span></td>
+            <td><strong>Millions</strong> of years<br>(burns fuel very fast)</td>
+            <td>Gas &amp; dust nebula → Massive Blue Star → <strong>Red Supergiant</strong> → <strong>Supernova</strong> explosion</td>
+            <td><strong>Neutron Star</strong> or <strong>Black Hole</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 1.4 NUCLEOSYNTHESIS -->
+    <h2>1.4 Stellar Nucleosynthesis: How Stars Build Elements <span class="ref-code">earthspace.nyc/go/star-elements</span></h2>
+    <div class="two-col">
+      <div>
+        <table>
+          <thead>
+            <tr><th>Where / Star Stage</th><th>Elements Synthesized</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Big Bang</strong> (first minutes)</td><td>Hydrogen (H), Helium (He), trace Lithium (Li)</td></tr>
+            <tr><td><strong>Main Sequence</strong> (all stars)</td><td><strong>Hydrogen → Helium</strong></td></tr>
+            <tr><td><strong>Red Giant</strong> (medium-mass)</td><td><strong>Helium → Carbon (C)</strong> &amp; Oxygen (O)</td></tr>
+            <tr><td><strong>Red Supergiant</strong> (high-mass)</td><td>Heavier elements step-by-step <strong>up to Iron (Fe)</strong></td></tr>
+            <tr><td><strong>Supernova / Neutron Star Mergers</strong></td><td>All elements <strong>heavier than Iron</strong> (gold, silver, uranium, etc.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box tint">
+        <div class="box-title">Why Does Mass Limit Fusion?</div>
+        <p style="font-size:12.4px">Heavier nuclei have more positively charged protons, so they repel each other much more strongly. Only <strong>high-mass stars</strong> generate enough core temperature and pressure to fuse elements up to iron. When fusion stops at iron, the core collapses and explodes as a <strong>supernova</strong>—scattering heavy elements into space to seed future planets and life.</p>
+      </div>
+    </div>
+
+    <!-- 1.5 ORBITS & KEPLER'S LAWS -->
+    <h2>1.5 Planets, Orbits &amp; Kepler's Laws <span class="ref-code">earthspace.nyc/go/orbits</span></h2>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li><strong>Kepler's 1st Law (Ellipses):</strong> Every planet, asteroid, and comet orbits in an <strong>ellipse</strong> with the Sun at <strong>one focus</strong> (not the center).
+            <ul>
+              <li><strong>Eccentricity (e = d / L):</strong> Ranges from <strong>0</strong> (perfect circle) to nearly <strong>1</strong> (very flattened/elongated). Lower <em>e</em> = more circular; higher <em>e</em> = more elliptical.</li>
+            </ul>
+          </li>
+          <li><strong>Kepler's 2nd Law (Equal Areas in Equal Times):</strong> Orbital speed is <strong>NOT constant</strong> in an elliptical orbit! Objects move <strong>FASTER near perihelion</strong> (closest to the Sun, stronger gravity) and <strong>SLOWER near aphelion</strong> (farthest from the Sun).</li>
+          <li><strong>Kepler's 3rd Law (Distance, Speed &amp; Period):</strong> Objects farther from the Sun travel at a <strong>slower average orbital speed</strong> along a longer orbit → <strong>longer orbital period (year)</strong>.</li>
+        </ul>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 330 164" role="img" aria-label="Elliptical orbit diagram showing the Sun at Focus 1, Perihelion closest and fastest, and Aphelion farthest and slowest">
+          <!-- Labels placed cleanly in top corners above the ellipse -->
+          <text x="6" y="14" text-anchor="start" font-family="Source Sans 3, sans-serif" font-size="9.5" font-weight="700" fill="#B03D27">Perihelion</text>
+          <text x="6" y="24" text-anchor="start" font-family="Source Sans 3, sans-serif" font-size="8.4" fill="#15212A">Closest · FASTEST</text>
+          <line x1="28" y1="28" x2="28" y2="75" stroke="#B03D27" stroke-width="0.9" stroke-dasharray="2 2"/>
+
+          <text x="324" y="14" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="9.5" font-weight="700" fill="#2A6845">Aphelion</text>
+          <text x="324" y="24" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="8.4" fill="#15212A">Farthest · SLOWEST</text>
+          <line x1="302" y1="28" x2="302" y2="75" stroke="#2A6845" stroke-width="0.9" stroke-dasharray="2 2"/>
+
+          <line x1="28" y1="84" x2="302" y2="84" stroke="#BCC8C6" stroke-width="1" stroke-dasharray="4 3"/>
+          <ellipse cx="165" cy="84" rx="137" ry="44" fill="none" stroke="#1F5B82" stroke-width="2"/>
+          <polygon points="173,40 163,35 164,45" fill="#1F5B82"/>
+          <!-- Sun at Focus 1 -->
+          <circle cx="88" cy="84" r="10.5" fill="#E0A526" stroke="#8F5608" stroke-width="1.3"/>
+          <text x="88" y="106" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="#15212A">Sun (Focus 1)</text>
+          <text x="242" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4C5C64">×</text>
+          <text x="242" y="101" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.2" fill="#4C5C64">Empty Focus 2</text>
+          <!-- Perihelion & Aphelion dots -->
+          <circle cx="28" cy="84" r="4.5" fill="#B03D27" stroke="#fff" stroke-width="1.2"/>
+          <circle cx="302" cy="84" r="4.5" fill="#2A6845" stroke="#fff" stroke-width="1.2"/>
+          <!-- Distance rule bar -->
+          <text x="165" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#15212A">Farther average distance → Slower average speed</text>
+        </svg>
+        <p class="fig-cap">Remember: A planet's <strong>own mass</strong> does NOT control its orbital speed around the Sun—<strong>distance from the Sun</strong> does!</p>
+      </div>
+    </div>
+
+    <div class="check-strip">
+      <b>Quick Check:</b> If a dwarf planet orbits between Mars and Jupiter, its average orbital speed is <span class="blank sm"></span> than Mars and <span class="blank sm"></span> than Jupiter.
+    </div>
+
+    <div class="page-footer">
+      <span>Earth &amp; Space Science · Interim Assessment 1 Study Guide</span>
+      <span>Need practice? earthspace.nyc/go/interim-1</span>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- PAGE 3: UNIT 2 (BIG BANG, HUBBLE, CMB, SOLAR SYSTEM, COEVOLUTION)      -->
+  <!-- ====================================================================== -->
+  <section class="page page-break">
+    <header class="doc-head">
+      <div>
+        <p class="kicker">Unit 2 · Probability of Life Elsewhere</p>
+        <h1>Origin of the Universe, Early Earth &amp; Coevolution</h1>
+      </div>
+      <span class="page-tag">PAGE 3 OF 4</span>
+    </header>
+
+    <div class="unit-banner u2">
+      Unit 2: Probability of Life Elsewhere
+      <span>HS-ESS1-2 · HS-ESS1-4 · HS-ESS1-6 · HS-ESS2-7</span>
+    </div>
+
+    <!-- 2.1 BIG BANG -->
+    <h2>2.1 Origin of the Universe &amp; Three Pillars of Big Bang Evidence <span class="ref-code">earthspace.nyc/go/bigbang</span></h2>
+
+    <div class="two-col even">
+      <div class="svg-frame">
+        <svg viewBox="0 0 320 148" role="img" aria-label="Schematic of Hubble's Law showing recessional velocity increasing proportionally with galaxy distance, and redshifted light wavelengths">
+          <!-- Mini Hubble graph -->
+          <rect x="40" y="14" width="144" height="92" fill="#fff" stroke="#15212A" stroke-width="1.2"/>
+          <line x1="40" y1="106" x2="178" y2="20" stroke="#2A6845" stroke-width="2"/>
+          <g fill="#1F5B82">
+            <circle cx="64" cy="91" r="3"/><circle cx="92" cy="73" r="3"/>
+            <circle cx="118" cy="58" r="3"/><circle cx="146" cy="40" r="3"/><circle cx="168" cy="27" r="3"/>
+          </g>
+          <text x="112" y="10" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="#15212A">Hubble's Law (Proportional)</text>
+          <text x="112" y="121" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#15212A">Distance to Galaxy (Mpc)</text>
+          <text x="13" y="60" transform="rotate(-90 13 60)" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#15212A">Recessional Vel.</text>
+          <!-- Mini Redshift bars -->
+          <text x="256" y="18" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="#15212A">Cosmological Redshift</text>
+          <text x="196" y="34" font-family="Source Sans 3, sans-serif" font-size="8" fill="#4C5C64">Blue (short λ)</text>
+          <text x="315" y="34" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="8" fill="#B03D27">Red (long λ)</text>
+          <text x="196" y="47" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="700" fill="#15212A">Lab</text>
+          <rect x="220" y="39" width="94" height="12" fill="#EEF2F1" stroke="#15212A" stroke-width="0.9"/>
+          <g stroke="#15212A" stroke-width="2"><line x1="238" y1="39" x2="238" y2="51"/><line x1="264" y1="39" x2="264" y2="51"/></g>
+          <text x="196" y="68" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="700" fill="#15212A">Near</text>
+          <rect x="220" y="60" width="94" height="12" fill="#EEF2F1" stroke="#15212A" stroke-width="0.9"/>
+          <g stroke="#15212A" stroke-width="2"><line x1="252" y1="60" x2="252" y2="72"/><line x1="278" y1="60" x2="278" y2="72"/></g>
+          <text x="196" y="89" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="700" fill="#15212A">Far</text>
+          <rect x="220" y="81" width="94" height="12" fill="#EEF2F1" stroke="#15212A" stroke-width="0.9"/>
+          <g stroke="#15212A" stroke-width="2"><line x1="272" y1="81" x2="272" y2="93"/><line x1="298" y1="81" x2="298" y2="93"/></g>
+          <text x="256" y="108" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.2" fill="#4C5C64">Farther → more stretched →</text>
+          <text x="256" y="119" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.2" fill="#4C5C64">moving away faster</text>
+          <text x="160" y="140" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.3" fill="#2A6845">Expanding space → compact hot start → accelerating today</text>
+        </svg>
+      </div>
+      <div>
+        <ul>
+          <li><strong>1. Redshift &amp; Hubble's Law:</strong> Distant galaxies' absorption lines are shifted toward longer (<strong>red</strong>) wavelengths because expanding space stretches light. A galaxy's recessional velocity increases <strong>proportionally</strong> with distance → proves the universe is <strong>expanding</strong> (and was initially dense &amp; <strong>compacted</strong> ~13.8 billion years ago). Today, expansion is <strong>accelerating</strong>.</li>
+          <li><strong>2. Cosmic Microwave Background (CMB):</strong> Faint, nearly uniform microwave radiation (~2.7 K) coming from every direction—the cooled, stretched thermal afterglow of the hot early universe.</li>
+          <li><strong>3. Primordial Light Elements:</strong> As the early universe rapidly <strong>cooled</strong> in the first few minutes, protons &amp; neutrons formed ONLY light nuclei: <strong>~75% Hydrogen, ~25% Helium</strong>, and trace Lithium/Beryllium. Cooling stopped fusion before heavy elements could form.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="check-strip u2">
+      <b>Quick Check:</b> As time increased after the Big Bang, what happened to the universe's temperature? <span class="blank sm"></span> &nbsp; Which two elements made up almost all early matter? <span class="blank"></span>
+    </div>
+
+    <!-- 2.2 SOLAR SYSTEM STABILITY -->
+    <h2>2.2 Solar System Formation, Craters &amp; Radiometric Dating <span class="ref-code">earthspace.nyc/go/solar</span></h2>
+    <ul>
+      <li><strong>Age of the Solar System (~4.6 billion years):</strong> Determined by <strong>radiometric dating</strong> of unaltered <strong>meteorites</strong> and <strong>lunar highland rocks</strong>. Earth's surface rocks are mostly much younger because <strong>plate tectonics, liquid water, weathering, erosion, and the rock cycle</strong> constantly recycle Earth's crust and erase old impact craters.</li>
+      <li><strong>Half-Life Math:</strong> After each half-life, <strong>half</strong> of the remaining radioactive parent isotope decays into stable daughter atoms (100% → 50% after 1 half-life → 25% after 2 → 12.5% after 3).</li>
+      <li><strong>Liquid Water &amp; Habitable Zone:</strong> Earth orbits at the right distance from the Sun for liquid water to persist, which shaped landscapes through erosion and supported early life.</li>
+    </ul>
+
+    <!-- 2.3 COEVOLUTION & 2.4 ASTEROIDS -->
+    <div class="two-col even">
+      <div>
+        <h2>2.3 Coevolution of Earth &amp; Life <span class="ref-code">go/coevo</span></h2>
+        <ul>
+          <li><strong>Life changed Earth:</strong> Early photosynthetic cyanobacteria released <strong>O₂</strong> into oceans → reacted with dissolved iron to form <strong>banded iron formations</strong> → built up atmospheric O₂ and an <strong>ozone (O₃) layer</strong> blocking UV radiation.</li>
+          <li><strong>Earth changed life:</strong> Higher oxygen &amp; UV shielding enabled complex multicellular life to evolve; major asteroid impacts or volcanic events triggered mass extinctions and new evolutionary bursts.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>2.4 Asteroid Orbits &amp; Gravity <span class="ref-code">go/asteroids</span></h2>
+        <ul>
+          <li><strong>Origin:</strong> Most asteroids orbit in the <strong>main asteroid belt</strong> between Mars and Jupiter—leftover rocky material prevented from forming a planet by Jupiter's gravity.</li>
+          <li><strong>Orbital Shifts:</strong> Gravitational interactions with planets can nudge asteroids into eccentric orbits that cross Earth's path.</li>
+          <li><strong>Deflection:</strong> Even a tiny change in velocity (via a kinetic impactor or gravity tractor) years ahead shifts an asteroid's path safely away from Earth.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Earth &amp; Space Science · Interim Assessment 1 Study Guide</span>
+      <span>All textbook chapters: earthspace.nyc</span>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- PAGE 4: GRAPH/DATA SKILLS, ACTIVE RECALL, CONFIDENCE & SHORT LINKS     -->
+  <!-- ====================================================================== -->
+  <section class="page page-break page-p4">
+    <header class="doc-head">
+      <div>
+        <p class="kicker">Test-Day Strategy &amp; Active Self-Check</p>
+        <h1>Data Skills Toolkit &amp; Review Checkpoints</h1>
+      </div>
+      <span class="page-tag">PAGE 4 OF 4</span>
+    </header>
+
+    <div class="unit-banner skills">
+      5 Graph, Table &amp; Model Skills to Watch For
+      <span>ESSRT + NYSSLS Data Literacy</span>
+    </div>
+
+    <div class="box tint">
+      <ol style="margin:2px 0;padding-left:18px;font-size:12.6px">
+        <li><strong>Check BOTH axes before reading a graph:</strong> Is an axis reversed (like H-R temperature or absolute magnitude)? Is it a <strong>logarithmic scale</strong> (e.g., 10⁻⁶, 10⁻⁴, 10⁻², 1 — jumping by ×10 or ×100, never negative)? Does time run left-to-right while temperature <em>drops</em>?</li>
+        <li><strong>Audit EVERY column in a multi-column table:</strong> On "Which row is completely correct?" questions, check stage, mass, process, AND units one by one—a single wrong cell eliminates the entire row!</li>
+        <li><strong>Don't mix up "current age" with "total lifespan":</strong> Read units carefully (<em>millions</em> vs. <em>billions</em> vs. <em>trillions</em> of years) and check whether a number is how old a star is today vs. how long it will live.</li>
+        <li><strong>Trace diagrams literally before answering:</strong> Follow arrows, labels, inset zoom boxes, and captions ("Not drawn to scale") carefully.</li>
+        <li><strong>Open your 2024 ESSRT early:</strong> Verify planet order, eccentricities, orbital properties, star classes, and nucleosynthesis pathways directly instead of guessing from memory.</li>
+      </ol>
+    </div>
+
+    <h2>Explain It in Your Own Words <span class="ref-code">Try without looking back first!</span></h2>
+    <div class="prompt-grid">
+      <div class="prompt-card">
+        <p>1. Explain why a star with 15× the Sun's mass lives for millions of years while a small red dwarf lives for trillions.</p>
+        <div class="write-lines"><span></span><span></span></div>
+      </div>
+      <div class="prompt-card">
+        <p>2. On an H-R diagram, how do temperature and brightness compare between a White Dwarf and a Red Giant?</p>
+        <div class="write-lines"><span></span><span></span></div>
+      </div>
+      <div class="prompt-card">
+        <p>3. Compare where Helium, Carbon, Iron, and Gold are formed in the universe.</p>
+        <div class="write-lines"><span></span><span></span></div>
+      </div>
+      <div class="prompt-card">
+        <p>4. Explain how an orbiting comet's speed changes between perihelion and aphelion, and why.</p>
+        <div class="write-lines"><span></span><span></span></div>
+      </div>
+      <div class="prompt-card">
+        <p>5. How does a Hubble distance-vs.-velocity graph support the Big Bang Theory?</p>
+        <div class="write-lines"><span></span><span></span></div>
+      </div>
+      <div class="prompt-card">
+        <p>6. Why do scientists date meteorites and Moon rocks instead of Earth surface rocks to find the solar system's age?</p>
+        <div class="write-lines"><span></span><span></span></div>
+      </div>
+    </div>
+
+    <h2>Self-Check Confidence Tracker &amp; Textbook Links <span class="ref-code">Check one box per topic</span></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Topic to Review</th>
+            <th class="center" style="width:11%">Not Yet</th>
+            <th class="center" style="width:11%">Almost</th>
+            <th class="center" style="width:11%">Ready!</th>
+            <th style="width:27%">Textbook Short Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>U1 · Sun's core fusion, mass→energy &amp; solar layers</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/sun</td></tr>
+          <tr><td>U1 · Plotting &amp; reading the H-R diagram (reversed axes!)</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/stars</td></tr>
+          <tr><td>U1 · Star mass, life cycle pathways &amp; lifespan</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/star-life</td></tr>
+          <tr><td>U1 · Stellar nucleosynthesis (which stars make which elements)</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/star-elements</td></tr>
+          <tr><td>U1 · Kepler's 1st &amp; 2nd laws (eccentricity, perihelion/aphelion)</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/orbit-parts</td></tr>
+          <tr><td>U1/U2 · Orbital distance, average speed &amp; period</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/orbits</td></tr>
+          <tr><td>U2 · Redshift, Hubble's Law &amp; accelerating expansion</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/bigbang</td></tr>
+          <tr><td>U2 · Big Bang cooling, CMB glow &amp; H/He light elements</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/bigbang</td></tr>
+          <tr><td>U2 · Solar system dating, craters, coevolution &amp; asteroids</td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="center"><span class="sq"></span></td><td class="mono">earthspace.nyc/go/solar</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><strong>Test Yourself Online (Adapts to You!):</strong> Finish in 9 questions if you're ready, or get automatic guided practice on any skill you miss.</div>
+      <span class="mono" style="font-weight:700">earthspace.nyc/go/interim-1</span>
+    </div>
+
+    <div class="page-footer">
+      <span>Earth &amp; Space Science · Interim Assessment 1 Study Guide</span>
+      <span>Page 4 of 4 · Good luck!</span>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
