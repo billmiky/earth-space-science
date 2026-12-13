@@ -994,7 +994,7 @@ h1 {
       <div class="how-item">
         <div class="how-num">03 · ESSRT READY</div>
         <h2>Real Graphs &amp; Models</h2>
-        <p>Practice reading H-R diagrams, orbits, light spectra, Hubble graphs, and multi-column star tables.</p>
+        <p>Practice reading H-R diagrams, orbits, grayscale light spectra, and multi-column star tables.</p>
       </div>
     </div>
 
@@ -1125,7 +1125,7 @@ h1 {
       id: "sun",
       unit: 1,
       shortName: "Sun & Fusion",
-      name: "How the Sun Works: Fusion & Energy",
+      name: "How the Sun Works: Fusion & Spectroscopy",
       bookUrl: "../unit1-discovering-new-worlds/unit1-sun.html",
       bookLabel: "Unit 1: How the Sun Works"
     },
@@ -1170,10 +1170,10 @@ h1 {
       bookLabel: "Unit 1: Planets and Orbits"
     },
     {
-      id: "hubble",
+      id: "redshift",
       unit: 2,
-      shortName: "Hubble & Redshift",
-      name: "Hubble's Law, Redshift & Expansion",
+      shortName: "Spectra & Redshift",
+      name: "Galaxy Spectra, Doppler Effect & Expansion",
       bookUrl: "../unit2-probability-of-life/unit2-big-bang.html",
       bookLabel: "Unit 2: Origin of the Universe"
     },
@@ -1306,53 +1306,64 @@ h1 {
     '<p class="stimulus-caption">Model of Kepler\'s Second Law: Area 1 and Area 2 have the exact same area, and the planet sweeps across each arc in 30 days. (Not drawn to scale.)</p>'
   );
 
-  var SVG_HUBBLE_CLUSTERS = (
-    '<svg viewBox="0 0 540 315" role="img" aria-label="Scatterplot of galaxy cluster distance in megaparsecs versus recessional velocity in km/s showing a straight upward proportional trend">' +
-    '<rect x="78" y="28" width="430" height="228" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>' +
-    /* Gridlines */
-    '<g stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3">' +
-    '<line x1="78" y1="73.6" x2="508" y2="73.6"/>' +
-    '<line x1="78" y1="119.2" x2="508" y2="119.2"/>' +
-    '<line x1="78" y1="164.8" x2="508" y2="164.8"/>' +
-    '<line x1="78" y1="210.4" x2="508" y2="210.4"/>' +
-    '<line x1="164" y1="28" x2="164" y2="256"/>' +
-    '<line x1="250" y1="28" x2="250" y2="256"/>' +
-    '<line x1="336" y1="28" x2="336" y2="256"/>' +
-    '<line x1="422" y1="28" x2="422" y2="256"/>' +
+  var SVG_SUN_SPECTRA = (
+    '<svg viewBox="0 0 540 218" role="img" aria-label="Comparison of absorption lines in Sunlight versus lab fingerprints of Hydrogen, Helium, and Sodium">' +
+    '<rect x="4" y="4" width="532" height="210" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>' +
+    '<text x="270" y="24" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">Absorption Line Fingerprints (400 nm – 700 nm)</text>' +
+    /* Sunlight */
+    '<text x="16" y="61" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Sunlight</text>' +
+    '<rect x="112" y="42" width="406" height="26" rx="4" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.3"/>' +
+    '<g stroke="var(--ink)" stroke-width="3"><line x1="152" y1="42" x2="152" y2="68"/><line x1="205" y1="42" x2="205" y2="68"/><line x1="248" y1="42" x2="248" y2="68"/><line x1="330" y1="42" x2="330" y2="68"/><line x1="402" y1="42" x2="402" y2="68"/><line x1="466" y1="42" x2="466" y2="68"/></g>' +
+    /* Hydrogen */
+    '<text x="16" y="103" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--u1)">Hydrogen (H)</text>' +
+    '<rect x="112" y="84" width="406" height="26" rx="4" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.1"/>' +
+    '<g stroke="var(--u1)" stroke-width="3"><line x1="152" y1="84" x2="152" y2="110"/><line x1="205" y1="84" x2="205" y2="110"/><line x1="330" y1="84" x2="330" y2="110"/><line x1="466" y1="84" x2="466" y2="110"/></g>' +
+    /* Helium */
+    '<text x="16" y="145" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--u2)">Helium (He)</text>' +
+    '<rect x="112" y="126" width="406" height="26" rx="4" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.1"/>' +
+    '<g stroke="var(--u2)" stroke-width="3"><line x1="248" y1="126" x2="248" y2="152"/><line x1="402" y1="126" x2="402" y2="152"/></g>' +
+    /* Neon */
+    '<text x="16" y="187" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--muted)">Neon (Ne)</text>' +
+    '<rect x="112" y="168" width="406" height="26" rx="4" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.1"/>' +
+    '<g stroke="var(--muted)" stroke-width="3"><line x1="292" y1="168" x2="292" y2="194"/><line x1="364" y1="168" x2="364" y2="194"/><line x1="436" y1="168" x2="436" y2="194"/><line x1="490" y1="168" x2="490" y2="194"/></g>' +
+    /* Dashed vertical alignment guides for H & He */
+    '<g stroke="var(--line-strong)" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7">' +
+    '<line x1="152" y1="68" x2="152" y2="84"/><line x1="248" y1="68" x2="248" y2="126"/><line x1="466" y1="68" x2="466" y2="84"/>' +
     '</g>' +
-    /* Best fit line through origin: 150 Mpc -> 10,500 km/s (H0=70) */
-    '<line x1="78" y1="256" x2="508" y2="41" stroke="var(--u2)" stroke-width="2.2"/>' +
-    /* Data points (6 galaxy clusters: Virgo 17Mpc/1200, Centaurus 48Mpc/3300, Hydra 58Mpc/3900, Perseus 74Mpc/5300, Coma 100Mpc/7000, Hercules 142Mpc/10100) */
-    '<g fill="var(--u1)" stroke="#fff" stroke-width="1.5">' +
-    '<circle cx="127" cy="231" r="5.5"/>' +
-    '<circle cx="216" cy="189" r="5.5"/>' +
-    '<circle cx="244" cy="176" r="5.5"/>' +
-    '<circle cx="290" cy="148" r="5.5"/>' +
-    '<circle cx="365" cy="113" r="5.5"/>' +
-    '<circle cx="485" cy="49" r="5.5"/>' +
-    '</g>' +
-    '<g font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink)">' +
-    '<text x="135" y="236">Virgo</text>' +
-    '<text x="224" y="194">Centaurus</text>' +
-    '<text x="234" y="167" text-anchor="end">Hydra</text>' +
-    '<text x="299" y="153">Perseus</text>' +
-    '<text x="374" y="118">Coma</text>' +
-    '<text x="475" y="44" text-anchor="end">Hercules</text>' +
-    '</g>' +
-    /* Y-axis ticks */
-    '<g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--ink)" text-anchor="end">' +
-    '<text x="70" y="260">0</text><text x="70" y="214">2,200</text><text x="70" y="169">4,400</text>' +
-    '<text x="70" y="123">6,600</text><text x="70" y="78">8,800</text><text x="70" y="33">11,000</text>' +
-    '</g>' +
-    '<text x="18" y="142" transform="rotate(-90 18 142)" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Recessional Velocity (km/s)</text>' +
-    /* X-axis ticks */
-    '<g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--ink)" text-anchor="middle">' +
-    '<text x="78" y="274">0</text><text x="164" y="274">30</text><text x="250" y="274">60</text>' +
-    '<text x="336" y="274">90</text><text x="422" y="274">120</text><text x="508" y="274">150</text>' +
-    '</g>' +
-    '<text x="293" y="299" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Distance from Earth (Megaparsecs, Mpc)</text>' +
     '</svg>' +
-    '<p class="stimulus-caption">Approximate distances and recessional velocities of six major galaxy clusters.</p>'
+    '<p class="stimulus-caption">Simplified absorption spectra comparing sunlight with laboratory reference spectra for three elements.</p>'
+  );
+
+  var SVG_GRAYSCALE_SPECTRA = (
+    '<svg viewBox="0 0 540 248" role="img" aria-label="Grayscale Regents-style absorption spectra with nanometer wavelength scale from 400 to 700 nm comparing Lab Reference with Galaxies X, Y, and Z">' +
+    '<rect x="4" y="4" width="532" height="240" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>' +
+    /* Wavelength axis at top */
+    '<g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">' +
+    '<text x="130" y="24">400 nm</text><text x="225" y="24">475</text><text x="320" y="24">550</text>' +
+    '<text x="415" y="24">625</text><text x="510" y="24">700 nm</text>' +
+    '</g>' +
+    '<text x="130" y="38" text-anchor="start" font-family="Source Sans 3, sans-serif" font-size="10.5" font-weight="700" fill="var(--muted)">← Shorter λ (Blue/Violet)</text>' +
+    '<text x="510" y="38" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="10.5" font-weight="700" fill="var(--muted)">Longer λ (Red) →</text>' +
+    /* Reference vertical guide at Lab first line (x=196) */
+    '<line x1="196" y1="44" x2="196" y2="218" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+    /* Lab Reference */
+    '<text x="16" y="69" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Lab Reference</text>' +
+    '<rect x="130" y="50" width="380" height="26" rx="3" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.3"/>' +
+    '<g stroke="var(--ink)" stroke-width="3"><line x1="196" y1="50" x2="196" y2="76"/><line x1="214" y1="50" x2="214" y2="76"/><line x1="296" y1="50" x2="296" y2="76"/><line x1="382" y1="50" x2="382" y2="76"/></g>' +
+    /* Galaxy X (+32px longer wavelength) */
+    '<text x="16" y="114" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Galaxy X</text>' +
+    '<rect x="130" y="95" width="380" height="26" rx="3" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.2"/>' +
+    '<g stroke="var(--ink)" stroke-width="3"><line x1="228" y1="95" x2="228" y2="121"/><line x1="246" y1="95" x2="246" y2="121"/><line x1="328" y1="95" x2="328" y2="121"/><line x1="414" y1="95" x2="414" y2="121"/></g>' +
+    /* Galaxy Y (+76px much longer wavelength) */
+    '<text x="16" y="159" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Galaxy Y</text>' +
+    '<rect x="130" y="140" width="380" height="26" rx="3" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.2"/>' +
+    '<g stroke="var(--ink)" stroke-width="3"><line x1="272" y1="140" x2="272" y2="166"/><line x1="290" y1="140" x2="290" y2="166"/><line x1="372" y1="140" x2="372" y2="166"/><line x1="458" y1="140" x2="458" y2="166"/></g>' +
+    /* Galaxy Z (-24px shorter wavelength = blueshift) */
+    '<text x="16" y="204" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Galaxy Z</text>' +
+    '<rect x="130" y="185" width="380" height="26" rx="3" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.2"/>' +
+    '<g stroke="var(--ink)" stroke-width="3"><line x1="172" y1="185" x2="172" y2="211"/><line x1="190" y1="185" x2="190" y2="211"/><line x1="272" y1="185" x2="272" y2="211"/><line x1="358" y1="185" x2="358" y2="211"/></g>' +
+    '<text x="270" y="234" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="var(--muted)">Grayscale spectra (like Regents exams): read the nanometer (nm) scale—dashed line marks the lab reference.</text>' +
+    '</svg>'
   );
 
   var SVG_SPECTRA = (
@@ -1426,45 +1437,46 @@ h1 {
     },
     {
       id: "sun-2", skill: "sun", tier: "scaffold", type: "single",
-      prompt: "Nuclear fusion takes place in the Sun's core, not in its photosphere or corona. Which pair of conditions makes fusion possible only in the core?",
-      hint: "Positively charged protons repel each other strongly—what does it take to slam them together?",
+      prompt: "Geologists know Earth is about 4.6 billion years old, and the Sun has shone steadily for that entire time. Why did scientists rule out chemical burning (like coal) and gravitational shrinking as the Sun's main energy source?",
+      hint: "Compare how long chemical burning (~5,000 years) or shrinking (~30 million years) could power the Sun versus nuclear fusion (billions of years).",
       choices: [
-        "Extremely high temperature and extremely high gravitational pressure",
-        "Low density and rapid cooling by outer space",
-        "Strong magnetic storms and low temperature",
-        "Liquid water vapor and abundant oxygen gas"
+        "Chemical burning or gravitational shrinking would have run out of energy in thousands to millions of years—only nuclear fusion releases enough energy per kilogram to power the Sun for billions of years.",
+        "Coal cannot exist in space, while nuclear fusion only lasts a few thousand years.",
+        "Chemical burning only produces blue light, whereas our Sun emits yellow light.",
+        "Gravitational shrinking produces too much energy and would have blown the Sun apart instantly."
       ],
       answer: [0],
-      explain: "Positively charged hydrogen nuclei repel one another. Only the crushing gravitational pressure and ~15 million K temperature of the core force them close enough to fuse.",
-      takeaway: "Key Idea: Fusion requires extreme core temperature AND pressure created by gravity."
+      explain: "A Sun-sized ball of coal burning chemically would burn out in only ~5,000 years, and gravitational contraction lasts only ~30 million years. Nuclear fusion converts mass directly into energy (E = mc²), supplying steady energy for ~10 billion years total.",
+      takeaway: "Key Idea: Only nuclear fusion (4H → He + energy) explains how the Sun has radiated steadily for 4.6 billion years."
     },
     {
       id: "sun-3", skill: "sun", tier: "verify", type: "single",
-      prompt: "Energy generated in the Sun's core moves through two interior zones before escaping as sunlight from the visible surface. How does energy transfer change as it moves from the inner zone to the outer interior zone?",
-      hint: "Look closely at the names of the two interior zones: radiative zone vs. convective zone.",
+      stimulus: SVG_SUN_SPECTRA,
+      prompt: "Scientists have never scooped a physical sample of gas from the Sun. Based on the absorption spectra above, how do astronomers determine what elements make up the Sun?",
+      hint: "Line up the dark vertical absorption lines in Sunlight with the lab reference patterns directly underneath.",
       choices: [
-        "It moves by rising and sinking currents first, then by nuclear fission near the surface.",
-        "It diffuses slowly as electromagnetic radiation through the radiative zone, then travels upward via circulating hot and cool plasma currents in the convective zone.",
-        "It travels straight from the core to the corona without interacting with plasma.",
-        "It moves only by conduction through solid rock layers inside the Sun."
+        "By measuring the Sun's mass using Earth's tides",
+        "By matching the Sun's dark absorption line pattern to laboratory element fingerprints—confirming it contains hydrogen and helium, not neon",
+        "By counting sunspots through a telescope and estimating rock density",
+        "By comparing the Sun's color to the color of planets orbiting it"
       ],
       answer: [1],
-      explain: "In the radiative zone, photons bounce and slowly diffuse outward. Closer to the surface, in the convective zone, hot plasma rises, cools, and sinks in convection cells before visible light finally radiates into space from the photosphere.",
-      takeaway: "Key Idea: Core (fusion) → Radiative zone (radiation) → Convective zone (plasma circulation) → Photosphere (visible surface) → Chromosphere → Transition Region → Corona."
+      explain: "Spectroscopy splits sunlight into wavelengths. Every element absorbs its own unique set of wavelengths like a chemical fingerprint. Sunlight's dark lines align with hydrogen and helium (~73% H and ~25% He), while neon's lines do not match.",
+      takeaway: "Key Idea: Spectroscopy (dark absorption line patterns) reveals a star's elemental composition from across space."
     },
     {
       id: "sun-4", skill: "sun", tier: "deep", type: "single",
-      prompt: "During a period of high solar activity, a coronal mass ejection (CME) launches billions of tons of magnetized plasma toward Earth. Which layer of the Sun produces a CME, and what is a documented effect on Earth?",
-      hint: "The name 'coronal mass ejection' points directly to the solar atmospheric layer involved.",
+      prompt: "Nuclear fusion takes place deep in the Sun's core rather than everywhere in space, and the Sun remains a steady size for billions of years. Which statement best explains BOTH why fusion happens in the core and why the Sun stays stable?",
+      hint: "Think about what forces positively charged protons together in the center, and what stops gravity from collapsing the Sun completely.",
       choices: [
-        "Produced in the core; causes volcanic eruptions along plate boundaries",
-        "Produced in the photosphere; stops Earth's rotation temporarily",
-        "Produced in the corona; triggers bright auroras and can disrupt satellites and radio signals",
-        "Produced in the radiative zone; immediately changes Earth's orbital eccentricity"
+        "Extreme core temperature and gravitational pressure force hydrogen nuclei to fuse, while outward pressure from fusion energy balances the inward pull of gravity.",
+        "Cold temperatures in the center slow protons down, while Earth's gravity holds the Sun open.",
+        "Magnetic fields create fusion at the edge of the Sun, while solid rock supports the middle.",
+        "Oxygen gas keeps the core burning steadily while solar wind pushes planets away."
       ],
-      answer: [2],
-      explain: "CMEs erupt from the Sun's outer atmosphere (the corona). When the charged plasma interacts with Earth's magnetosphere, it creates geomagnetic storms, auroras, and potential disruptions to satellites, GPS, and power grids.",
-      takeaway: "Key Idea: Space weather (solar flares & CMEs) originates in the Sun's outer atmosphere and interacts with Earth's magnetic field."
+      answer: [0],
+      explain: "Only the extreme temperature (~15 million K) and gravitational pressure in the core can overcome proton repulsion to drive fusion. The outward pressure generated by that fusion balances inward gravity (hydrostatic equilibrium), keeping the Sun stable.",
+      takeaway: "Key Idea: Extreme core temperature + pressure drive fusion; outward fusion pressure balancing inward gravity keeps the Sun stable."
     },
 
     /* ---------- SKILL 2: H-R DIAGRAM (4 Qs) ---------- */
@@ -1778,64 +1790,65 @@ h1 {
       takeaway: "Watch Out: A planet's own mass does NOT determine its orbital speed or period around the Sun."
     },
 
-    /* ---------- SKILL 7: HUBBLE'S LAW & REDSHIFT (4 Qs) ---------- */
+    /* ---------- SKILL 7: SPECTRA, DOPPLER & EXPANDING UNIVERSE (4 Qs) ---------- */
     {
-      id: "hub-1", skill: "hubble", tier: "mastery", type: "single",
-      stimulus: SVG_HUBBLE_CLUSTERS,
-      prompt: "What relationship does the galaxy cluster graph above show, and what does it provide evidence for?",
-      hint: "Look at the straight diagonal line starting at (0, 0). What happens to velocity as distance doubles?",
+      id: "red-1", skill: "redshift", tier: "mastery", type: "single",
+      stimulus: SVG_GRAYSCALE_SPECTRA,
+      prompt: "Using the grayscale absorption spectra and wavelength scale above, which conclusion correctly describes the motion of Galaxy Y and Galaxy Z relative to Earth?",
+      hint: "Compare each galaxy's first dark line to the dashed Lab Reference line: right = longer wavelength (redshift, moving away); left = shorter wavelength (blueshift, moving toward).",
       choices: [
-        "Recessional velocity decreases as distance increases, showing the universe is shrinking.",
-        "Recessional velocity increases proportionally with distance, providing evidence that the universe is expanding from an initially dense, compact state.",
-        "Recessional velocity stays constant at every distance, showing the universe has never changed.",
-        "Recessional velocity is unrelated to distance, showing galaxies orbit randomly around Earth."
+        "Galaxy Y is moving away from Earth faster than Galaxy X, while Galaxy Z is moving toward Earth (blueshifted).",
+        "Galaxy Z is moving away from Earth the fastest because its lines are farthest to the left.",
+        "Galaxy Y is moving toward Earth because longer wavelengths mean higher frequency.",
+        "None of the galaxies are moving because they all share the same spacing between lines."
       ],
-      answer: [1],
-      explain: "The straight line through the origin shows a direct proportional relationship (Hubble's Law: v = H₀ × d): a galaxy twice as far away moves away twice as fast. Running that expansion backward in time shows the universe began extremely compact, hot, and dense.",
-      takeaway: "Key Idea: Straight line through (0,0) = directly proportional increase → evidence of cosmic expansion from a compact early universe."
+      answer: [0],
+      explain: "Galaxy Y's absorption lines shifted farthest to the right (toward longer, red wavelengths → greatest redshift → moving away fastest). Galaxy Z's lines shifted slightly left (toward shorter, blue wavelengths → blueshift → moving toward Earth).",
+      takeaway: "Regents Skill: On grayscale spectra, use the nanometer (nm) scale—longer λ = redshift (moving away); shorter λ = blueshift (moving toward)."
     },
     {
-      id: "hub-2", skill: "hubble", tier: "scaffold", type: "single",
+      id: "red-2", skill: "redshift", tier: "scaffold", type: "single",
       stimulus: SVG_SPECTRA,
-      prompt: "Compare the absorption spectra of Galaxy A and Galaxy B to the stationary Lab Reference spectrum above. What can astronomers conclude?",
-      hint: "Notice which direction the dark lines moved (toward longer red wavelengths) and which galaxy shifted farther.",
+      prompt: "Just like an ambulance siren drops to a lower pitch as it drives away, light waves from a receding galaxy get stretched by the Doppler effect. How do wavelength and frequency change when a galaxy moves away from Earth?",
+      hint: "Stretch a wave out: do the crests get farther apart or closer together? Do more crests or fewer crests pass per second?",
       choices: [
-        "Both galaxies are moving toward Earth, and Galaxy B is moving faster.",
-        "Both galaxies are moving away from Earth, and Galaxy B is receding faster (and is farther away) than Galaxy A.",
-        "Galaxy A is made of completely different elements than Galaxy B.",
-        "Neither galaxy is moving because both show the exact same pattern of four dark lines."
+        "Wavelength gets shorter and frequency increases (shifted toward blue).",
+        "Wavelength gets longer and frequency decreases (shifted toward red).",
+        "Both wavelength and frequency increase together.",
+        "Neither wavelength nor frequency changes when a light source moves."
       ],
       answer: [1],
-      explain: "The same four-line pattern confirms the same element is present, but all lines are shifted toward the longer-wavelength red end (redshift). Greater redshift in Galaxy B means a greater recessional velocity and greater distance.",
-      takeaway: "Key Idea: Redshift = stretched wavelengths = galaxy moving away. Bigger redshift = faster & farther!"
+      explain: "When a light source moves away (or space stretches between us), wave crests spread farther apart—increasing wavelength (toward the red end, ~700 nm) and decreasing frequency. Moving toward Earth compresses waves (shorter wavelength, higher frequency → blueshift).",
+      takeaway: "Key Idea: Moving away → stretched waves → LONGER wavelength, LOWER frequency → Redshift."
     },
     {
-      id: "hub-3", skill: "hubble", tier: "verify", type: "single",
-      prompt: "A student looks at Hubble's Law and argues: 'Since almost every distant galaxy is moving away from us, our Milky Way must sit at the exact center of the universe.' Why is this claim flawed?",
-      hint: "Picture dots painted on the surface of a balloon as you inflate it—does any single dot have to be the center of the surface?",
+      id: "red-3", skill: "redshift", tier: "verify", type: "single",
+      prompt: "Almost every distant galaxy we observe in every direction shows redshifted light, and farther galaxies are redshifted even more. A student argues: 'That must mean our Milky Way is at the exact center of the universe.' Why is this claim flawed?",
+      hint: "Picture dots drawn on a balloon as you inflate it—every dot moves away from every other dot, and farther dots separate faster!",
       choices: [
         "Because telescopes can only look in one direction from Earth.",
-        "Because space itself is expanding everywhere, so an observer in ANY galaxy would see all other distant galaxies receding faster with distance.",
-        "Because the Milky Way is actually moving faster than the speed of light.",
-        "Because galaxies only expand inside our local solar system."
+        "Because space itself is expanding everywhere—just like dots on an inflating balloon—so an observer in ANY galaxy would see all other distant galaxies moving away.",
+        "Because the Milky Way is spinning faster than the speed of light.",
+        "Because redshift only happens to stars inside our own solar system."
       ],
       answer: [1],
-      explain: "Cosmic expansion stretches the space between all galaxy clusters uniformly. No matter which galaxy you stand in, every distant galaxy appears to move away from you at a speed proportional to its distance.",
-      takeaway: "Key Idea: Expansion happens everywhere in space—there is no single 'center' galaxy."
+      explain: "Cosmic expansion stretches space uniformly everywhere. No matter which galaxy you observe from, other distant galaxies appear to move away—and running that expansion backward shows the universe began extremely tiny, hot, and dense ~13.8 billion years ago.",
+      takeaway: "Key Idea: Expanding space (balloon model) has no single 'center'—rewinding expansion points to a tiny, hot, dense early universe."
     },
     {
-      id: "hub-4", skill: "hubble", tier: "deep", type: "single",
-      prompt: "For decades, astronomers assumed gravity would steadily slow down the expansion of the universe. However, measurements of distant supernovae revealed that the universe's expansion is currently occurring at what kind of rate?",
-      hint: "Think about what modern cosmology discovered about how the expansion speed is changing over cosmic time.",
+      id: "red-4", skill: "redshift", tier: "deep", type: "single",
+      stimulus: SVG_SPECTRA,
+      prompt: "Even though the dark absorption lines in Galaxy A and Galaxy B sit at longer wavelengths than in the Lab Reference spectrum, astronomers still conclude that both galaxies contain hydrogen and helium. What feature of the spectra allows that conclusion?",
+      hint: "Look closely at the gaps between the four dark bars in all three rows.",
       choices: [
-        "A decreasing rate that will soon reverse into collapse",
-        "A perfectly constant rate that never changes",
-        "An accelerating rate (expansion is speeding up over time)",
-        "Zero rate—expansion stopped after stars formed"
+        "The relative pattern and spacing of the dark lines match the laboratory reference—the entire fingerprint simply shifted together toward longer wavelengths.",
+        "All galaxies automatically show bright red backgrounds regardless of their elements.",
+        "Astronomers sent a probe to Galaxy B to scoop up hydrogen gas.",
+        "Any dark line anywhere in a spectrum always belongs to hydrogen."
       ],
-      answer: [2],
-      explain: "Observations of distant Type Ia supernovae show that cosmic expansion is accelerating today (attributed to dark energy), rather than slowing down or staying constant.",
-      takeaway: "Key Idea: The universe is expanding—and today that expansion is ACCELERATING."
+      answer: [0],
+      explain: "Each element produces a unique pattern of line spacings. When a galaxy moves away, every line shifts together toward longer wavelengths while preserving the exact same fingerprint pattern—revealing BOTH what elements are present AND how the galaxy is moving.",
+      takeaway: "Key Idea: Line PATTERN tells you the elements; line SHIFT tells you motion (redshift/blueshift)."
     },
 
     /* ---------- SKILL 8: BIG BANG COOLING, CMB & LIGHT ELEMENTS (4 Qs) ---------- */
@@ -1851,8 +1864,8 @@ h1 {
         "Craters on the Moon's surface, AND ocean tides caused by lunar gravity."
       ],
       answer: [0],
-      explain: "The three classic pillars of Big Bang evidence are (1) cosmological redshift / Hubble's Law (expanding space), (2) the Cosmic Microwave Background (cooled thermal afterglow at ~2.7 K), and (3) the predicted abundance of light elements (~75% H, ~25% He, trace Li).",
-      takeaway: "Key Idea: Big Bang 3 Pillars = Expanding Universe (Redshift/Hubble) + CMB Afterglow + Light Element Ratio (H & He)."
+      explain: "The three classic pillars of Big Bang evidence are (1) cosmological redshift of distant galaxies (expanding space), (2) the Cosmic Microwave Background (cooled thermal afterglow at ~2.7 K), and (3) the predicted abundance of light elements (~75% H, ~25% He, trace Li).",
+      takeaway: "Key Idea: Big Bang 3 Pillars = Expanding Space (Redshift) + CMB Afterglow + Light Element Ratio (H & He)."
     },
     {
       id: "bb-2", skill: "bigbang", tier: "scaffold", type: "single",
@@ -1946,7 +1959,7 @@ h1 {
   QUESTIONS.forEach(function (q) { Q_MAP[q.id] = q; });
 
   /* ==================== ADAPTIVE STATE & ENGINE ==================== */
-  var STORAGE_KEY = "ess-interim1-adaptive-v1";
+  var STORAGE_KEY = "ess-interim1-adaptive-v2";
   var state = null;
 
   function freshSkillState() {
