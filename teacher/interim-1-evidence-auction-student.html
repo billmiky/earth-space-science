@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="teacher-gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Interim Assessment 1 · Evidence Auction (Student Catalog)</title>
+<meta name="description" content="4-page printable student catalog and bidding ledger for the 1-period Earth &amp; Space Science Interim Assessment 1 Evidence Auction review game (Units 1 &amp; 2).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315212A'/%3E%3Crect x='14' y='16' width='36' height='24' rx='4' fill='none' stroke='%23E0AD52' stroke-width='3.5'/%3E%3Cline x1='32' y1='40' x2='32' y2='54' stroke='%23E0AD52' stroke-width='4' stroke-linecap='round'/%3E%3Ctext x='32' y='33' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='15' fill='%235DB2D2'%3E%24%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #EEF2F1;
+  --paper: #FFFFFF;
+  --ink: #15212A;
+  --muted: #4C5C64;
+  --line: #BCC8C6;
+  --line-dark: #4B5B63;
+  --tint: #F1F6F5;
+  --u1: #1F5B82;
+  --u1-bg: #EEF5FA;
+  --u2: #2A6845;
+  --u2-bg: #EEF7F1;
+  --gold: #8F5608;
+  --gold-bg: #FDF7EA;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13.5px/1.38 var(--f-body);
+}
+
+/* ---------- Screen Toolbar ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+}
+.toolbar-inner {
+  max-width: 850px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1.5px solid var(--u1);
+  background: var(--u1);
+  color: #FFFFFF;
+  font: 600 13.5px/1 var(--f-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: #164665; border-color: #164665; }
+.btn.secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: var(--line-dark);
+}
+.btn.secondary:hover { background: var(--tint); }
+.print-note {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- Page Container ---------- */
+main {
+  max-width: 850px;
+  margin: 18px auto 48px;
+  padding: 0 14px;
+}
+.page {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px 26px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 14px rgba(21, 33, 42, 0.06);
+}
+
+/* ---------- Headers ---------- */
+.doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 2.5px solid var(--ink);
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+}
+.kicker {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--u1);
+  margin: 0 0 2px;
+}
+h1 {
+  font-family: var(--f-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0;
+}
+.page-tag {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.name-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1.5fr 0.7fr 0.7fr;
+  gap: 12px;
+  margin: 4px 0 9px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.name-row div {
+  border-bottom: 1.2px solid var(--ink);
+  padding-top: 8px;
+}
+
+/* ---------- Rules & Strategy ---------- */
+.rules-box {
+  background: var(--gold-bg);
+  border: 1px solid #DFC48C;
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin: 0 0 9px;
+  font-size: 12.6px;
+}
+.rules-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.rules-title {
+  font-family: var(--f-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.rules-meta {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+.rule-step {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #E5D2A5;
+  border-radius: 5px;
+  padding: 5px 7px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.rule-step strong {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 11.8px;
+  color: var(--ink);
+  margin-bottom: 1px;
+}
+.pro-tip {
+  margin: 5px 0 0;
+  font-size: 11.8px;
+  color: var(--ink);
+}
+
+/* ---------- Ledger Table ---------- */
+.section-label {
+  font-family: var(--f-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 6px 0 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.section-label span {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.6px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 3.5px 5px;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: var(--tint);
+  font-weight: 700;
+  font-size: 10.8px;
+}
+.ledger-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ledger-tbl th, .ledger-tbl td {
+  padding: 2.5px 4px;
+  font-size: 11px;
+}
+.ledger-tbl .c { text-align: center; }
+.ledger-tbl .lot-num {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  text-align: center;
+  width: 28px;
+}
+.ledger-summary {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
+  gap: 8px;
+  background: var(--tint);
+  border: 1.2px solid var(--line-dark);
+  border-radius: 6px;
+  padding: 5px 9px;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ledger-summary span {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  font-weight: 500;
+}
+
+/* ---------- Lot Cards ---------- */
+.lot-card {
+  border: 1.4px solid var(--line-dark);
+  border-radius: 7px;
+  margin-bottom: 9px;
+  background: #FFFFFF;
+  break-inside: avoid;
+  overflow: hidden;
+}
+.lot-card:last-of-type { margin-bottom: 6px; }
+.lot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4.5px 9px;
+  background: var(--u1-bg);
+  border-bottom: 1.2px solid var(--line);
+}
+.lot-card.u2 .lot-head { background: var(--u2-bg); }
+.lot-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.lot-badge {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--u1);
+  color: #FFFFFF;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+}
+.lot-card.u2 .lot-badge { background: var(--u2); }
+.lot-title {
+  font-family: var(--f-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+.lot-tag {
+  font-family: var(--f-mono);
+  font-size: 9.8px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lot-body {
+  padding: 7px 9px 6px;
+}
+.lot-body p {
+  margin: 0 0 5px;
+  font-size: 12.6px;
+  line-height: 1.36;
+}
+.lot-body p:last-child { margin-bottom: 0; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.two-col.wide-left { grid-template-columns: 1.22fr 0.9fr; }
+.two-col.wide-right { grid-template-columns: 0.88fr 1.15fr; }
+.two-col.even { grid-template-columns: 1fr 1fr; }
+
+.claim-box {
+  background: #FAFBFB;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-dark);
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 12.3px;
+  line-height: 1.35;
+}
+.claim-label {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.svg-frame {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 4px 5px;
+  background: #FFFFFF;
+}
+.svg-frame svg { display: block; width: 100%; height: auto; }
+
+.data-tbl {
+  margin-bottom: 5px;
+  font-size: 11.4px;
+}
+.data-tbl th { padding: 3px 5px; font-size: 10.6px; }
+.data-tbl td { padding: 3px 5px; }
+.num { text-align: right; font-family: var(--f-mono); font-size: 10.8px; }
+.mono { font-family: var(--f-mono); font-size: 11px; }
+
+.lot-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 9px;
+  background: #F8FAFA;
+  border-top: 1px dashed var(--line);
+  font-size: 11.2px;
+  color: var(--ink);
+  flex-wrap: wrap;
+}
+.verdict-checks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.sq {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1.3px solid var(--ink);
+  border-radius: 2px;
+  vertical-align: -1.5px;
+  margin-right: 3px;
+}
+.note-line {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--muted);
+}
+.note-line span {
+  flex: 1;
+  border-bottom: 1px solid var(--line-dark);
+  height: 12px;
+}
+
+/* ---------- Exit Check ---------- */
+.exit-box {
+  border: 1.6px solid var(--ink);
+  border-radius: 7px;
+  padding: 8px 10px;
+  margin-top: 9px;
+  background: #FAFBFB;
+  break-inside: avoid;
+}
+.exit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1.4px solid var(--line-dark);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+.exit-head h2 {
+  font-family: var(--f-display);
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0;
+}
+.exit-head span {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+.exit-prompt {
+  margin-bottom: 7px;
+  font-size: 12.2px;
+}
+.exit-prompt p { margin: 0 0 3px; font-weight: 600; }
+.write-lines span {
+  display: block;
+  height: 18px;
+  border-bottom: 1px solid var(--line-dark);
+}
+.essrt-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 4px;
+  font-size: 11.8px;
+}
+
+.page-footer {
+  margin-top: 7px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--f-mono);
+  font-size: 9.2px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 660px) {
+  .page { padding: 16px 14px; }
+  .rules-grid, .ledger-grid, .ledger-summary, .two-col, .two-col.wide-left, .two-col.wide-right, .two-col.even, .name-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== PRINT STYLES (4 CRISP LETTER PAGES) ==================== */
+@page {
+  size: letter portrait;
+  margin: 0.34in 0.4in;
+}
+@media print {
+  .noprint { display: none !important; }
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+  main { max-width: none; margin: 0; padding: 0; }
+  .page {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+  .page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+  .lot-head, .lot-badge, .rules-box, .ledger-summary, .exit-box, th, .claim-box, .lot-foot {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1 { font-size: 16.5pt; }
+  .doc-head { padding-bottom: 5px; margin-bottom: 6px; }
+  .name-row { margin: 3px 0 6px; font-size: 9pt; }
+  .name-row div { padding-top: 6px; }
+  .rules-box { padding: 5px 8px; margin-bottom: 6px; }
+  .rule-step { padding: 4px 6px; font-size: 9pt; }
+  .pro-tip { font-size: 8.8pt; }
+  .ledger-grid { gap: 6px; margin-bottom: 5px; }
+  .ledger-tbl th, .ledger-tbl td { padding: 2px 3.5px; font-size: 8.4pt; }
+  .ledger-summary { padding: 4px 7px; margin-bottom: 7px; font-size: 8.8pt; }
+  .lot-card { margin-bottom: 7px; }
+  .lot-head { padding: 3.5px 8px; }
+  .lot-title { font-size: 10.6pt; }
+  .lot-body { padding: 5.5px 8px 5px; }
+  .lot-body p, .claim-box { font-size: 9.2pt; line-height: 1.28; }
+  .data-tbl { font-size: 8.6pt; }
+  .data-tbl th, .data-tbl td { padding: 2.2px 4.5px; }
+  .lot-foot { padding: 3px 8px; font-size: 8.6pt; }
+  .exit-box { padding: 7px 9px; margin-top: 7px; }
+  .write-lines span { height: 16px; }
+  .page-footer { margin-top: 5px; font-size: 8pt; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar noprint">
+  <div class="toolbar-inner">
+    <div class="toolbar-group">
+      <button type="button" class="btn" onclick="window.print()">Print Student Catalog (4 Pages)</button>
+      <a class="btn secondary" href="interim-1-evidence-auction-teacher.html">Teacher Guide, Key &amp; Paddles →</a>
+      <a class="btn secondary" href="index.html">← Teacher Hub</a>
+    </div>
+    <span class="print-note">Print double-sided (2 sheets per student) · Letter Portrait</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ======================================================================== -->
+<!-- PAGE 1: RULES, BUDGET LEDGER & LOTS 1–2                                  -->
+<!-- ======================================================================== -->
+<section class="page">
+  <header class="doc-head">
+    <div>
+      <p class="kicker">Earth &amp; Space Science · Interim Assessment 1 Review Game (Units 1 &amp; 2)</p>
+      <h1>The Evidence Auction: Student Catalog</h1>
+    </div>
+    <span class="page-tag">PAGE 1 OF 4</span>
+  </header>
+
+  <div class="name-row">
+    <div>Name</div>
+    <div>Team Name / Paddle #</div>
+    <div>Period</div>
+    <div>Date</div>
+  </div>
+
+  <div class="rules-box">
+    <div class="rules-head">
+      <span class="rules-title">How the Auction Works</span>
+      <span class="rules-meta">STARTING BANKROLL: $500 · BID INCREMENTS: $20 · 2024 ESSRT ALLOWED</span>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-step">
+        <strong>1. Inspect (11 min)</strong>
+        Audit all 12 lots with your team &amp; 2024 ESSRT. Some lots are <b>Authentic</b> (100% accurate); others are <b>Forgeries</b> with 1 hidden error!
+      </div>
+      <div class="rule-step">
+        <strong>2. Bid Live (20 min)</strong>
+        Hold up your team paddle to bid in <b>$20 steps</b>. Bluff rivals into overpaying for forgeries—or let a bad lot go <b>UNSOLD</b>!
+      </div>
+      <div class="rule-step">
+        <strong>3. Reveal &amp; Score (6 min)</strong>
+        Every <b>Authentic</b> lot won = <b>100 pts</b>. Every <b>Forgery</b> won = <b>0 pts</b> (your cash is gone!). Leftover cash breaks ties.
+      </div>
+    </div>
+    <p class="pro-tip"><b>Strategy Tip:</b> Don't blow all $500 on one lot! Audit <i>every</i> axis, unit, table cell, and claim before deciding your Max Bid.</p>
+  </div>
+
+  <div class="section-label">
+    Team Bankroll &amp; Bidding Ledger
+    <span>Start with $500 · Subtract each winning bid as you go</span>
+  </div>
+
+  <div class="ledger-grid">
+    <table class="ledger-tbl">
+      <thead>
+        <tr>
+          <th class="c">Lot</th>
+          <th>Topic</th>
+          <th class="c">Audit (A / F)</th>
+          <th class="c">Max $</th>
+          <th class="c">Paid</th>
+          <th class="c">Pts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="lot-num">1</td><td>Sun Fusion &amp; Spectra</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">2</td><td>H-R Diagram Plot</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">3</td><td>Star Life Cycle Table</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">4</td><td>Element Origins</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">5</td><td>Kepler's Orbit Model</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">6</td><td>Orbital Speed Table</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <table class="ledger-tbl">
+      <thead>
+        <tr>
+          <th class="c">Lot</th>
+          <th>Topic</th>
+          <th class="c">Audit (A / F)</th>
+          <th class="c">Max $</th>
+          <th class="c">Paid</th>
+          <th class="c">Pts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="lot-num">7</td><td>Early Universe Graph</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">8</td><td>Galaxy Spectra (nm)</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">9</td><td>CMB Afterglow</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">10</td><td>Earth–Life Coevolution</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">11</td><td>Meteorite Half-Life</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+        <tr><td class="lot-num">12</td><td>Asteroids &amp; Deflection</td><td class="c">A / F</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ledger-summary">
+    <div><span>Starting Cash</span>$500</div>
+    <div><span>Total Spent</span>$ ________</div>
+    <div><span>Cash Left (Tie-Break)</span>$ ________</div>
+    <div><span>Final Score (100/Auth)</span>________ pts</div>
+  </div>
+
+  <!-- LOT 1 -->
+  <article class="lot-card">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 1</span>
+        <h2 class="lot-title">Solar Core Fusion &amp; Spectroscopy Memo</h2>
+      </div>
+      <span class="lot-tag">UNIT 1 · SUN &amp; SPECTRA</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-left">
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          Splitting sunlight reveals dark <b>absorption lines</b> matching the unique wavelength fingerprints of hydrogen and helium—proving the Sun is mostly H (~73%) and He (~25%) without taking a sample. Inside the core, extreme pressure and temperature fuse hydrogen into helium (<b>4H → He + energy</b>). Because a helium nucleus has <b>slightly less mass</b> than the four hydrogen nuclei that formed it, that missing mass converts into energy (<i>E = mc²</i>), powering the Sun steadily for ~4.6 billion years so far (~10 billion years total).
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 260 98" role="img" aria-label="Comparison of Hydrogen reference lines, Helium reference lines, and Sunlight absorption spectrum showing matching dark lines">
+            <text x="130" y="12" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="#15212A">Solar Absorption Fingerprint</text>
+            <text x="6" y="32" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#15212A">H Lab</text>
+            <rect x="46" y="21" width="204" height="15" fill="#F1F6F5" stroke="#15212A" stroke-width="0.9"/>
+            <g stroke="#15212A" stroke-width="2"><line x1="72" y1="21" x2="72" y2="36"/><line x1="114" y1="21" x2="114" y2="36"/><line x1="210" y1="21" x2="210" y2="36"/></g>
+            <text x="6" y="55" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#15212A">He Lab</text>
+            <rect x="46" y="44" width="204" height="15" fill="#F1F6F5" stroke="#15212A" stroke-width="0.9"/>
+            <g stroke="#15212A" stroke-width="2"><line x1="92" y1="44" x2="92" y2="59"/><line x1="168" y1="44" x2="168" y2="59"/><line x1="232" y1="44" x2="232" y2="59"/></g>
+            <text x="6" y="78" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#1F5B82">Sunlight</text>
+            <rect x="46" y="67" width="204" height="15" fill="#EEF5FA" stroke="#1F5B82" stroke-width="1"/>
+            <g stroke="#15212A" stroke-width="2"><line x1="72" y1="67" x2="72" y2="82"/><line x1="92" y1="67" x2="92" y2="82"/><line x1="114" y1="67" x2="114" y2="82"/><line x1="168" y1="67" x2="168" y2="82"/><line x1="210" y1="67" x2="210" y2="82"/><line x1="232" y1="67" x2="232" y2="82"/></g>
+            <text x="148" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#4C5C64">400 nm ← Visible Wavelength → 700 nm</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- LOT 2 -->
+  <article class="lot-card">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 2</span>
+        <h2 class="lot-title">H-R Diagram Two-Star Comparison</h2>
+      </div>
+      <span class="lot-tag">UNIT 1 · H-R DIAGRAM (ESSRT)</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-right">
+        <div class="svg-frame">
+          <svg viewBox="0 0 280 156" role="img" aria-label="H-R diagram with Star X in the upper right near 3500 K and magnitude minus 5, and Star Y in the lower left near 20000 K and magnitude plus 11">
+            <rect x="42" y="14" width="226" height="106" fill="#FFFFFF" stroke="#15212A" stroke-width="1.1"/>
+            <g stroke="#D4DDDB" stroke-width="0.7" stroke-dasharray="2 2">
+              <line x1="42" y1="40" x2="268" y2="40"/><line x1="42" y1="67" x2="268" y2="67"/><line x1="42" y1="94" x2="268" y2="94"/>
+              <line x1="98" y1="14" x2="98" y2="120"/><line x1="155" y1="14" x2="155" y2="120"/><line x1="212" y1="14" x2="212" y2="120"/>
+            </g>
+            <!-- Main Sequence Band -->
+            <path d="M52,20 C98,46 146,66 196,86 C225,98 244,108 258,118 L265,110 C248,98 228,88 198,76 C150,56 104,36 62,16 Z" fill="#E3EDF3" stroke="#1F5B82" stroke-width="0.7"/>
+            <text x="155" y="71" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="600" fill="#1F5B82">Main Sequence</text>
+            <!-- Star X (upper right: Red Supergiant) -->
+            <circle cx="238" cy="34" r="7" fill="#D95D39" stroke="#15212A" stroke-width="1.2"/>
+            <text x="225" y="31" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="9.5" font-weight="800" fill="#15212A">Star X</text>
+            <!-- Star Y (lower left: White Dwarf) -->
+            <circle cx="88" cy="104" r="4.5" fill="#4B8BBE" stroke="#15212A" stroke-width="1.2"/>
+            <text x="98" y="107" font-family="Source Sans 3, sans-serif" font-size="9.5" font-weight="800" fill="#15212A">Star Y</text>
+            <!-- Y Axis -->
+            <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#15212A" text-anchor="end">
+              <text x="38" y="20">−10</text><text x="38" y="43">−5</text><text x="38" y="70">0</text><text x="38" y="97">+5</text><text x="38" y="120">+15</text>
+            </g>
+            <text x="12" y="67" transform="rotate(-90 12 67)" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.2" font-weight="700" fill="#15212A">Abs. Magnitude</text>
+            <!-- X Axis -->
+            <g font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#15212A" text-anchor="middle">
+              <text x="56" y="131">30,000</text><text x="115" y="131">15,000</text><text x="180" y="131">6,000</text><text x="245" y="131">3,000 K</text>
+            </g>
+            <text x="155" y="145" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.2" font-weight="700" fill="#15212A">Surface Temperature (K)</text>
+          </svg>
+        </div>
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          <b>Star X</b> sits in the upper-right Supergiant/Giant region while <b>Star Y</b> sits in the lower-left White Dwarf region. Because Star X is plotted higher up and farther to the right on the H-R diagram, <b>Star X has both a greater luminosity (brighter absolute magnitude) AND a higher surface temperature than Star Y</b>.
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <div class="page-footer">
+    <span>Earth &amp; Space Science · Interim Assessment 1 Evidence Auction</span>
+    <span>Page 1 of 4 · Keep your Max Bids secret from rival teams!</span>
+  </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PAGE 2: LOTS 3–6 (UNIT 1 CONTINUED)                                      -->
+<!-- ======================================================================== -->
+<section class="page page-break">
+  <header class="doc-head">
+    <div>
+      <p class="kicker">The Evidence Auction · Unit 1 Artifacts (Continued)</p>
+      <h1>Star Life Cycles, Elements &amp; Orbits (Lots 3–6)</h1>
+    </div>
+    <span class="page-tag">PAGE 2 OF 4</span>
+  </header>
+
+  <!-- LOT 3 -->
+  <article class="lot-card">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 3</span>
+        <h2 class="lot-title">Three-Star Mass &amp; Life Cycle Audit Table</h2>
+      </div>
+      <span class="lot-tag">UNIT 1 · STAR LIFE CYCLES</span>
+    </div>
+    <div class="lot-body">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th style="width:23%">Star &amp; Class</th>
+            <th class="num" style="width:14%">Mass (× Sun)</th>
+            <th style="width:26%">Expected Total Lifespan</th>
+            <th style="width:37%">Predicted Late-Life Pathway &amp; Remnant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Proxima Centauri</b> (Red Dwarf)</td>
+            <td class="num">0.12×</td>
+            <td><b>Trillions</b> of years</td>
+            <td>Main sequence → slowly cools and fades to cool dwarf</td>
+          </tr>
+          <tr>
+            <td><b>The Sun</b> (Medium Main Seq.)</td>
+            <td class="num">1.0×</td>
+            <td><b>~10 billion</b> years</td>
+            <td>Red Giant → Planetary Nebula → <b>White Dwarf</b></td>
+          </tr>
+          <tr>
+            <td><b>Spica</b> (Massive Blue Star)</td>
+            <td class="num">11×</td>
+            <td><b>~110 billion</b> years</td>
+            <td>Red Supergiant → Supernova → <b>Neutron Star / Black Hole</b></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><b>Catalog Note:</b> Because Spica starts with 11 times more hydrogen fuel than the Sun, its massive fuel reserve allows it to stay on the main sequence roughly 11 times longer (~110 billion years) before expanding into a red supergiant and exploding as a supernova.</p>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- LOT 4 -->
+  <article class="lot-card">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 4</span>
+        <h2 class="lot-title">Stellar Nucleosynthesis Element Chart</h2>
+      </div>
+      <span class="lot-tag">UNIT 1 · NUCLEOSYNTHESIS (ESSRT)</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-left">
+        <table class="data-tbl" style="margin:0">
+          <thead>
+            <tr><th style="width:36%">Elements</th><th>Primary Cosmic Origin</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Hydrogen &amp; Helium</b></td><td>First minutes after the Big Bang (He also fused in all main-sequence stars)</td></tr>
+            <tr><td><b>Carbon &amp; Oxygen</b></td><td>Fused from helium inside Red Giant cores (medium &amp; high-mass stars)</td></tr>
+            <tr><td><b>Iron (Fe)</b></td><td>Heaviest element fused inside massive Red Supergiant cores before collapse</td></tr>
+            <tr><td><b>Gold &amp; Uranium</b></td><td>Formed during Supernova explosions &amp; Neutron Star mergers</td></tr>
+          </tbody>
+        </table>
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          Heavier atomic nuclei carry more positively charged protons that repel each other strongly. Only <b>high-mass stars</b> generate enough core temperature and gravitational pressure to fuse elements up to <b>iron</b>; elements heavier than iron require catastrophic events like <b>supernovae</b> or neutron star mergers, which scatter them to seed future planets.
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- LOT 5 -->
+  <article class="lot-card">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 5</span>
+        <h2 class="lot-title">Elliptical Orbit &amp; Equal Areas Plate</h2>
+      </div>
+      <span class="lot-tag">UNIT 1 · KEPLER'S 1ST &amp; 2ND LAWS</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col even">
+        <div class="svg-frame">
+          <svg viewBox="0 0 300 128" role="img" aria-label="Elliptical orbit with Sun at Focus 1, shaded equal-area wedges at Perihelion Point A (wide arc) and Aphelion Point C (narrow arc), both labeled 30 days">
+            <!-- Equal Area Wedges (exact points on ellipse cx=150 cy=68 rx=126 ry=42) -->
+            <path d="M84,68 L36,49.9 A126,42 0 0,0 36,86.1 Z" fill="#FBE5DE" stroke="#B03D27" stroke-width="0.9"/>
+            <path d="M84,68 L272.5,58.1 A126,42 0 0,1 272.5,77.9 Z" fill="#E3F2E8" stroke="#2A6845" stroke-width="0.9"/>
+            <!-- Orbit -->
+            <ellipse cx="150" cy="68" rx="126" ry="42" fill="none" stroke="#1F5B82" stroke-width="1.8"/>
+            <!-- Sun & Empty Focus -->
+            <circle cx="84" cy="68" r="9" fill="#E0A526" stroke="#8F5608" stroke-width="1.2"/>
+            <text x="84" y="89" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.2" font-weight="700" fill="#15212A">Sun (Focus 1)</text>
+            <text x="216" y="71" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4C5C64">×</text>
+            <text x="216" y="82" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="7.5" fill="#4C5C64">Focus 2</text>
+            <!-- Labels -->
+            <circle cx="24" cy="68" r="3.6" fill="#B03D27"/>
+            <text x="8" y="13" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#B03D27">Point A (Perihelion)</text>
+            <text x="8" y="23" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#15212A">Area 1 · 30 days</text>
+            <circle cx="276" cy="68" r="3.6" fill="#2A6845"/>
+            <text x="292" y="13" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="8.5" font-weight="700" fill="#2A6845">Point C (Aphelion)</text>
+            <text x="292" y="23" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#15212A">Area 2 · 30 days</text>
+            <text x="150" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#4C5C64">Area 1 = Area 2 · Comet Eccentricity e = 0.55</text>
+          </svg>
+        </div>
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          This comet orbits in an ellipse with the Sun at <b>one focus</b> (not the center). Because Area 1 and Area 2 are equal and each takes <b>30 days</b>, the comet covers a much <b>longer arc near Point A</b>—meaning orbital speed is <b>not constant</b>: it moves <b>fastest at perihelion (Point A)</b> where solar gravity is strongest and <b>slowest at aphelion (Point C)</b>.
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- LOT 6 -->
+  <article class="lot-card">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 6</span>
+        <h2 class="lot-title">Planetary Mass vs. Orbital Speed Report</h2>
+      </div>
+      <span class="lot-tag">UNIT 1/2 · ORBITAL MOTION (ESSRT)</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-left">
+        <table class="data-tbl" style="margin:0">
+          <thead>
+            <tr>
+              <th>Planet</th>
+              <th class="num">Mean Dist. (AU)</th>
+              <th class="num">Mass (Earth = 1)</th>
+              <th class="num">Avg. Speed (km/s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Mercury</td><td class="num">0.39</td><td class="num">0.055</td><td class="num">47.4</td></tr>
+            <tr><td>Earth</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">29.8</td></tr>
+            <tr><td>Mars</td><td class="num">1.52</td><td class="num">0.107</td><td class="num">24.1</td></tr>
+            <tr><td>Jupiter</td><td class="num">5.20</td><td class="num">317.8</td><td class="num">13.1</td></tr>
+            <tr><td>Saturn</td><td class="num">9.54</td><td class="num">95.2</td><td class="num">9.7</td></tr>
+          </tbody>
+        </table>
+        <div class="claim-box">
+          <div class="claim-label">Artifact Conclusion</div>
+          According to this NASA/ESSRT dataset, Jupiter orbits much more slowly (13.1 km/s) than Earth (29.8 km/s) <b>primarily because Jupiter is 318 times more massive than Earth</b>, making it heavier to move along its path. Therefore, a small rocky asteroid orbiting at <b>5.20 AU</b> would travel much faster than Jupiter.
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <div class="page-footer">
+    <span>Earth &amp; Space Science · Interim Assessment 1 Evidence Auction</span>
+    <span>Page 2 of 4 · Check EVERY table cell and conclusion!</span>
+  </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PAGE 3: LOTS 7–10 (UNIT 2 ARTIFACTS)                                     -->
+<!-- ======================================================================== -->
+<section class="page page-break">
+  <header class="doc-head">
+    <div>
+      <p class="kicker">The Evidence Auction · Unit 2 Artifacts</p>
+      <h1>Big Bang Evidence, Spectra &amp; Coevolution (Lots 7–10)</h1>
+    </div>
+    <span class="page-tag">PAGE 3 OF 4</span>
+  </header>
+
+  <!-- LOT 7 -->
+  <article class="lot-card u2">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 7</span>
+        <h2 class="lot-title">Early Universe Cooling &amp; Element Abundance Graph</h2>
+      </div>
+      <span class="lot-tag">UNIT 2 · BIG BANG &amp; LOG SCALES</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-right">
+        <div class="svg-frame">
+          <svg viewBox="0 0 280 144" role="img" aria-label="Logarithmic graph of mass fraction (10^-4, 10^-2, 1) versus time after Big Bang with temperature falling from 10^10 K to 10^8 K left to right, showing Hydrogen at ~0.75 and Helium at ~0.25">
+            <!-- Top temp axis -->
+            <text x="155" y="11" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="700" fill="#B03D27">Temperature Cooling: 10¹⁰ K → 10⁹ K → 10⁸ K</text>
+            <rect x="48" y="18" width="218" height="96" fill="#FFFFFF" stroke="#15212A" stroke-width="1.1"/>
+            <g stroke="#D4DDDB" stroke-width="0.7" stroke-dasharray="2 2">
+              <line x1="48" y1="50" x2="266" y2="50"/><line x1="48" y1="82" x2="266" y2="82"/>
+              <line x1="115" y1="18" x2="115" y2="114"/><line x1="190" y1="18" x2="190" y2="114"/>
+            </g>
+            <!-- Curves: H (~0.75 near top), He (~0.25 rising and leveling), Trace D/He-3 (~10^-4) -->
+            <path d="M52,24 L135,24 C155,25 170,29 262,29" fill="none" stroke="#1F5B82" stroke-width="2.2"/>
+            <text x="258" y="25" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="700" fill="#1F5B82">Hydrogen (~75%)</text>
+            <path d="M98,113 C122,90 138,44 166,40 L262,40" fill="none" stroke="#2A6845" stroke-width="2.2"/>
+            <text x="258" y="51" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="700" fill="#2A6845">Helium (~25%)</text>
+            <path d="M84,113 C112,72 136,70 156,88 L262,92" fill="none" stroke="#8F5608" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <text x="258" y="103" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="7.5" font-weight="600" fill="#8F5608">Trace light nuclei (~10⁻⁴)</text>
+            <!-- Y axis labels (Log scale) -->
+            <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#15212A" text-anchor="end">
+              <text x="44" y="23">1</text><text x="44" y="53">10⁻²</text><text x="44" y="85">10⁻⁴</text><text x="44" y="114">10⁻⁶</text>
+            </g>
+            <text x="12" y="66" transform="rotate(-90 12 66)" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="700" fill="#15212A">Mass Fraction (Log)</text>
+            <!-- X axis -->
+            <g font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#4C5C64" text-anchor="middle">
+              <text x="58" y="125">1 s</text><text x="115" y="125">10 s</text><text x="190" y="125">3 min</text><text x="255" y="125">20 min</text>
+            </g>
+            <text x="157" y="138" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8" font-weight="700" fill="#15212A">Time After Big Bang →</text>
+          </svg>
+        </div>
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          Moving left to right, the universe <b>cooled rapidly</b> as space expanded. On the <b>logarithmic vertical axis</b>, each labeled jump (10⁻⁶ → 10⁻⁴ → 10⁻² → 1) multiplies by <b>100×</b> (never negative amounts). Because cooling stopped Big Bang fusion after just a few minutes, early ordinary matter locked in at <b>~75% H and ~25% He</b>—heavier elements like carbon and iron had to wait for stars.
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- LOT 8 -->
+  <article class="lot-card u2">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 8</span>
+        <h2 class="lot-title">Grayscale Distant Galaxy Spectra Analysis</h2>
+      </div>
+      <span class="lot-tag">UNIT 2 · DOPPLER &amp; REDSHIFT (ESSRT)</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-right">
+        <div class="svg-frame">
+          <svg viewBox="0 0 282 114" role="img" aria-label="Grayscale galaxy spectra on a 400 to 700 nm scale showing Lab Reference, Galaxy Alpha shifted right toward 700 nm, and Galaxy Beta shifted slightly left toward 400 nm">
+            <g font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#15212A" text-anchor="middle">
+              <text x="72" y="12">400 nm</text><text x="166" y="12">550 nm</text><text x="260" y="12">700 nm</text>
+            </g>
+            <text x="72" y="22" font-family="Source Sans 3, sans-serif" font-size="7.4" fill="#4C5C64">← Shorter λ</text>
+            <text x="260" y="22" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="7.4" fill="#4C5C64">Longer λ →</text>
+            <!-- Guide line -->
+            <line x1="112" y1="26" x2="112" y2="105" stroke="#15212A" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+            <!-- Lab Ref -->
+            <text x="6" y="42" font-family="Source Sans 3, sans-serif" font-size="8.6" font-weight="700" fill="#15212A">Lab Ref</text>
+            <rect x="72" y="30" width="188" height="17" fill="#ECEFEF" stroke="#15212A" stroke-width="1"/>
+            <g stroke="#15212A" stroke-width="2.2"><line x1="112" y1="30" x2="112" y2="47"/><line x1="128" y1="30" x2="128" y2="47"/><line x1="176" y1="30" x2="176" y2="47"/></g>
+            <!-- Galaxy Alpha (shifted RIGHT toward 700 nm) -->
+            <text x="6" y="69" font-family="Source Sans 3, sans-serif" font-size="8.6" font-weight="700" fill="#15212A">Galaxy α</text>
+            <rect x="72" y="57" width="188" height="17" fill="#ECEFEF" stroke="#15212A" stroke-width="1"/>
+            <g stroke="#15212A" stroke-width="2.2"><line x1="146" y1="57" x2="146" y2="74"/><line x1="162" y1="57" x2="162" y2="74"/><line x1="210" y1="57" x2="210" y2="74"/></g>
+            <!-- Galaxy Beta (shifted LEFT toward 400 nm) -->
+            <text x="6" y="96" font-family="Source Sans 3, sans-serif" font-size="8.6" font-weight="700" fill="#15212A">Galaxy β</text>
+            <rect x="72" y="84" width="188" height="17" fill="#ECEFEF" stroke="#15212A" stroke-width="1"/>
+            <g stroke="#15212A" stroke-width="2.2"><line x1="94" y1="84" x2="94" y2="101"/><line x1="110" y1="84" x2="110" y2="101"/><line x1="158" y1="84" x2="158" y2="101"/></g>
+          </svg>
+        </div>
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          Both galaxies contain the same elements as the lab reference because their line spacings match. Because <b>Galaxy α's</b> lines shifted toward <b>longer wavelengths (700 nm)</b>, its light waves are compressed into higher frequency—proving <b>Galaxy α is moving TOWARD Earth (blueshifted)</b> while Galaxy β is moving away.
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- LOT 9 -->
+  <article class="lot-card u2">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 9</span>
+        <h2 class="lot-title">Cosmic Microwave Background (CMB) Brief</h2>
+      </div>
+      <span class="lot-tag">UNIT 2 · BIG BANG AFTERGLOW</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-left">
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          Roughly 380,000 years after the Big Bang, the early universe cooled enough for high-energy light to travel freely through space. Over the next ~13.8 billion years, <b>expanding space stretched those light waves</b> into faint, low-energy <b>microwaves (~2.7 K)</b> arriving nearly uniformly from every direction. Along with redshifted galaxies and primordial H/He ratios, the CMB supports the Big Bang Theory.
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 246 84" role="img" aria-label="Wave stretching diagram showing short high-energy light at 380,000 years stretched by expanding space into long low-energy microwaves at 2.7 K today">
+            <text x="123" y="12" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="700" fill="#15212A">Light Stretched by Expanding Space</text>
+            <text x="8" y="34" font-family="Source Sans 3, sans-serif" font-size="7.8" font-weight="700" fill="#B03D27">Early (~3,000 K)</text>
+            <path d="M88,31 q4,-9 8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0 t8,0" fill="none" stroke="#B03D27" stroke-width="1.6"/>
+            <text x="123" y="49" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.3" fill="#2A6845">↓ 13.8B yr expansion (~1,100× stretch)</text>
+            <text x="8" y="69" font-family="Source Sans 3, sans-serif" font-size="7.8" font-weight="700" fill="#1F5B82">Today (~2.7 K)</text>
+            <path d="M88,66 q18,-11 36,0 t36,0 t36,0 t36,0" fill="none" stroke="#1F5B82" stroke-width="1.8"/>
+            <text x="156" y="81" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="7.4" fill="#4C5C64">Longer λ · Microwave band (ESSRT)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- LOT 10 -->
+  <article class="lot-card u2">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 10</span>
+        <h2 class="lot-title">Earth–Life Coevolution Sequence</h2>
+      </div>
+      <span class="lot-tag">UNIT 2 · COEVOLUTION (HS-ESS2-7)</span>
+    </div>
+    <div class="lot-body">
+      <div class="svg-frame" style="margin-bottom:5px">
+        <svg viewBox="0 0 680 46" role="img" aria-label="Flowchart: Cyanobacteria photosynthesis releases O2 into oceans, reacts with dissolved iron to form banded iron formations, O2 builds in atmosphere and forms ozone UV shield, enabling complex multicellular life">
+          <g font-family="Source Sans 3, sans-serif" font-size="10.2" font-weight="700" text-anchor="middle" fill="#15212A">
+            <rect x="4" y="5" width="150" height="36" rx="5" fill="#EEF7F1" stroke="#2A6845" stroke-width="1.2"/>
+            <text x="79" y="20">1. Cyanobacteria</text><text x="79" y="34" font-weight="500" font-size="9.4">Photosynthesis adds O₂</text>
+            <path d="M157,23 L172,23" stroke="#15212A" stroke-width="1.6" marker-end="none"/><polygon points="175,23 168,19 168,27" fill="#15212A"/>
+            <rect x="178" y="5" width="152" height="36" rx="5" fill="#FDF7EA" stroke="#8F5608" stroke-width="1.2"/>
+            <text x="254" y="20">2. Ocean Iron Rusts</text><text x="254" y="34" font-weight="500" font-size="9.4">Banded iron formations</text>
+            <path d="M333,23 L348,23" stroke="#15212A" stroke-width="1.6"/><polygon points="351,23 344,19 344,27" fill="#15212A"/>
+            <rect x="354" y="5" width="152" height="36" rx="5" fill="#EEF5FA" stroke="#1F5B82" stroke-width="1.2"/>
+            <text x="430" y="20">3. Air O₂ &amp; Ozone (O₃)</text><text x="430" y="34" font-weight="500" font-size="9.4">Blocks harmful UV rays</text>
+            <path d="M509,23 L524,23" stroke="#15212A" stroke-width="1.6"/><polygon points="527,23 520,19 520,27" fill="#15212A"/>
+            <rect x="530" y="5" width="146" height="36" rx="5" fill="#EEF7F1" stroke="#2A6845" stroke-width="1.2"/>
+            <text x="603" y="20">4. Complex Life</text><text x="603" y="34" font-weight="500" font-size="9.4">Multicellular organisms</text>
+          </g>
+        </svg>
+      </div>
+      <p><b>Artifact Statement:</b> Earth's living and nonliving systems reshaped each other over billions of years. Photosynthetic cyanobacteria released <b>O₂</b> into ancient oceans, reacting with dissolved iron to deposit <b>banded iron formations</b>. Once dissolved iron ran out, oxygen built up in the atmosphere and formed an <b>ozone (O₃) layer</b> blocking UV radiation—enabling complex multicellular life to evolve.</p>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <div class="page-footer">
+    <span>Earth &amp; Space Science · Interim Assessment 1 Evidence Auction</span>
+    <span>Page 3 of 4 · Verify wavelengths and axes in your 2024 ESSRT!</span>
+  </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PAGE 4: LOTS 11–12 & FORGERY FORENSICS EXIT CHECK                        -->
+<!-- ======================================================================== -->
+<section class="page page-break">
+  <header class="doc-head">
+    <div>
+      <p class="kicker">The Evidence Auction · Final Lots &amp; Post-Auction Debrief</p>
+      <h1>Solar System Dating, Asteroids &amp; Forensics (Lots 11–12)</h1>
+    </div>
+    <span class="page-tag">PAGE 4 OF 4</span>
+  </header>
+
+  <!-- LOT 11 -->
+  <article class="lot-card u2">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 11</span>
+        <h2 class="lot-title">Meteorite Radiometric Dating Lab Report</h2>
+      </div>
+      <span class="lot-tag">UNIT 2 · HALF-LIFE &amp; EARLY SOLAR SYSTEM</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-left">
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          Scientists determine the ~4.6-billion-year age of the solar system primarily by radiometrically dating unaltered <b>meteorites and lunar highland rocks</b>, because Earth's active plate tectonics, liquid water, weathering, and erosion constantly recycle Earth's crust and erase old impact craters. In the meteorite sample at right, a radioactive parent isotope has a half-life of <b>1.3 billion years</b>. Because <b>12.5% (1/8)</b> of the original parent isotope remains, <b>2 half-lives</b> have passed—making this meteorite <b>2.6 billion years old</b>.
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 242 112" role="img" aria-label="Isotope composition bar for Meteorite Sample M-42 showing 12.5 percent radioactive parent isotope remaining and 87.5 percent stable daughter product, with half-life 1.3 billion years">
+            <text x="121" y="14" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="#15212A">Meteorite M-42 Isotope Assay</text>
+            <text x="121" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#4C5C64">Half-life (T½) = 1.3 billion years</text>
+            <!-- Stacked bar -->
+            <text x="29" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="700" fill="#1F5B82">12.5%</text>
+            <rect x="16" y="38" width="210" height="28" rx="4" fill="#EEF7F1" stroke="#15212A" stroke-width="1.1"/>
+            <rect x="16" y="38" width="26.25" height="28" rx="3" fill="#1F5B82" stroke="#15212A" stroke-width="1.1"/>
+            <text x="134" y="55" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="#2A6845">87.5% Stable Daughter</text>
+            <!-- Legend -->
+            <rect x="20" y="77" width="10" height="10" fill="#1F5B82" stroke="#15212A" stroke-width="0.8"/>
+            <text x="34" y="85.5" font-family="Source Sans 3, sans-serif" font-size="8.2" fill="#15212A">Parent remaining (1/8)</text>
+            <rect x="136" y="77" width="10" height="10" fill="#EEF7F1" stroke="#15212A" stroke-width="0.8"/>
+            <text x="150" y="85.5" font-family="Source Sans 3, sans-serif" font-size="8.2" fill="#15212A">Daughter (7/8)</text>
+            <text x="121" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.4" fill="#4C5C64">Specimen M-42 · Unaltered Chondrite Meteorite</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- LOT 12 -->
+  <article class="lot-card u2">
+    <div class="lot-head">
+      <div class="lot-title-wrap">
+        <span class="lot-badge">LOT 12</span>
+        <h2 class="lot-title">Asteroid Belt &amp; Planetary Defense Brief</h2>
+      </div>
+      <span class="lot-tag">UNIT 2 · ASTEROID ORBITS &amp; GRAVITY</span>
+    </div>
+    <div class="lot-body">
+      <div class="two-col wide-right">
+        <table class="data-tbl" style="margin:0">
+          <thead>
+            <tr>
+              <th>Object</th>
+              <th class="num">Avg. Dist. (AU)</th>
+              <th class="num">Eccentricity (e)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Ceres</b> (Main Belt)</td><td class="num">2.77</td><td class="num">0.076</td></tr>
+            <tr><td><b>Apophis</b> (Near-Earth)</td><td class="num">0.92</td><td class="num">0.191</td></tr>
+          </tbody>
+        </table>
+        <div class="claim-box">
+          <div class="claim-label">Artifact Statement</div>
+          Most asteroids orbit in the <b>main asteroid belt between Mars and Jupiter</b>—leftover rocky material prevented from forming a planet by Jupiter's strong gravity. Gravitational nudges from planets can shift an asteroid into a <b>more eccentric orbit</b> (like Apophis, higher <i>e</i> than Ceres) that crosses Earth's path. Applying even a <b>tiny velocity change</b> (like a kinetic impactor) years ahead shifts an asteroid's path safely away from Earth.
+        </div>
+      </div>
+    </div>
+    <div class="lot-foot">
+      <div class="verdict-checks">
+        <span><span class="sq"></span>Authentic</span>
+        <span><span class="sq"></span>Forgery</span>
+      </div>
+      <div class="note-line">Evidence / Suspect Flaw: <span></span></div>
+    </div>
+  </article>
+
+  <!-- POST-AUCTION DEBRIEF / EXIT CHECK -->
+  <section class="exit-box">
+    <div class="exit-head">
+      <h2>Post-Auction Debrief: Forgery Forensics</h2>
+      <span>COMPLETE IN THE LAST 4 MINUTES · TURN IN OR KEEP TO STUDY</span>
+    </div>
+
+    <div class="exit-prompt">
+      <p>1. Pick ONE <b>Forgery</b> from today's auction that either fooled your team or was the trickiest to catch. Write the Lot #, the exact trap, and how to fix it accurately:</p>
+      <div class="write-lines">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="exit-prompt">
+      <p>2. Pick ONE <b>Authentic</b> lot you doubted at first—what evidence (or 2024 ESSRT chart) proved it was real?</p>
+      <div class="write-lines">
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="exit-prompt" style="margin-bottom:2px">
+      <p>3. On Interim Assessment 1, which <b>2024 ESSRT</b> section do you need to double-check most carefully? <i>(Check 1–2)</i></p>
+      <div class="essrt-picks">
+        <span><span class="sq"></span>H-R Diagram / Star Characteristics</span>
+        <span><span class="sq"></span>Life Cycles &amp; Nucleosynthesis</span>
+        <span><span class="sq"></span>Solar System Data</span>
+        <span><span class="sq"></span>Electromagnetic Spectrum</span>
+        <span><span class="sq"></span>Radioactive Decay / Geologic History</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer">
+    <span>Earth &amp; Space Science · Interim Assessment 1 Evidence Auction</span>
+    <span>Page 4 of 4 · Online practice: earthspace.nyc/go/interim-1</span>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
