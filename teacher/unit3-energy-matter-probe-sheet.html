@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="teacher-gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Unit 3 Energy &amp; Matter · Dual Temperature Probe Convection Sheet</title>
+<style>
+  :root{
+    --ink:#15212A; --muted:#4D5D65; --line:#94A3A9; --tint:#EEF3F2;
+    --accent:#AE4229; --ocean:#1C6784; --warn-bg:#FFF5EC; --warn-border:#D97706;
+    --usb-bg:#EEF6FA;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink); max-width:800px; margin:0 auto; padding:16px;
+    font-size:14px; line-height:1.38; background:#fff;
+  }
+  h1{font-size:21px; margin:0 0 2px; letter-spacing:-.015em; line-height:1.18}
+  h2{
+    font-size:14.6px; margin:11px 0 5px; border-bottom:2px solid var(--ink);
+    padding-bottom:2px; display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  }
+  h2 span{font-size:11.8px; font-weight:600; color:var(--muted)}
+  p{margin:3px 0 5px}
+  .sub{color:var(--muted); margin:0 0 7px; font-size:12.8px}
+  .banner{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    background:var(--accent); color:#fff; padding:5px 11px; border-radius:6px;
+    font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    margin-bottom:7px;
+  }
+  .row{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:4px}
+  .row>div{flex:1 1 170px}
+  .line{border-bottom:1px solid var(--line); height:21px}
+  .diagram-box{
+    border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin:5px 0 6px;
+    background:#FAFDFC;
+  }
+  .diagram-box svg{display:block; width:100%; height:auto}
+  .gridbox{
+    border:1px solid var(--line); border-radius:6px; height:112px; margin:4px 0 2px; position:relative;
+    background-image:
+      linear-gradient(to right,#E2E8E6 1px,transparent 1px),
+      linear-gradient(to bottom,#E2E8E6 1px,transparent 1px);
+    background-size:26px 20px;
+  }
+  .gridlabels{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:5px}
+  .setup-box{
+    background:var(--usb-bg); border-left:3.5px solid var(--ocean); border-radius:4px;
+    padding:6px 10px; font-size:12.4px; margin:5px 0 6px;
+  }
+  .setup-box code{
+    font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    font-size:11.8px; background:#fff; padding:1px 4px; border-radius:3px; border:1px solid #C8DDE6;
+  }
+  .safety-box{
+    background:var(--warn-bg); border-left:3.5px solid var(--warn-border); border-radius:4px;
+    padding:5px 10px; font-size:12.2px; margin:5px 0 6px;
+  }
+  .keybox{
+    background:var(--tint); border-left:3.5px solid var(--accent); border-radius:4px;
+    padding:5px 10px; font-size:12.4px; margin:5px 0 6px;
+  }
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse; width:100%; min-width:480px; margin:4px 0 5px; font-size:12.5px}
+  th,td{border:1px solid var(--line); padding:3.5px 6px; text-align:left; vertical-align:top; height:23px}
+  th{background:var(--tint); font-weight:700}
+  .p1{color:#AE4229; font-weight:700}
+  .p2{color:#1C6784; font-weight:700}
+  .tip{font-size:11.6px; color:var(--muted)}
+  .noprint{
+    margin:6px 0 12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  .noprint a,.noprint button{
+    min-height:40px; padding:6px 13px; border-radius:999px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); font:inherit; font-size:13.5px; font-weight:700;
+    text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+  }
+  .noprint button.primary{background:var(--ink); color:#fff}
+  .pagebreak{height:16px; border-bottom:2px dashed #CBD5D3; margin:14px 0}
+  @media print{
+    .noprint{display:none !important}
+    body{padding:0; font-size:11.8px; line-height:1.31}
+    h1{font-size:18px}
+    h2{font-size:13.2px; margin:8px 0 3px; break-after:avoid}
+    .line{height:18px}
+    .gridbox{height:102px; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .banner,th,.keybox,.setup-box,.safety-box,.diagram-box{
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .pagebreak{
+      break-before:page; page-break-before:always;
+      height:0; border:0; margin:0; padding:0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="noprint">
+  <button type="button" class="primary" onclick="window.print()">🖨 Print 2-Page Sheet (1 double-sided)</button>
+  <a href="unit3-energy-matter-guide.html#day-2">📘 Back to Energy &amp; Matter Day 2 Guide</a>
+  <a href="index.html">← Teacher Hub</a>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PAGE 1                                                                -->
+<!-- ===================================================================== -->
+<div class="banner">
+  <span>Unit 3 · Energy &amp; Matter · Day 2 USB Probe Companion</span>
+  <span>2× Vernier GDX-TMP · HS-ESS2-3 · HS-ESS2-1</span>
+</div>
+<h1>Measuring Convection: Dual Temperature Probe Lab Sheet</h1>
+<p class="sub">Companion data sheet to your Energy &amp; Matter packet (pp. 4–10) · Uses <b>2 Vernier Go Direct Temperature Probes (<code>GDX-TMP</code>)</b> via USB on <code>graphicalanalysis.app</code></p>
+
+<div class="row">
+  <div>Name <div class="line"></div></div>
+  <div>Date / Period <div class="line"></div></div>
+  <div>Group roles (Heat Manager · Probe Holder · Logger · Recorder) <div class="line"></div></div>
+</div>
+
+<h2>1 · Connect 2 USB Probes &amp; Safety Check <span>4 min</span></h2>
+<div class="setup-box">
+  <b>Dual-Probe Setup (Chrome or Edge — no install):</b>
+  (1) Put tape labels on your two probes: <span class="p1">Probe 1</span> and <span class="p2">Probe 2</span>. Plug <b>Probe 1</b> into a USB port → open <code>graphicalanalysis.app</code> → <b>Sensor Data Collection</b> → <b>USB</b> → <b>Go Direct USB</b> → connect.
+  (2) Plug <b>Probe 2</b> into a second USB port → click <b>USB</b> → <b>Go Direct USB</b> again to add Probe 2 → click <b>Done</b>.
+  (3) Click <b>View Options</b> (top-right) → <b>1 Graph</b>, then click the Y-axis label and turn <b>ON both Temperature channels</b> so both curves plot on one graph!
+  (4) Bottom-left <b>Data Collection Settings</b>: Time Based · <b>2 samples/s</b> · <b>180 s (3 min)</b>. (Press Stop early once your pattern is clear.)
+</div>
+
+<div class="safety-box">
+  <b>Goggles ON · Probe &amp; Laptop Safety:</b> Keep laptops <b>≥ 30 cm</b> from oil, water, and flames. Keep the <b>plastic probe handle away from heat</b> (&lt; 45 °C) and <b>never rest a metal tip directly on hot glass</b>—suspend it ~1 cm above the bottom so you measure the <i>fluid</i>, not the glass. Turn the hot plate <b>OFF if oil hits 90 °C</b> (max safe probe tip: 125 °C). Blow out candles before moving Model 3!
+</div>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 740 138" role="img" aria-label="Probe placement diagrams for Models 2, 1, and 3 showing Probe 1 (red) and Probe 2 (blue) positions in the water tub, oil beaker on hot plate, and candle-heated plate dish.">
+    <!-- Model 2 -->
+    <text x="118" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#15212A">Model 2 · Water Tub (run first!)</text>
+    <rect x="20" y="24" width="196" height="72" rx="3" fill="#DCEEFB" stroke="#64748B" stroke-width="1.8"/>
+    <!-- Red top layer & blue bottom layer -->
+    <rect x="21" y="25" width="194" height="16" fill="#EF4444" opacity="0.28"/>
+    <rect x="21" y="79" width="194" height="16" fill="#2563EB" opacity="0.28"/>
+    <text x="32" y="37" font-size="9" fill="#991B1B" font-weight="700">hot red →</text>
+    <text x="155" y="91" font-size="9" fill="#1E3A8A" font-weight="700">← cold blue</text>
+    <!-- Probe 1 top, Probe 2 bottom -->
+    <line x1="104" y1="18" x2="104" y2="34" stroke="#AE4229" stroke-width="2.6"/>
+    <circle cx="104" cy="34" r="3.5" fill="#AE4229"/>
+    <text x="97" y="50" text-anchor="end" font-size="9.5" fill="#AE4229" font-weight="700">P1 (Top)</text>
+    <line x1="132" y1="18" x2="132" y2="85" stroke="#1C6784" stroke-width="2.6"/>
+    <circle cx="132" cy="85" r="3.5" fill="#1C6784"/>
+    <text x="139" y="74" font-size="9.5" fill="#1C6784" font-weight="700">P2 (Bottom)</text>
+    <text x="118" y="112" text-anchor="middle" font-size="9.2" fill="#4D5D65">Center of tub: P1 1 cm below top,</text>
+    <text x="118" y="124" text-anchor="middle" font-size="9.2" fill="#4D5D65">P2 1 cm above floor · don't bump!</text>
+
+    <!-- Divider -->
+    <line x1="238" y1="12" x2="238" y2="128" stroke="#D5DDDB" stroke-dasharray="3,3"/>
+
+    <!-- Model 1 -->
+    <text x="358" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#15212A">Model 1 · Oil Beaker + Hot Plate</text>
+    <rect x="306" y="24" width="104" height="68" rx="3" fill="#FEF3C7" stroke="#64748B" stroke-width="1.8"/>
+    <!-- Hot plate -->
+    <rect x="292" y="92" width="132" height="10" rx="2" fill="#DC2626" opacity="0.78"/>
+    <rect x="298" y="102" width="120" height="8" rx="2" fill="#64748B"/>
+    <!-- Probe 1 bottom (1 cm up), Probe 2 top -->
+    <line x1="346" y1="18" x2="346" y2="80" stroke="#AE4229" stroke-width="2.6"/>
+    <circle cx="346" cy="80" r="3.5" fill="#AE4229"/>
+    <text x="299" y="81" text-anchor="end" font-size="9.5" fill="#AE4229" font-weight="700">P1 (Bottom)</text>
+    <line x1="372" y1="18" x2="372" y2="36" stroke="#1C6784" stroke-width="2.6"/>
+    <circle cx="372" cy="36" r="3.5" fill="#1C6784"/>
+    <text x="417" y="38" font-size="9.5" fill="#1C6784" font-weight="700">P2 (Top)</text>
+    <text x="358" y="124" text-anchor="middle" font-size="9.2" fill="#4D5D65">Suspend P1 ~1 cm above glass (low–med heat)</text>
+
+    <!-- Divider -->
+    <line x1="476" y1="12" x2="476" y2="128" stroke="#D5DDDB" stroke-dasharray="3,3"/>
+
+    <!-- Model 3 -->
+    <text x="608" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#15212A">Model 3 · Candles + Plastic Plates</text>
+    <rect x="502" y="42" width="212" height="36" rx="3" fill="#FEF3C7" stroke="#64748B" stroke-width="1.8"/>
+    <!-- Floating plastic plates -->
+    <rect x="524" y="38" width="32" height="6" fill="#7C4A1E"/>
+    <rect x="562" y="38" width="32" height="6" fill="#7C4A1E"/>
+    <rect x="622" y="38" width="32" height="6" fill="#7C4A1E"/>
+    <rect x="660" y="38" width="32" height="6" fill="#7C4A1E"/>
+    <!-- Supports & candles -->
+    <rect x="500" y="78" width="20" height="24" fill="#94A3A9"/>
+    <rect x="696" y="78" width="20" height="24" fill="#94A3A9"/>
+    <rect x="588" y="92" width="12" height="10" fill="#CBD5D3"/>
+    <ellipse cx="594" cy="87" rx="3.5" ry="5" fill="#F59E0B"/>
+    <rect x="604" y="92" width="12" height="10" fill="#CBD5D3"/>
+    <ellipse cx="610" cy="87" rx="3.5" ry="5" fill="#F59E0B"/>
+    <rect x="620" y="92" width="12" height="10" fill="#CBD5D3"/>
+    <ellipse cx="626" cy="87" rx="3.5" ry="5" fill="#F59E0B"/>
+    <!-- Probe 1 center ridge, Probe 2 cool edge -->
+    <line x1="608" y1="22" x2="608" y2="62" stroke="#AE4229" stroke-width="2.6"/>
+    <circle cx="608" cy="62" r="3.5" fill="#AE4229"/>
+    <text x="608" y="33" text-anchor="middle" font-size="9.5" fill="#AE4229" font-weight="700">P1 (Ridge)</text>
+    <line x1="514" y1="22" x2="514" y2="62" stroke="#1C6784" stroke-width="2.6"/>
+    <circle cx="514" cy="62" r="3.5" fill="#1C6784"/>
+    <text x="514" y="33" text-anchor="middle" font-size="9.5" fill="#1C6784" font-weight="700">P2 (Edge)</text>
+    <text x="608" y="116" text-anchor="middle" font-size="9.2" fill="#4D5D65">P1 in center gap over candles · P2 at outer edge</text>
+    <text x="608" y="128" text-anchor="middle" font-size="9.2" fill="#4D5D65">Keep plastic handles off the side of dish!</text>
+  </svg>
+</div>
+
+<h2>2 · Model 2 — Hot Red &amp; Cold Blue Water (Thermal Layering) <span>8 min</span></h2>
+<p>Hold <span class="p1">Probe 1</span> 1 cm below the water surface and <span class="p2">Probe 2</span> 1 cm above the tub floor in the <b>center</b> of the still water. Click <b>Collect</b>, then gently add blue ice cubes on one end and lay the hot red bottle on the other end. Log temperatures for 2–3 minutes.</p>
+
+<div class="scroll"><table>
+  <thead>
+    <tr>
+      <th>Probe Location</th>
+      <th>Start · 0 s (°C)</th>
+      <th>30 s (°C)</th>
+      <th>60 s (°C)</th>
+      <th>120 s (°C)</th>
+      <th>180 s (°C)</th>
+      <th>Max Change (°C)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="p1">Probe 1 · Top layer (1 cm down)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="p2">Probe 2 · Bottom layer (1 cm up)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Difference ΔT = Top − Bottom (°C)</b></td><td></td><td></td><td></td><td></td><td></td><td><b>Max ΔT:</b></td></tr>
+  </tbody>
+</table></div>
+
+<p><b>Sketch your live Model 2 dual-curve graph:</b> Draw <span class="p1">Probe 1 (Top)</span> as a solid line and <span class="p2">Probe 2 (Bottom)</span> as a dashed line. Mark the moment the red and blue water reached the center.</p>
+<div class="gridbox" aria-label="Graph grid for Model 2 dual temperature curves"></div>
+<div class="gridlabels">
+  <span>Y-axis: Temperature (°C)</span>
+  <span>Solid = Probe 1 (Top) · Dashed = Probe 2 (Bottom)</span>
+  <span>Time (0–180 s) →</span>
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ===================================================================== -->
+<!-- PAGE 2                                                                -->
+<!-- ===================================================================== -->
+<div class="banner">
+  <span>Unit 3 · Energy &amp; Matter · Day 2 USB Probe Companion (Page 2)</span>
+  <span>Models 1 &amp; 3 · Sense-Making</span>
+</div>
+
+<h2>3 · Model 1 — Oil &amp; Oregano on a Hot Plate (Vertical Convection) <span>8 min</span></h2>
+<p>Turn the hot plate to <b>low–medium</b>. Suspend <span class="p1">Probe 1</span> ~1 cm above the beaker bottom (do <i>not</i> touch glass) and <span class="p2">Probe 2</span> ~1 cm below the oil surface. Click <b>Collect</b>. Record the time you first see oregano flakes rising in a steady loop. <b>Turn hot plate OFF if Probe 1 hits 90 °C!</b></p>
+
+<div class="scroll"><table>
+  <thead>
+    <tr>
+      <th>Probe Location</th>
+      <th>Start · 0 s (°C)</th>
+      <th>60 s (°C)</th>
+      <th>120 s (°C)</th>
+      <th>180 s (°C)</th>
+      <th>Time oregano loop started (s)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="p1">Probe 1 · Bottom of oil (~1 cm up)</td><td></td><td></td><td></td><td></td><td rowspan="3" style="vertical-align:middle;text-align:center"></td></tr>
+    <tr><td class="p2">Probe 2 · Top of oil (~1 cm down)</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Vertical ΔT = Bottom − Top (°C)</b></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table></div>
+<p><b>What happened to the Probe 2 (Top) line right after the oregano began rising?</b></p>
+<div class="line"></div>
+
+<h2>4 · Model 3 — Candles &amp; Floating Plastic Plates (Horizontal Gradient) <span>9 min</span></h2>
+<p>Line up the 4 plastic pieces touching in the middle of the oil. Place <span class="p1">Probe 1</span> in the oil right over the center row of candles (<b>"Ridge"</b>) and <span class="p2">Probe 2</span> near the cool outer edge (<b>"Trench"</b>). Click <b>Collect</b>, light candles, observe for 2 min, then <b>blow out candles</b> and measure the gap between the middle plates.</p>
+
+<div class="scroll"><table>
+  <thead>
+    <tr>
+      <th>Probe Location</th>
+      <th>Start · 0 s (°C)</th>
+      <th>30 s (°C)</th>
+      <th>60 s (°C)</th>
+      <th>120 s (°C)</th>
+      <th>Middle Plate Gap Opened (cm)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="p1">Probe 1 · Center over candles ("Ridge")</td><td></td><td></td><td></td><td></td><td rowspan="3" style="vertical-align:middle;text-align:center"></td></tr>
+    <tr><td class="p2">Probe 2 · Outer edge of dish ("Trench")</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Horizontal ΔT = Ridge − Edge (°C)</b></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table></div>
+
+<p><b>Sketch your live Model 3 dual-curve graph:</b> Draw <span class="p1">Probe 1 (Ridge)</span> solid and <span class="p2">Probe 2 (Edge)</span> dashed. Mark when the middle plates started sliding apart.</p>
+<div class="gridbox" style="height:98px" aria-label="Graph grid for Model 3 dual temperature curves"></div>
+<div class="gridlabels">
+  <span>Y-axis: Temperature (°C)</span>
+  <span>Solid = Probe 1 (Center Ridge) · Dashed = Probe 2 (Outer Edge)</span>
+  <span>Time (0–120 s) →</span>
+</div>
+
+<h2>5 · Quantitative Sense-Making (Use Your Probe Numbers!) <span>10 min</span></h2>
+<p><b>Q1 (Beyond "heat rises"):</b> Cite your <b>Model 2</b> Top and Bottom temperatures (°C). Why did the warmer red water move to the top and the colder blue water sink to the floor? Use the words <b>particle spacing</b>, <b>density</b>, and <b>gravity</b>.</p>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+
+<p><b>Q2 (Why doesn't Earth's mantle stop moving?):</b> In <b>Model 2</b>, what happened to ΔT (Top − Bottom) by the end of 3 minutes, and what happened to the water motion? What must exist deep inside Earth so mantle convection keeps going for billions of years instead of stopping like Model 2?</p>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+
+<p><b>Q3 (Model 3 → Great Rift Valley &amp; Tonga):</b> Use your <b>Model 3</b> horizontal ΔT (Center Ridge vs. Outer Edge) and plate gap (cm) to explain how temperature differences in Earth's mantle pull plates apart at a <b>divergent rift/ridge</b> and push plates into a <b>convergent trench</b>.</p>
+<div class="line"></div>
+<div class="line"></div>
+<div class="line"></div>
+
+<div class="keybox">
+  <b>Cleanup Check:</b> Wipe oil off stainless steel shafts with a paper towel (dish soap + warm water only on the metal tip—never submerge the plastic handle!), unplug USB cables neatly, and keep this sheet stapled to your Energy &amp; Matter packet for Day 3.
+</div>
+</body>
+</html>
