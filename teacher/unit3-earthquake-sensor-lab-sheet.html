@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="teacher-gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Unit 3 Sensor Lab · Stick–Slip Faults &amp; Classroom Seismometer (Student Sheet)</title>
+<style>
+  :root{
+    --ink:#15212A; --muted:#4D5D65; --line:#94A3A9; --tint:#EEF3F2;
+    --accent:#AE4229; --ocean:#1C6784; --warn-bg:#FFF5EC; --warn-border:#D97706;
+    --usb-bg:#EEF6FA;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink); max-width:800px; margin:0 auto; padding:16px;
+    font-size:14.2px; line-height:1.4; background:#fff;
+  }
+  h1{font-size:22px; margin:0 0 2px; letter-spacing:-.015em; line-height:1.18}
+  h2{
+    font-size:15px; margin:13px 0 5px; border-bottom:2px solid var(--ink);
+    padding-bottom:2px; display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  }
+  h2 span{font-size:12px; font-weight:600; color:var(--muted)}
+  h3{font-size:13.8px; margin:9px 0 4px; color:var(--accent)}
+  p{margin:4px 0 6px}
+  ul,ol{margin:4px 0 6px; padding-left:20px}
+  li{margin-bottom:3px}
+  .sub{color:var(--muted); margin:0 0 8px; font-size:13px}
+  .day-banner{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    background:var(--accent); color:#fff; padding:5px 11px; border-radius:6px;
+    font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .day-banner.day2{background:var(--ocean)}
+  .row{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:4px}
+  .row>div{flex:1 1 170px}
+  .line{border-bottom:1px solid var(--line); height:22px}
+  .lines-2 .line{height:22px}
+  .box{border:1px solid var(--line); border-radius:6px; min-height:92px; margin:5px 0; padding:6px 8px}
+  .diagram-box{
+    border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin:5px 0 7px;
+    background:#FAFDFC;
+  }
+  .diagram-box svg{display:block; width:100%; height:auto}
+  .gridbox{
+    border:1px solid var(--line); border-radius:6px; height:128px; margin:5px 0 2px; position:relative;
+    background-image:
+      linear-gradient(to right,#E2E8E6 1px,transparent 1px),
+      linear-gradient(to bottom,#E2E8E6 1px,transparent 1px);
+    background-size:26px 21px;
+  }
+  .gridbox.tall{height:142px}
+  .gridlabels{display:flex; justify-content:space-between; font-size:11.2px; color:var(--muted); margin-bottom:5px}
+  .setup-box{
+    background:var(--usb-bg); border-left:3.5px solid var(--ocean); border-radius:4px;
+    padding:6px 10px; font-size:12.8px; margin:6px 0 7px;
+  }
+  .setup-box b{color:var(--ink)}
+  .setup-box code{
+    font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    font-size:12px; background:#fff; padding:1px 4px; border-radius:3px; border:1px solid #C8DDE6;
+  }
+  .keybox{
+    background:var(--tint); border-left:3.5px solid var(--accent); border-radius:4px;
+    padding:6px 10px; font-size:12.8px; margin:5px 0 7px;
+  }
+  .safety-box{
+    background:var(--warn-bg); border-left:3.5px solid var(--warn-border); border-radius:4px;
+    padding:6px 10px; font-size:12.6px; margin:5px 0 7px;
+  }
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse; width:100%; min-width:480px; margin:4px 0 6px; font-size:12.8px}
+  th,td{border:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; height:24px}
+  th{background:var(--tint); font-weight:700}
+  .tip{font-size:12.2px; color:var(--muted)}
+  .checks{display:flex; flex-wrap:wrap; gap:4px 14px; list-style:none; padding:0; margin:4px 0; font-size:12.8px}
+  .checks li::before{content:"☐ "; font-weight:700}
+  .noprint{
+    margin:6px 0 14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  .noprint a,.noprint button{
+    min-height:40px; padding:6px 13px; border-radius:999px; border:1px solid var(--ink);
+    background:#fff; color:var(--ink); font:inherit; font-size:13.5px; font-weight:700;
+    text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+  }
+  .noprint button.primary{background:var(--ink); color:#fff}
+  .pagebreak{height:18px; border-bottom:2px dashed #CBD5D3; margin:16px 0}
+  body.print-day1 .day2-block{display:none}
+  body.print-day2 .day1-block{display:none}
+  @media print{
+    .noprint{display:none !important}
+    body{padding:0; font-size:12px; line-height:1.33}
+    h1{font-size:18.5px}
+    h2{font-size:13.5px; margin:9px 0 4px; break-after:avoid}
+    h3{font-size:12.5px; margin:7px 0 3px; break-after:avoid}
+    .line{height:19px}
+    .box{min-height:76px}
+    .gridbox{height:112px; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .gridbox.tall{height:124px}
+    .day-banner,th,.keybox,.setup-box,.safety-box,.diagram-box{
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    }
+    .pagebreak{
+      break-before:page; page-break-before:always;
+      height:0; border:0; margin:0; padding:0;
+    }
+    body.print-day2 .day2-start{break-before:auto; page-break-before:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="noprint">
+  <button type="button" class="primary" onclick="printMode('all')">🖨 Print All (4 pp. · 2 double-sided)</button>
+  <button type="button" onclick="printMode('day1')">🖨 Print Day 1 Only (2 pp.)</button>
+  <button type="button" onclick="printMode('day2')">🖨 Print Day 2 Only (2 pp.)</button>
+  <a href="unit3-earthquake-sensor-lab-guide.html">📘 Teacher Guide &amp; Answer Key</a>
+  <a href="index.html">← Teacher Hub</a>
+</div>
+
+<!-- ===================================================================== -->
+<!-- DAY 1 · PAGE 1                                                        -->
+<!-- ===================================================================== -->
+<div class="day1-block">
+  <div class="day-banner">
+    <span>Unit 3 · Sensor Lab · Day 1 of 2 (45 min)</span>
+    <span>HS-ESS2-1 · HS-ESS3-1</span>
+  </div>
+  <h1>Slow Plates, Sudden Quakes: Stick–Slip Fault Lab</h1>
+  <p class="sub">Using a Vernier Go Direct Force &amp; Acceleration sensor (<code>GDX-FOR</code>) via USB on <code>graphicalanalysis.app</code></p>
+
+  <div class="row">
+    <div>Name <div class="line"></div></div>
+    <div>Date / Period <div class="line"></div></div>
+    <div>Group roles (Driver · Logger · Fault Engineer) <div class="line"></div></div>
+  </div>
+
+  <div class="keybox">
+    <b>Phenomenon:</b> Tectonic plates move only <b>2–15 cm/yr</b> (about as fast as your fingernails grow), yet in 2011 the fault off Japan jumped <b>40+ meters</b> in minutes. Today you will build a tabletop fault and record real-time <b>force</b> and <b>shaking (acceleration)</b> data to figure out why steady plate motion causes sudden, unpredictable earthquakes.
+  </div>
+
+  <h2>1 · USB Setup &amp; Apparatus <span>5 min</span></h2>
+  <div class="setup-box">
+    <b>Plug &amp; Go (Chrome or Edge — no install):</b>
+    (1) Plug the <b>Go Direct Force &amp; Acceleration</b> sensor into your laptop's USB port.
+    (2) Open Chrome or Edge → go to <code>graphicalanalysis.app</code> → click <b>Sensor Data Collection</b> → <b>USB</b> → pick <b>Go Direct Force and Acceleration</b> → <b>Connect</b>.
+    (3) Click <b>Sensor Channels</b>: turn <b>ON</b> only <b>Force</b> and <b>X-axis Acceleration</b>.
+    (4) Bottom-left <b>Data Collection Settings</b>: Time Based · <b>50 samples/s</b> · <b>30 s</b>.
+    (5) Tape the sensor securely on top of the wooden fault block (hook facing forward, X-arrow along pull direction). Leave slack in the USB cable so it never pulls the block. With the rubber band slack, click the <b>Force</b> meter → <b>Zero</b>.
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 740 132" role="img" aria-label="Diagram of the Day 1 stick-slip apparatus: wooden block with sandpaper on bottom and Vernier sensor taped on top, connected by a rubber band to a student hand pulling steadily along a meterstick, with USB cable to a Windows laptop.">
+      <!-- Table & sandpaper track -->
+      <rect x="14" y="102" width="712" height="16" rx="3" fill="#E7EDEB" stroke="#94A3A9"/>
+      <rect x="40" y="96" width="440" height="7" fill="#C9A87C" stroke="#8A6B3F" stroke-dasharray="3,2"/>
+      <text x="260" y="114" text-anchor="middle" font-size="10.5" fill="#4D5D65" font-weight="600">Sandpaper track taped flat to lab table (fault surface)</text>
+      <!-- Meterstick -->
+      <rect x="40" y="120" width="440" height="8" fill="#FDE68A" stroke="#B45309" stroke-width="0.8"/>
+      <text x="505" y="127" font-size="10" fill="#4D5D65">Meterstick (measure slip in cm)</text>
+      <!-- Fault block -->
+      <rect x="92" y="64" width="114" height="32" rx="3" fill="#D4A373" stroke="#7F4F24" stroke-width="1.4"/>
+      <rect x="92" y="91" width="114" height="5" fill="#8A6B3F"/>
+      <text x="149" y="83" text-anchor="middle" font-size="10.5" fill="#3B230E" font-weight="700">Wood Block</text>
+      <!-- Sensor on top -->
+      <rect x="108" y="34" width="84" height="28" rx="5" fill="#1C6784" stroke="#15212A" stroke-width="1.3"/>
+      <text x="150" y="51" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">GDX-FOR</text>
+      <!-- Tape straps -->
+      <rect x="116" y="30" width="10" height="38" fill="#F59E0B" opacity="0.55"/>
+      <rect x="174" y="30" width="10" height="38" fill="#F59E0B" opacity="0.55"/>
+      <text x="150" y="22" text-anchor="middle" font-size="10" fill="#15212A" font-weight="600">Taped firmly on block (X →)</text>
+      <!-- Hook & rubber band -->
+      <path d="M192,48 L210,48 C216,48 216,54 210,54" fill="none" stroke="#15212A" stroke-width="2"/>
+      <path d="M214,50 Q255,44 295,50 Q335,56 372,50" fill="none" stroke="#AE4229" stroke-width="3.2"/>
+      <text x="294" y="39" text-anchor="middle" font-size="10.5" fill="#AE4229" font-weight="700">Rubber band (elastic strain)</text>
+      <!-- Pulling hand arrow -->
+      <line x1="376" y1="50" x2="452" y2="50" stroke="#15212A" stroke-width="2.5"/>
+      <polygon points="452,44 466,50 452,56" fill="#15212A"/>
+      <text x="418" y="37" text-anchor="middle" font-size="10.5" fill="#15212A" font-weight="700">Steady pull →</text>
+      <text x="418" y="68" text-anchor="middle" font-size="9.5" fill="#4D5D65">(constant slow speed)</text>
+      <!-- USB cable to laptop -->
+      <path d="M108,48 C58,48 45,18 96,12 C150,5 480,8 552,44" fill="none" stroke="#52626A" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="342" y="13" text-anchor="middle" font-size="9.5" fill="#52626A">Loose USB cable (keep slack!)</text>
+      <!-- Laptop -->
+      <rect x="556" y="24" width="144" height="70" rx="5" fill="#15212A"/>
+      <rect x="563" y="31" width="130" height="54" rx="2" fill="#FFFFFF"/>
+      <!-- Mini sawtooth on screen -->
+      <polyline points="569,76 592,46 595,70 622,42 625,68 655,39 658,72 686,48" fill="none" stroke="#AE4229" stroke-width="2"/>
+      <text x="628" y="83" text-anchor="middle" font-size="8.5" fill="#1C6784" font-weight="700">graphicalanalysis.app</text>
+      <rect x="546" y="94" width="164" height="7" rx="3" fill="#64748B"/>
+    </svg>
+  </div>
+
+  <h2>2 · Part A — Baseline Fault (1 Block, Medium Sandpaper) <span>12 min</span></h2>
+  <p><b>Predict first:</b> If the Plate Driver pulls the rubber band forward at a <i>smooth, steady speed</i>, will the block move smoothly too? Why or why not?</p>
+  <div class="line"></div>
+
+  <p><b>Run the fault:</b> Click <b>Collect</b>. Driver pulls the free end of the rubber band steadily (~1–2 cm/s) for 25–30 s. Fault Engineer watches the meterstick to call out each slip distance. Record <b>4 slip events</b> below using the Examine tool on your graph.</p>
+
+  <div class="scroll"><table>
+    <thead>
+      <tr>
+        <th>Slip Event #</th>
+        <th>Peak Force just before slip (N)</th>
+        <th>Low Force right after slip (N)</th>
+        <th>Force Drop ΔF (N)<br><span class="tip">(Peak − Low)</span></th>
+        <th>Time since last slip Δt (s)</th>
+        <th>Slip distance (cm)</th>
+        <th>Peak X-Accel spike (m/s²)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Event 1</b></td><td></td><td></td><td></td><td>—</td><td></td><td></td></tr>
+      <tr><td><b>Event 2</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>Event 3</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>Event 4</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>Average</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <p><b>Sketch your live sensor graphs (stacked):</b> Draw the <b>Force</b> line in the top half and the <b>X-Acceleration</b> spikes directly underneath at the same times. Circle <b>one slip event</b> and label: <i>energy storing (stick)</i>, <i>rupture (slip)</i>, and <i>seismic shaking spike</i>.</p>
+  <div class="gridbox" aria-label="Graph sketch grid for Force vs Time and X-Acceleration vs Time"></div>
+  <div class="gridlabels">
+    <span>Top half: Force (N) · Bottom half: X-Accel (m/s²)</span>
+    <span>Time (s) →</span>
+  </div>
+
+  <div class="pagebreak"></div>
+
+  <!-- =================================================================== -->
+  <!-- DAY 1 · PAGE 2                                                      -->
+  <!-- =================================================================== -->
+  <div class="day-banner">
+    <span>Unit 3 · Sensor Lab · Day 1 (Page 2)</span>
+    <span>Fault Variables &amp; Analysis</span>
+  </div>
+
+  <h2>3 · Part B — Test Two Fault Variables <span>14 min</span></h2>
+  <p>Change <b>one variable at a time</b> while keeping everything else the same. Predict first, run for 25–30 s, and record the averages across 3–4 slips.</p>
+
+  <div class="scroll"><table>
+    <thead>
+      <tr>
+        <th style="width:24%">Fault Condition</th>
+        <th style="width:22%">Your Prediction<br><span class="tip">(bigger/smaller slips? more/less often?)</span></th>
+        <th>Avg Peak Force (N)</th>
+        <th>Avg Force Drop ΔF (N)</th>
+        <th>Avg Wait Time Δt (s)</th>
+        <th>Avg Slip Dist (cm)</th>
+        <th>Avg Peak X-Accel (m/s²)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Baseline (from Part A)</b><br><span class="tip">1 block, slow pull</span></td>
+        <td><i>Baseline reference</i></td>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+      <tr>
+        <td><b>Test 1: Locked / High-Friction Fault</b><br><span class="tip">Add 500 g–1 kg mass on block (or coarser grit) · slow pull</span></td>
+        <td></td>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+      <tr>
+        <td><b>Test 2: Faster Plate Speed</b><br><span class="tip">Remove extra mass · pull steadily ~2× faster</span></td>
+        <td></td>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2>4 · Connect the Machine to Earth's Plate Boundaries <span>10 min</span></h2>
+  <div class="scroll"><table>
+    <thead>
+      <tr><th style="width:32%">Part of Your Lab Machine</th><th>What It Models in Earth's Tectonic System</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Your hand pulling steadily</b></td><td></td></tr>
+      <tr><td><b>Stretched rubber band</b></td><td></td></tr>
+      <tr><td><b>Sandpaper + added weight</b></td><td></td></tr>
+      <tr><td><b>Force drop (ΔF) + X-Accel spike</b></td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <p><b>Q1.</b> Compare your <b>Baseline</b> and <b>Test 1 (High-Friction / Locked Fault)</b> data. A town sits near a subduction zone that hasn't had a big earthquake in 300 years. A resident says, <i>"That proves the fault is safe now."</i> Use <b>numbers from your table</b> (Δt, ΔF, and Peak Acceleration) to argue why a long quiet time is <b>not</b> a sign of safety.</p>
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+
+  <p><b>Q2.</b> Compare your <b>Baseline</b> and <b>Test 2 (Faster Plate)</b> data. How did doubling plate speed affect how <b>often</b> earthquakes happened (Δt)? Which real plate boundary moves faster—the Mid-Atlantic Ridge (~2 cm/yr) or the East Pacific / subduction margins (~8–15 cm/yr)?</p>
+  <div class="line"></div>
+  <div class="line"></div>
+
+  <p><b>Q3. Real data vs. computer model:</b> Look back at your Part A table. Were all four Force Drops (ΔF) and wait times (Δt) <i>exactly</i> identical, or did they vary? Explain what this tells us about why scientists can forecast earthquake <b>risk</b> over decades, but cannot predict the exact day an earthquake will hit.</p>
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+
+  <div class="keybox">
+    <b>Day 1 Check-out (Before disconnecting USB):</b> Return masses, leave sandpaper tracks clean, and note <b>one question</b> your group still has about how earthquake shaking travels away from the fault:
+    <div class="line" style="margin-top:2px"></div>
+  </div>
+</div>
+
+<div class="pagebreak day2-start"></div>
+
+<!-- ===================================================================== -->
+<!-- DAY 2 · PAGE 3                                                        -->
+<!-- ===================================================================== -->
+<div class="day2-block">
+  <div class="day-banner day2">
+    <span>Unit 3 · Sensor Lab · Day 2 of 2 (45 min)</span>
+    <span>HS-ESS2-3 · HS-ESS3-1</span>
+  </div>
+  <h1>Listening to Earth's Interior: Classroom Seismometer Lab</h1>
+  <p class="sub">Using the 3-axis accelerometer inside Vernier <code>GDX-FOR</code> via USB on <code>graphicalanalysis.app</code></p>
+
+  <div class="row">
+    <div>Name <div class="line"></div></div>
+    <div>Date / Period <div class="line"></div></div>
+    <div>Group roles (Source Maker · Seismologist · Measurer) <div class="line"></div></div>
+  </div>
+
+  <div class="keybox">
+    <b>Phenomenon:</b> The deepest hole humans ever drilled is only <b>12.3 km</b> (0.2% of Earth's radius). Yesterday you saw a fault release shaking energy when it slipped. Today your sensor becomes a <b>3-axis seismometer</b> to investigate how waves show <b>direction of motion</b>, <b>distance</b>, and why <b>S waves vanish</b> in Earth's liquid outer core.
+  </div>
+
+  <h2>1 · USB Seismometer Setup <span>5 min</span></h2>
+  <div class="setup-box">
+    <b>Plug &amp; Go:</b>
+    (1) Plug <code>GDX-FOR</code> into USB → open <code>graphicalanalysis.app</code> → <b>Sensor Data Collection</b> → <b>USB</b> → connect.
+    (2) Click <b>Sensor Channels</b>: turn <b>OFF Force</b>; turn <b>ON X-axis, Y-axis, and Z-axis Acceleration</b>.
+    (3) Bottom-left <b>Data Collection Settings</b>: <b>100 samples/s</b> · <b>10 s</b>.
+    (4) Tape the sensor flat onto the table near one end (look at the printed X/Y/Z arrows on the sensor: <b>X</b> points along the length of the table, <b>Y</b> points across the width, <b>Z</b> points straight up). Click each live acceleration meter → <b>Zero</b> while the table is completely still (so Z starts at 0 instead of 9.8 m/s²).
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 740 122" role="img" aria-label="Diagram of Day 2 seismometer setup showing GDX-FOR taped to a lab table with X along length, Y across width, Z vertical, and three tap directions (end-on P-like, side-to-side S-like, vertical drop).">
+      <!-- Lab table perspective -->
+      <polygon points="48,38 500,38 545,98 18,98" fill="#E7EDEB" stroke="#64748B" stroke-width="1.5"/>
+      <text x="278" y="114" text-anchor="middle" font-size="10" fill="#4D5D65" font-weight="600">Lab table (solid crust/mantle model) — measure 20 cm, 60 cm, 120 cm along X</text>
+      <!-- Sensor on left end -->
+      <rect x="82" y="54" width="68" height="26" rx="4" fill="#1C6784" stroke="#15212A" stroke-width="1.3"/>
+      <text x="116" y="70" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="700">GDX-FOR</text>
+      <!-- Axes arrows -->
+      <line x1="154" y1="67" x2="210" y2="67" stroke="#AE4229" stroke-width="2.2"/>
+      <polygon points="210,63 220,67 210,71" fill="#AE4229"/>
+      <text x="225" y="70" font-size="10.5" fill="#AE4229" font-weight="700">X (push–pull)</text>
+
+      <line x1="116" y1="54" x2="116" y2="20" stroke="#4C7634" stroke-width="2.2"/>
+      <polygon points="112,22 116,12 120,22" fill="#4C7634"/>
+      <text x="124" y="21" font-size="10.5" fill="#4C7634" font-weight="700">Z (up–down)</text>
+
+      <line x1="116" y1="80" x2="98" y2="96" stroke="#5A4A8C" stroke-width="2.2"/>
+      <polygon points="94,91 93,101 103,97" fill="#5A4A8C"/>
+      <text x="32" y="112" font-size="10" fill="#5A4A8C" font-weight="700">Y (side-to-side)</text>
+
+      <!-- 3 Impact markers -->
+      <line x1="560" y1="67" x2="522" y2="67" stroke="#AE4229" stroke-width="2.5"/>
+      <polygon points="524,62 512,67 524,72" fill="#AE4229"/>
+      <text x="565" y="64" font-size="10.5" fill="#AE4229" font-weight="700">1. End-on tap</text>
+      <text x="565" y="76" font-size="9.5" fill="#4D5D65">(compressional / P-like)</text>
+
+      <line x1="400" y1="112" x2="412" y2="97" stroke="#5A4A8C" stroke-width="2.5"/>
+      <polygon points="407,95 418,91 416,102" fill="#5A4A8C"/>
+      <text x="424" y="109" font-size="10" fill="#5A4A8C" font-weight="700">2. Side edge tap (shear / S-like)</text>
+
+      <line x1="355" y1="12" x2="355" y2="48" stroke="#4C7634" stroke-width="2.5"/>
+      <polygon points="350,46 355,58 360,46" fill="#4C7634"/>
+      <text x="366" y="24" font-size="10.5" fill="#4C7634" font-weight="700">3. Vertical mass drop</text>
+      <text x="366" y="36" font-size="9.5" fill="#4D5D65">(15 cm height · Part B)</text>
+    </svg>
+  </div>
+
+  <h2>2 · Part A — Three Directions of Shaking (P-like vs. S-like) <span>10 min</span></h2>
+  <p>Press <b>Collect</b> (10 s). Wait 1 second of quiet, then deliver <b>one firm, controlled tap</b> for each test (keep elbows off the table!). Record the largest peak (ignore ± sign) on each axis.</p>
+  <div class="scroll"><table>
+    <thead>
+      <tr>
+        <th style="width:32%">Test &amp; How You Hit the Table</th>
+        <th>Peak |X| (m/s²)</th>
+        <th>Peak |Y| (m/s²)</th>
+        <th>Peak |Z| (m/s²)</th>
+        <th>Which axis spiked biggest?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>1. End-on push–pull tap</b> (along table length, X)</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>2. Side-to-side shear tap</b> (against table side edge, Y)</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>3. Vertical drop</b> (drop 100 g mass from 10 cm)</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Quick check:</b> Why do real seismic stations record shaking on <b>3 perpendicular axes</b> (N–S, E–W, Up–Down) instead of just one?</p>
+  <div class="line"></div>
+
+  <h2>3 · Part B — Distance &amp; Shaking Strength (Attenuation) <span>10 min</span></h2>
+  <p>Keep the drop height <b>identical (15 cm)</b> using a ruler. Drop the same mass at 3 distances from the sensor (3 trials each) and record the <b>Peak |Z| Acceleration (m/s²)</b>. Plot your averages on the grid.</p>
+  <div class="scroll"><table>
+    <thead>
+      <tr>
+        <th>Distance from Sensor</th>
+        <th>Trial 1 Peak |Z|</th>
+        <th>Trial 2 Peak |Z|</th>
+        <th>Trial 3 Peak |Z|</th>
+        <th>Average Peak |Z| (m/s²)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>20 cm</b> (near epicenter)</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>60 cm</b> (mid-distance)</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td><b>120 cm</b> (far station)</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="gridbox" style="height:102px" aria-label="Graph grid for Average Peak Acceleration vs Distance"></div>
+  <div class="gridlabels">
+    <span>Y-axis: Avg Peak |Z| Accel (m/s²)</span>
+    <span>X-axis: Distance from impact (20 cm · 60 cm · 120 cm) →</span>
+  </div>
+
+  <div class="pagebreak"></div>
+
+  <!-- =================================================================== -->
+  <!-- DAY 2 · PAGE 4                                                      -->
+  <!-- =================================================================== -->
+  <div class="day-banner day2">
+    <span>Unit 3 · Sensor Lab · Day 2 (Page 2)</span>
+    <span>Liquid Outer Core Test &amp; Synthesis</span>
+  </div>
+
+  <h2>4 · Part C — Solid vs. Liquid Core Test (Why S Waves Stop) <span>12 min</span></h2>
+  <div class="safety-box">
+    <b>Laptop &amp; Sensor Safety:</b> Keep laptops at least <b>40 cm away</b> from the water tub. The sensor stays <b>taped inside a DRY floating plastic dish</b>—never let the sensor or USB port touch water! Keep the USB cable draped loosely so it doesn't pull the dish.
+  </div>
+  <p><b>Compare how a solid layer vs. a liquid layer transmits two motions:</b> (a) a gentle <b>side-to-side shear jolt</b> (~2 cm quick slide of the board or tub along the Y-axis), and (b) a gentle <b>compressional push/drop</b> (tap end wall or drop a marble into water/onto board). Run 2 trials of each and record peak acceleration.</p>
+
+  <div class="scroll"><table>
+    <thead>
+      <tr>
+        <th style="width:28%">Medium Under the Sensor</th>
+        <th>Shear Jolt (S-like)<br>Peak |Y| (m/s²)</th>
+        <th>Compressional Pulse (P-like)<br>Peak |X| or |Z| (m/s²)</th>
+        <th style="width:32%">What did you observe physically?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Solid layer</b><br><span class="tip">Dry dish sitting directly on solid board / table</span></td>
+        <td></td><td></td><td></td>
+      </tr>
+      <tr>
+        <td><b>Liquid layer</b><br><span class="tip">Dry dish floating on ~3 cm water in plastic tub</span></td>
+        <td></td><td></td><td></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <p><b>Sketch a side-by-side comparison</b> of the <b>Y-axis (shear) seismogram</b> on the <i>Solid layer</i> (left) vs. the <i>Liquid layer</i> (right):</p>
+  <div class="gridbox" style="height:98px" aria-label="Sketch grid comparing solid vs liquid shear seismograms"></div>
+  <div class="gridlabels">
+    <span>Left half: Solid layer (Y-axis shear)</span>
+    <span>Right half: Liquid layer (Y-axis shear)</span>
+  </div>
+
+  <h2>5 · Two-Day Synthesis — Putting Faults &amp; Waves Together <span>8 min</span></h2>
+  <p><b>Q1 (Outer Core Evidence):</b> Use your <b>Part C numbers</b> and what you know about <b>molecular bonds</b> in solids vs. liquids to explain why Earth's <b>S-wave shadow zone (beyond 104°)</b> proves the outer core is liquid—while P waves still make it to the far side of Earth.</p>
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+
+  <p><b>Q2 (Distance &amp; Hazard Risk):</b> In <b>Part B</b>, how did shaking strength change from 20 cm to 120 cm? Use this pattern to explain why a <b>shallow</b> earthquake right under a city can cause heavier damage than a deeper or farther earthquake of the same magnitude.</p>
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+
+  <p><b>Q3 (Day 1 + Day 2 CER — Who's at Risk?):</b> Connect both days of this lab to explain how a <b>convergent subduction zone</b> (like Japan or Indonesia) produces such dangerous earthquakes and tsunamis. Check off every term you use:</p>
+  <ul class="checks">
+    <li>steady plate motion</li>
+    <li>friction / locked fault</li>
+    <li>stored elastic energy</li>
+    <li>sudden slip (rupture)</li>
+    <li>P waves &amp; S waves</li>
+    <li>distance / shallow depth</li>
+  </ul>
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+  <div class="line"></div>
+</div>
+
+<script>
+function printMode(mode){
+  document.body.classList.remove('print-day1','print-day2');
+  if(mode === 'day1') document.body.classList.add('print-day1');
+  if(mode === 'day2') document.body.classList.add('print-day2');
+  window.print();
+  setTimeout(function(){
+    document.body.classList.remove('print-day1','print-day2');
+  }, 500);
+}
+</script>
+</body>
+</html>

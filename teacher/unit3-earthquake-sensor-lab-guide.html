@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="teacher-gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Unit 3 Sensor Lab Guide · Stick–Slip &amp; Seismometer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#15212A; --muted:#55646B; --line:#D5DDDB; --tint:#E7EDEB;
+  --iron:#AE4229; --ocean:#1C6784; --ochre:#A8731A; --moss:#4C7634; --dusk:#5A4A8C;
+  --ok:#2E7D4F; --warn:#9A5B00;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1518; --surface:#162026; --ink:#E5ECEA; --muted:#9BAAAF; --line:#2A3A41; --tint:#1C2A30;
+  --iron:#E27A5F; --ocean:#5DB2D2; --ochre:#E0AD52; --moss:#8FBE6E; --dusk:#A897E0; --ok:#6FCB94; --warn:#E6A54A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1518; --surface:#162026; --ink:#E5ECEA; --muted:#9BAAAF; --line:#2A3A41; --tint:#1C2A30;
+  --iron:#E27A5F; --ocean:#5DB2D2; --ochre:#E0AD52; --moss:#8FBE6E; --dusk:#A897E0; --ok:#6FCB94; --warn:#E6A54A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--ocean)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--tint);padding:1px 5px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+[data-phase="overview"]{--ph:var(--ink)}
+[data-phase="explore"]{--ph:var(--iron)}
+[data-phase="explain"]{--ph:var(--ocean)}
+[data-phase="elaborate"]{--ph:var(--moss)}
+[data-phase="evaluate"]{--ph:var(--dusk)}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin;align-items:center}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--ph)}
+.chip[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.sheet-btn{margin-left:auto;background:var(--iron);color:#fff;border-color:var(--iron)}
+.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ocean);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:28px 8px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero h1{font-size:clamp(30px,6.5vw,48px);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
+.dq{font-size:clamp(18px,3.2vw,21px);color:var(--ink);max-width:44ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;color:var(--muted);font-size:15px}
+.meta b{color:var(--ink)}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.cta{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.cta.primary{background:var(--iron);border-color:var(--iron);color:#fff}
+
+/* strata bar */
+.strata{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:18px 0 6px;border-radius:10px;overflow:hidden}
+.strata a{display:flex;flex-direction:column;justify-content:flex-end;min-height:76px;padding:10px 12px;background:var(--ph);color:#fff;text-decoration:none;font-size:14px;line-height:1.25;position:relative}
+.strata a::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(0,0,0,.10) 9px 11px);pointer-events:none}
+.strata b{font-family:var(--f-display);font-size:20px;display:block}
+.strata span{opacity:.94}
+.strata-cap{font-size:13px;color:var(--muted)}
+
+/* views */
+.view{padding-block:8px 48px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+.view[hidden]{display:none!important}
+.dayhead{padding-block:26px 6px;border-bottom:4px solid var(--ph);margin-bottom:8px}
+.dayhead .eyebrow{color:var(--ph)}
+.dayhead h2{font-size:clamp(26px,5.2vw,38px);font-weight:800;margin:6px 0 8px;letter-spacing:-.01em}
+.dayhead .q{font-style:italic;color:var(--muted);margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tag{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--tint);color:var(--ink)}
+
+section.block{padding-block:18px 4px}
+section.block>h3{font-size:22px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section.block>h3 small{font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--muted)}
+p{margin:0 0 10px} ul,ol{margin:0 0 10px;padding-left:22px} li{margin-bottom:5px}
+
+/* goals */
+.goals{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ph);border-radius:8px;padding:14px 16px}
+.goals h3{font-size:17px;margin-bottom:8px}
+.goals ul{margin:0}
+
+/* schedule */
+.sched{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.sched li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 0 12px 22px;margin:0;position:relative}
+.sched li::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--ph)}
+.t{font-family:var(--f-mono);font-size:14px;color:var(--ph);font-weight:500;padding-top:2px;font-variant-numeric:tabular-nums}
+.t small{display:block;color:var(--muted);font-size:12px}
+.sched h4{font-size:17px;font-weight:600;margin-bottom:3px}
+.sched p,.sched ul{font-size:16px;color:var(--ink);margin-bottom:4px}
+.sched .say{border-left:3px solid var(--tint);padding-left:10px;color:var(--muted);font-style:italic}
+@media (max-width:480px){.sched li{grid-template-columns:1fr;gap:2px}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card .lbl{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ph);margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.ans b{color:var(--ok)}
+
+/* conferring */
+.confer{list-style:none;padding:0;display:grid;gap:8px}
+.confer li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
+.confer li span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+
+/* CFU */
+.cfu{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.cfu h4{font-size:16px;margin-bottom:6px;font-family:var(--f-body);font-weight:700}
+.opts{list-style:none;padding:0;margin:6px 0}
+.opts li{padding:5px 10px;border-radius:6px;margin-bottom:4px;background:var(--tint)}
+.opts li.right{outline:2px solid var(--ok)}
+.opts li em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.when{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* answer key */
+.key{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.key>summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.key>summary::-webkit-details-marker{display:none}
+.key>summary::after{content:"+";font-family:var(--f-mono);font-size:20px;color:var(--ph)}
+.key[open]>summary::after{content:"−"}
+.key>summary small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.keybody{padding:8px 16px 14px;border-top:1px solid var(--line)}
+.qa{padding:10px 0;border-bottom:1px solid var(--tint)}
+.qa:last-child{border-bottom:0}
+.qa .qq{font-weight:700;margin-bottom:4px}
+.qa .aa{margin:0}
+.note{font-size:15px;background:var(--tint);border-radius:8px;padding:10px 12px;margin:8px 0}
+.note b{color:var(--warn)}
+.scroll{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tint);font-weight:700}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.svg-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.svg-card svg{display:block;width:100%;height:auto}
+.svg-cap{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+/* homework */
+.hw{background:var(--surface);border:2px solid var(--ph);border-radius:12px;padding:16px}
+.hw h4{font-size:20px;font-weight:800;margin-bottom:6px}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding-left:24px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:700}
+
+/* overview bits */
+.prep{list-style:none;padding:0}
+.prep li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--tint);margin:0}
+.prep input{width:20px;height:20px;margin-top:3px;accent-color:var(--ocean);flex:0 0 auto}
+.prep label{flex:1;min-width:0}
+.prep .when{display:block}
+.mis{display:grid;gap:8px}
+.mis div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.mis s{color:var(--iron);text-decoration-thickness:2px}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pager a small{display:block;color:var(--muted);font-size:13px}
+.pager a.next{text-align:right}
+footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<link rel="stylesheet" href="guide-bg.css">
+<link rel="stylesheet" href="guide-editor.css">
+<script src="guide-editor.js?v=3" defer></script>
+<script>(function(){try{var t=localStorage.getItem("ess-teacher-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body data-topic="plate-boundaries">
+
+<nav class="bar" aria-label="Lab sections">
+  <div class="wrap" id="chips">
+    <a class="chip" data-phase="overview" href="#overview"><i></i>Before you teach</a>
+    <a class="chip" data-phase="explore" href="#day-1"><i></i>Day 1 · Stick–Slip</a>
+    <a class="chip" data-phase="explain" href="#day-2"><i></i>Day 2 · Seismometer</a>
+    <a class="chip sheet-btn" href="unit3-earthquake-sensor-lab-sheet.html">🖨 Student Lab Sheet</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== OVERVIEW ===================== -->
+<div class="view" id="overview" data-phase="overview">
+  <header class="hero">
+    <div class="eyebrow">Hands-On Sensor Lab Guide · Unit 3 · Earthquakes, Tsunamis &amp; Volcanoes</div>
+    <h1>Stick–Slip Faults &amp; Classroom Seismometer</h1>
+    <p class="dq">How does slow, steady plate motion create sudden earthquakes—and how do seismic waves reveal Earth's liquid outer core?</p>
+    <div class="meta">
+      <span><b>PEs</b> HS-ESS2-1 · HS-ESS2-3 · HS-ESS3-1</span>
+      <span><b>Length</b> 2 days × 45 min (can also run split across L1 &amp; L2)</span>
+      <span><b>Sensor</b> Vernier Go Direct Force &amp; Acceleration (<code>GDX-FOR</code>) via USB</span>
+      <span><b>Software</b> <code>graphicalanalysis.app</code> in Chrome or Edge (no install)</span>
+    </div>
+
+    <div class="cta-row">
+      <a class="cta primary" href="unit3-earthquake-sensor-lab-sheet.html">🖨 Open Printable Student Lab Sheet (4 pp.)</a>
+      <a class="cta" href="unit3-earth-interior-guide.html">Earth's Interior 5E Guide</a>
+      <a class="cta" href="unit3-plate-boundaries-guide.html">Plate Boundaries 5E Guide</a>
+    </div>
+
+    <div class="strata" aria-label="Two lab days">
+      <a href="#day-1" data-phase="explore"><b>Day 1 · 45 min</b><span>Stick–Slip Earthquake Machine (Force + X-Accel)</span></a>
+      <a href="#day-2" data-phase="explain"><b>Day 2 · 45 min</b><span>3-Axis Seismometer &amp; Liquid Core Test (X, Y, Z Accel)</span></a>
+    </div>
+    <p class="strata-cap">Tap a day to jump to its 45-minute schedule, conferring prompts, expected sensor data, SVG sample graphs, and full answer key. Student online tie-ins: <a href="../unit3-earthquakes-volcanoes-tsunamis/unit3-earth-interior.html">Earth's Interior</a> and <a href="../unit3-earthquakes-volcanoes-tsunamis/unit3-plate-boundaries.html#pb-stickslip">Stick–Slip Model</a>.</p>
+  </header>
+
+  <section class="block">
+    <h3>Where this fits in Unit 3</h3>
+    <p>You can run these two 45-minute periods <b>back-to-back</b> right after Plate Boundaries Explain 2 (when students connect slow spreading/subduction to sudden earthquakes and review seismic waves), <b>or split them</b>: run <b>Day 2 (Seismometer)</b> during <i>Earth's Interior</i> Explore 1/Explain 1 (seismic waves &amp; liquid outer core) and <b>Day 1 (Stick–Slip)</b> during <i>Plate Boundaries</i> Explain 2 (why steady plate motion causes sudden quakes). The student sheet has separate print buttons for <b>Day 1 only</b>, <b>Day 2 only</b>, or <b>both together</b>.</p>
+  </section>
+
+  <section class="block">
+    <div class="goals" data-phase="explain">
+      <h3>By the end of the 2-day lab, every student should be able to…</h3>
+      <ul>
+        <li>Explain how <b>steady plate motion</b> + <b>fault friction</b> store elastic energy until sudden slip releases it as a sawtooth force drop and acceleration spike.</li>
+        <li>Use sensor data (Δt, ΔF, peak acceleration) to argue why a <b>locked fault</b> with a long quiet period builds larger quakes, and why <b>faster plates</b> produce more frequent quakes.</li>
+        <li>Distinguish <b>compressional (P-like)</b> vs. <b>shear (S-like)</b> ground motion on a 3-axis seismogram, and describe how shaking amplitude decays with <b>distance</b>.</li>
+        <li>Connect reduced shear coupling across a <b>liquid layer</b> to Earth's <b>S-wave shadow zone (&gt;104°)</b> as evidence for a liquid outer core.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>Station hardware &amp; materials <small>built for 8 lab stations (groups of 3–4)</small></h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th>Qty (8 stations)</th><th>Notes &amp; Budget Tips</th></tr></thead>
+      <tbody>
+        <tr><td><b>Vernier Go Direct Force &amp; Acceleration</b> (<code>GDX-FOR</code>)</td><td class="num">8 (or 4 shared)</td><td>Includes Micro-USB to USB-A cable; works via WebHID in Chrome/Edge.</td></tr>
+        <tr><td><b>USB-A to USB-C adapters</b></td><td class="num">8–10</td><td>Needed if any cart Windows laptops only have USB-C ports.</td></tr>
+        <tr><td><b>Sandpaper fault blocks</b> (~10 × 12 cm pine/scrap wood)</td><td class="num">8 blocks</td><td>Glue 100- or 120-grit sandpaper to bottom; attach 80–120 grit strip (45–60 cm long) to table with painter's tape.</td></tr>
+        <tr><td><b>Rubber bands</b> (#64 or #33 medium tension)</td><td class="num">20+ (spares)</td><td>Avoid overly stiff bands (block moves smoothly instead of sticking) or super-thin bands (snap too easily).</td></tr>
+        <tr><td><b>500 g or 1 kg masses</b> (or 2 heavy textbooks)</td><td class="num">8</td><td>Day 1 Test 1 (locked fault) + Day 2 Part B (100 g mass or marble for standard drops).</td></tr>
+        <tr><td><b>Metersticks + masking/painter's tape</b></td><td class="num">8 each</td><td>Tape sensor firmly to block (Day 1) and table/dish (Day 2); measure slip cm &amp; drop distances.</td></tr>
+        <tr><td><b>Day 2 Part C: Shallow plastic tubs + dry plastic lids/dishes</b></td><td class="num">8 tubs + 8 dishes</td><td>~3 cm water in tub; sensor taped inside dry floating wide deli lid/container. <i>Zero-water swap below!</i></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>Zero-water option for Day 2 Part C (if you prefer no water near the laptop cart):</b> Replace the water tub with a shallow tray holding a single layer of <b>loose glass marbles or plastic beads</b> with a dry cardboard/plastic sheet on top. A sideways shear jolt rolls the unbonded beads underneath so the top sheet barely accelerates sideways (S-like wave damped), while a downward or end-on push still transmits right through!</div>
+  </section>
+
+  <section class="block">
+    <h3>Prep checklist <small>check off as you go · saved on this device</small></h3>
+    <ul class="prep" id="prep">
+      <li><input type="checkbox" id="sl1"><label for="sl1"><span class="when">1 week out · critical IT check</span>Plug one <code>GDX-FOR</code> into a <b>student Windows cart laptop</b> (logged in as a student, not admin). Open Chrome/Edge → <code>graphicalanalysis.app</code> → <b>Sensor Data Collection</b> → <b>USB</b>. Confirm the WebHID device picker appears and connects. If school policy blocks WebHID, ask IT to install the free <b>Vernier Graphical Analysis</b> Windows app before lab day.</label></li>
+      <li><input type="checkbox" id="sl2"><label for="sl2"><span class="when">3 days out</span>Check USB ports on your cart laptops (USB-A vs. USB-C) and stage adapters if needed. Charge or test all 8 USB cables (USB powers the sensor directly, so dead internal batteries won't stop a wired lab!).</label></li>
+      <li><input type="checkbox" id="sl3"><label for="sl3"><span class="when">2 days out</span>Dry-run one Day 1 fault block: confirm your wood block + sandpaper grit + rubber band produces <b>4–6 crisp stick–slip jumps</b> over 30 cm instead of sliding smoothly. (If it slides smoothly, switch to a slightly stretchier rubber band or coarser sandpaper / add 200 g base weight.)</label></li>
+      <li><input type="checkbox" id="sl4"><label for="sl4"><span class="when">1 day out</span>Print the <a href="unit3-earthquake-sensor-lab-sheet.html">Student Lab Sheet</a> double-sided (Pages 1–2 for Day 1; Pages 3–4 for Day 2). Pre-tape sandpaper strips onto 8 lab benches if periods are tight.</label></li>
+      <li><input type="checkbox" id="sl5"><label for="sl5"><span class="when">Morning of Day 2</span>Stage shallow tubs (~3 cm water) at least 40 cm from laptop spots, with paper towels and dry floating dishes ready—or stage the dry marble-tray alternative.</label></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>Windows Cart &amp; <code>graphicalanalysis.app</code> Troubleshooting</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Problem</th><th>Fast Fix (10 seconds)</th></tr></thead>
+      <tbody>
+        <tr><td>Browser pop-up shows <b>no devices</b></td><td>Unplug and replug USB firmly; try another USB port. Ensure students are in <b>Chrome or Edge</b> (Firefox doesn't support WebHID). Make sure no other tab already claimed the sensor.</td></tr>
+        <tr><td><b>Force reads negative</b> when pulling</td><td>That's totally fine (Vernier defines pull as positive and push as negative, or reverse depending on channel setting). Students can click the Force meter → <b>Reverse</b>, or simply read absolute magnitude |F|.</td></tr>
+        <tr><td><b>Z-Acceleration reads ~9.8 m/s²</b> at rest</td><td>That's Earth's gravity (1 g)! Have students click the Z-axis live readout → <b>Zero</b> while flat and still, so all three axes sit cleanly at 0 m/s².</td></tr>
+        <tr><td>Block <b>slides smoothly</b> instead of sticking</td><td>Rubber band is too stiff or friction is too low. Loop a second rubber band in series (makes it stretchier!) or add 200–500 g on the block.</td></tr>
+        <tr><td>USB cable drags the block or floating dish</td><td>Tape a loose loop of the USB cable to a textbook or ring stand 25 cm behind the block/tub so the sensor pulls zero cable weight.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block">
+    <h3>Common misconceptions to listen for</h3>
+    <div class="mis">
+      <div><s>"Plates stop moving between earthquakes, then suddenly start moving."</s> <b>Evidence from Day 1:</b> The Driver's hand moved steadily the whole time—only the locked fault edge stopped, storing elastic energy in the rubber band.</div>
+      <div><s>"A long quiet period means a fault is calm and safe."</s> <b>Evidence from Day 1 Test 1:</b> Higher friction increased wait time (Δt), but stored <i>more</i> force before snapping—producing larger slips and bigger acceleration spikes.</div>
+      <div><s>"Earthquakes are weaker far away only because the wave slows down."</s> <b>Evidence from Day 2 Part B:</b> Energy spreads over a larger area and gets absorbed by rock (attenuation), so peak ground acceleration drops rapidly with distance.</div>
+      <div><s>"S waves disappear in the outer core because the core is empty or too dense."</s> <b>Evidence from Day 2 Part C:</b> Liquids lack rigid sideways bonds between molecules, so shear motion slips past without transferring, while compressional (P) pushes still pass through.</div>
+    </div>
+  </section>
+
+  <div class="pager">
+    <a href="index.html"><small>Back</small>← Teacher Hub</a>
+    <a class="next" href="#day-1"><small>Start Lab</small>Day 1 · Stick–Slip Faults →</a>
+  </div>
+</div>
+
+<!-- ===================== DAY 1 ===================== -->
+<div class="view" id="day-1" data-phase="explore" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 1 of 2 · Explore / Explain · 45 Minutes</div>
+    <h2>Slow Plates, Sudden Quakes: Stick–Slip Fault Lab</h2>
+    <p class="q">How does steady, slow plate motion produce sudden, violent earthquakes—and why are long quiet periods dangerous?</p>
+    <div class="tags">
+      <span class="tag">HS-ESS2-1</span>
+      <span class="tag">HS-ESS3-1</span>
+      <span class="tag">Channels: Force + X-Accel</span>
+      <span class="tag">50 Hz · 30 s</span>
+      <span class="tag">Pairs with Plate Boundaries Explain 2</span>
+    </div>
+  </header>
+
+  <section class="block">
+    <h3>45-minute schedule</h3>
+    <ol class="sched">
+      <li>
+        <div class="t">0–5 min<small>5 min</small></div>
+        <div>
+          <h4>Do Now &amp; Phenomenon Hook</h4>
+          <p>Project the Japan 2011 stat (Pacific Plate moves ~8 cm/yr, yet the seafloor jumped 40–50 m in ~3 minutes). Students write their 1-line prediction on Page 1 of the lab sheet.</p>
+          <p class="say">"If plates crawl at fingernail speed, how can an earthquake move a coastline across a football field in two minutes? Today we're going to record a tabletop fault live."</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">5–11 min<small>6 min</small></div>
+        <div>
+          <h4>Laptop Cart + USB Connect + Apparatus Check</h4>
+          <p>Distribute 1 Windows laptop + 1 <code>GDX-FOR</code> per group of 3–4. Walk the whole class together through: plug USB → <code>graphicalanalysis.app</code> → <b>USB</b> → turn on <b>Force</b> + <b>X-Accel</b> → <b>50 Hz / 30 s</b> → <b>Zero Force</b> with rubber band slack. Model tapping <b>Collect</b> and pulling slowly (~1–2 cm/s) with cable slack.</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">11–22 min<small>11 min</small></div>
+        <div>
+          <h4>Part A — Baseline Fault Data &amp; Graph Sketch</h4>
+          <p>Groups run 1–2 baseline pulls (keeping the best clean 4-slip run). Use the <b>Examine</b> cursor in Graphical Analysis to read Peak Force, Low Force, Δt, and Peak X-Accel for 4 slips, then sketch both stacked graphs on Page 1.</p>
+          <p class="say">"Look straight down from a vertical cliff on your Force graph to the Acceleration graph underneath—what happens at that exact tenth of a second?"</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">22–34 min<small>12 min</small></div>
+        <div>
+          <h4>Part B — Fault Variables (Locked Fault &amp; Faster Plate)</h4>
+          <p><b>Test 1 (6 min):</b> Add 500 g–1 kg mass on the block (or switch to coarser grit). Predict first, then collect 30 s. <b>Test 2 (6 min):</b> Remove extra mass, pull smoothly ~2× faster. Record averages on Page 2.</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">34–41 min<small>7 min</small></div>
+        <div>
+          <h4>Analysis &amp; Whole-Class Debrief</h4>
+          <p>Students complete the machine-to-Earth mapping table and Q1–Q3. Share out 2 groups' numbers on the board (Baseline vs. Locked vs. Faster) to lock in the two big takeaways: (1) locked faults wait longer and hit harder; (2) even in a controlled lab, slips aren't identical → probability, not exact prediction.</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">41–45 min<small>4 min</small></div>
+        <div>
+          <h4>Cleanup, USB Disconnect &amp; Exit Check</h4>
+          <p>Students answer the Day 1 check-out question, untape sensors gently, coil USB cables loosely, and return laptops to the cart. Bridge to Day 2: <i>"Tomorrow we turn this exact sensor into a seismometer to track where that shaking energy goes."</i></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h3>Conferring questions while circulating</h3>
+    <ul class="confer">
+      <li><b>"Your Driver's hand never stopped moving—so why did the Force line climb up like a ramp instead of staying flat?"</b><span>Listen for: friction holds the block stuck while the rubber band stretches and stores elastic energy.</span></li>
+      <li><b>"Point to the exact second the earthquake happened on BOTH graphs."</b><span>Check that students align the sudden vertical drop in Force with the sharp spike in X-Acceleration.</span></li>
+      <li><b>"Why didn't Event 1, 2, 3, and 4 have the exact same ΔF?"</b><span>Listen for: tiny bumps in sandpaper grit (asperities) and slight differences in how the block settles—just like real uneven rock faces along a fault.</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>Check for Understanding (CFU)</h3>
+    <div class="cfu">
+      <div class="when">Mid-debrief · ~37 min</div>
+      <h4>A subduction zone has been completely quiet for 350 years even though the ocean plate keeps moving at 7 cm/yr. Based on Day 1 Test 1, what is happening?</h4>
+      <ul class="opts">
+        <li>A. The plates stopped moving, so risk is low. <em>Misconception — GPS shows plates keep moving continuously.</em></li>
+        <li class="right">B. The fault is locked by high friction, storing elastic energy for a much larger eventual slip. <em>Correct — matches Test 1 (longer Δt, larger ΔF and Peak X-Accel).</em></li>
+        <li>C. Friction disappeared, so energy is leaking out harmlessly. <em>Would show tiny, smooth sliding with no buildup.</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>Answer key &amp; expected sensor data</h3>
+
+    <div class="svg-card">
+      <svg viewBox="0 0 720 215" role="img" aria-label="Sample expected Vernier Graphical Analysis output for Day 1 showing a sawtooth Force vs Time graph on top and synchronized X-Acceleration rupture spikes on the bottom.">
+        <!-- Top plot: Force -->
+        <rect x="54" y="14" width="644" height="84" fill="#FAFDFC" stroke="#94A3A9"/>
+        <text x="64" y="30" font-size="11.5" font-weight="700" fill="#AE4229">Force (N) — Sawtooth buildup &amp; sudden drops</text>
+        <text x="48" y="24" text-anchor="end" font-size="10" fill="#55646B">6 N</text>
+        <text x="48" y="56" text-anchor="end" font-size="10" fill="#55646B">3 N</text>
+        <text x="48" y="94" text-anchor="end" font-size="10" fill="#55646B">0 N</text>
+        <!-- Vertical dashed slip guides -->
+        <line x1="184" y1="14" x2="184" y2="192" stroke="#D5DDDB" stroke-dasharray="4,3"/>
+        <line x1="336" y1="14" x2="336" y2="192" stroke="#D5DDDB" stroke-dasharray="4,3"/>
+        <line x1="466" y1="14" x2="466" y2="192" stroke="#D5DDDB" stroke-dasharray="4,3"/>
+        <line x1="636" y1="14" x2="636" y2="192" stroke="#D5DDDB" stroke-dasharray="4,3"/>
+        <!-- Sawtooth Force line -->
+        <polyline points="54,92 184,38 189,70 336,28 342,68 466,44 471,72 636,22 642,66 694,44" fill="none" stroke="#AE4229" stroke-width="2.5"/>
+        <!-- Annotations -->
+        <text x="118" y="60" text-anchor="middle" font-size="10" fill="#4D5D65" font-weight="600">stick (energy storing)</text>
+        <circle cx="338" cy="48" r="14" fill="none" stroke="#1C6784" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="380" y="45" font-size="10" fill="#1C6784" font-weight="700">rupture (ΔF drop)</text>
+
+        <!-- Bottom plot: X-Accel -->
+        <rect x="54" y="108" width="644" height="84" fill="#FAFDFC" stroke="#94A3A9"/>
+        <line x1="54" y1="150" x2="698" y2="150" stroke="#CBD5D3"/>
+        <text x="64" y="123" font-size="11.5" font-weight="700" fill="#1C6784">X-Acceleration (m/s²) — Shaking spikes aligned with slips</text>
+        <text x="48" y="118" text-anchor="end" font-size="10" fill="#55646B">+10</text>
+        <text x="48" y="153" text-anchor="end" font-size="10" fill="#55646B">0</text>
+        <text x="48" y="189" text-anchor="end" font-size="10" fill="#55646B">−10</text>
+        <polyline points="54,150 180,150 184,122 188,172 192,143 197,152 204,150 332,150 336,114 341,180 346,141 352,153 358,150 462,150 466,128 470,168 475,146 481,150 632,150 636,112 642,184 648,138 654,154 662,150 694,150" fill="none" stroke="#1C6784" stroke-width="2.2"/>
+        <text x="626" y="208" text-anchor="end" font-size="10.5" fill="#55646B">Time (0–30 s) →  Note: real slips vary slightly in size &amp; spacing</text>
+      </svg>
+      <div class="svg-cap"><b>What good student graphs look like:</b> a clean ramp-and-drop sawtooth in Force (top) lined up vertically with sharp acceleration bursts during each slip and flat 0 m/s² during each "stick" interval (bottom).</div>
+    </div>
+
+    <details class="key" open><summary><span>Part A &amp; Part B · Typical Ranges<small>Numbers vary by block mass, grit, and rubber band stiffness</small></span></summary><div class="keybody">
+      <div class="scroll"><table>
+        <thead><tr><th>Condition</th><th>Avg Peak Force</th><th>Avg ΔF</th><th>Avg Wait Δt</th><th>Avg Slip</th><th>Peak X-Accel</th></tr></thead>
+        <tbody>
+          <tr><td><b>Baseline</b> (1 block, slow ~1.5 cm/s)</td><td class="num">2.5–4.5 N</td><td class="num">1.0–2.0 N</td><td class="num">4–6 s</td><td class="num">2–4 cm</td><td class="num">4–9 m/s²</td></tr>
+          <tr><td><b>Test 1: Locked (+500 g–1 kg)</b></td><td class="num">5.0–9.0 N (↑)</td><td class="num">2.5–4.5 N (↑)</td><td class="num">8–12 s (↑)</td><td class="num">5–9 cm (↑)</td><td class="num">10–18 m/s² (↑)</td></tr>
+          <tr><td><b>Test 2: Faster pull (~2× speed)</b></td><td class="num">~same as base</td><td class="num">~same as base</td><td class="num">2–3 s (↓ ~½)</td><td class="num">~same as base</td><td class="num">~same as base</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>Key pattern check:</b> Adding mass/friction increases <i>both</i> wait time (Δt) and earthquake size (ΔF, slip distance, peak shaking). Doubling plate speed cuts wait time roughly in half (more frequent quakes) without drastically changing individual slip size.</p>
+    </div></details>
+
+    <details class="key"><summary><span>Section 4 · Mapping Table &amp; Q1–Q3 Exemplar Key<small>Page 2</small></span></summary><div class="keybody">
+      <div class="qa"><div class="qq">Mapping Table</div><p class="aa"><b>Hand pulling steadily</b> = slow, continuous tectonic plate motion driven by mantle convection/slab pull · <b>Stretched rubber band</b> = elastic bending/deformation of crust storing strain energy near the locked fault · <b>Sandpaper + added weight</b> = rock friction &amp; confining pressure locking the fault interface · <b>Force drop (ΔF) + X-Accel spike</b> = sudden fault rupture releasing stored energy as seismic waves.</p></div>
+      <div class="qa"><div class="qq">Q1 · Why a 300-year quiet period isn't safe</div><p class="aa">In Test 1, increasing fault friction made the wait time (Δt) longer (e.g., from ~5 s to ~10 s), but the Peak Force and Force Drop (ΔF) roughly doubled (e.g., 1.5 N → 3.5 N), producing a bigger slip and stronger shaking spike. On a real subduction fault, a 300-year quiet gap means the plates are still moving and storing enormous elastic energy—so when friction finally breaks, the earthquake will be much larger.</p></div>
+      <div class="qa"><div class="qq">Q2 · Faster plate speed</div><p class="aa">Doubling pull speed cut the average wait time Δt roughly in half—earthquakes happened about twice as often because the rubber band reached the breaking force sooner. Pacific subduction margins / East Pacific Rise (~8–15 cm/yr) move much faster than the Mid-Atlantic Ridge (~2 cm/yr), contributing to more frequent large quakes around the Ring of Fire.</p></div>
+      <div class="qa"><div class="qq">Q3 · Real data vs. regular computer model</div><p class="aa">Real ΔF and Δt values varied from event to event (even though our hand pulled steadily) because microscopic roughness on the sandpaper catches slightly differently after each slip. Real faults have irregular rock geometry, changing water pressure, and neighboring faults—so scientists can calculate long-term probability/hazard risk, not exact earthquake dates.</p></div>
+    </div></details>
+  </section>
+
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards">
+      <div class="card"><div class="lbl">Option A · Quick Claim</div><p>What two changes happened to our graph when we increased friction (added weight) on the fault?</p><div class="ans"><b>Target:</b> Longer wait time between slips AND larger force drop / stronger shaking spike.</div></div>
+      <div class="card"><div class="lbl">Option B · Bridge to Day 2</div><p>When the block snapped forward, our accelerometer spiked. What happens to that shaking energy in the rock 100 km away from a real fault?</p><div class="ans"><b>Target:</b> It travels outward as seismic waves (P, S, surface) and gets weaker with distance.</div></div>
+    </div>
+  </section>
+
+  <div class="pager">
+    <a href="#overview"><small>Back</small>← Before you teach</a>
+    <a class="next" href="#day-2"><small>Next Period</small>Day 2 · Seismometer Lab →</a>
+  </div>
+</div>
+
+<!-- ===================== DAY 2 ===================== -->
+<div class="view" id="day-2" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 2 of 2 · Explore / Evaluate · 45 Minutes</div>
+    <h2>Listening to Earth's Interior: Classroom Seismometer Lab</h2>
+    <p class="q">How do 3-axis seismograms reveal shaking direction, distance, and Earth's liquid outer core?</p>
+    <div class="tags">
+      <span class="tag">HS-ESS2-3</span>
+      <span class="tag">HS-ESS3-1</span>
+      <span class="tag">Channels: X, Y, Z Accel</span>
+      <span class="tag">100 Hz · 10 s</span>
+      <span class="tag">Pairs with Earth's Interior Explore 1 &amp; Explain 1</span>
+    </div>
+  </header>
+
+  <section class="block">
+    <h3>45-minute schedule</h3>
+    <ol class="sched">
+      <li>
+        <div class="t">0–4 min<small>4 min</small></div>
+        <div>
+          <h4>Do Now &amp; Bridge from Day 1</h4>
+          <p>Show the Kola Superdeep Borehole comparison (12.3 km drilled vs. 6,371 km Earth radius). Ask: <i>"Yesterday our fault released energy as shaking. Today, if you can't open a sealed box—or dig into Earth—how can shaking tell you what's inside?"</i></p>
+        </div>
+      </li>
+      <li>
+        <div class="t">4–9 min<small>5 min</small></div>
+        <div>
+          <h4>Laptop Cart + 3-Axis Seismometer Setup</h4>
+          <p>Groups plug <code>GDX-FOR</code> into USB → <code>graphicalanalysis.app</code> → turn <b>OFF Force</b>, turn <b>ON X, Y, Z Acceleration</b> → <b>100 samples/s</b>, <b>10 s</b> → tape flat near one end of bench → <b>Zero</b> all three axes while bench is still (removes 9.8 m/s² gravity offset on Z).</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">9–17 min<small>8 min</small></div>
+        <div>
+          <h4>Part A — Directional Shaking (P-like vs. S-like)</h4>
+          <p>Groups run 3 controlled strikes (end-on X tap, side-edge Y tap, vertical 10 cm drop) while keeping elbows off the table. Compare peak |X|, |Y|, |Z| and answer the 3-axis quick check.</p>
+          <p class="say">"Notice your end-on push moved particles along the direction of travel—just like a P wave—while the side tap sheared the table sideways—like an S wave."</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">17–25 min<small>8 min</small></div>
+        <div>
+          <h4>Part B — Distance &amp; Attenuation</h4>
+          <p>Drop a 100 g mass (or marble) from an identical <b>15 cm height</b> at <b>20 cm, 60 cm, and 120 cm</b> (3 trials each). Average Peak |Z| and sketch the downward curve on Page 3.</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">25–35 min<small>10 min</small></div>
+        <div>
+          <h4>Part C — Solid vs. Liquid Core Test</h4>
+          <p><b>Safety check first:</b> laptops pushed ≥40 cm back! Tape sensor inside the <b>dry</b> plastic dish. Run the gentle sideways shear jolt (~2 cm) and compressional pulse on the solid board first, then with the dry dish floating on ~3 cm water (or on the dry marble-tray swap). Students record peaks and sketch the solid vs. liquid Y-axis seismograms on Page 4.</p>
+          <p class="say">"Watch the Y-axis graph when you jolt the water tub sideways—why didn't the water drag the floating dish sideways the way the solid table did?"</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">35–42 min<small>7 min</small></div>
+        <div>
+          <h4>Two-Day Synthesis (Q1–Q3)</h4>
+          <p>Students write Q1 (outer core S-wave shadow zone), Q2 (distance/depth and city damage), and Q3 (2-day CER checklist tying slow plates → locked faults → rupture → seismic waves → hazard risk). Cold-call 2 students to share their Part C evidence.</p>
+        </div>
+      </li>
+      <li>
+        <div class="t">42–45 min<small>3 min</small></div>
+        <div>
+          <h4>Dry Dishes, Pack Cart &amp; Collect Sheets</h4>
+          <p>Untape dry sensors first (before touching water tubs!), dry dishes, return laptops and coiled USB cables, collect lab sheets.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h3>Conferring questions while circulating</h3>
+    <ul class="confer">
+      <li><b>"Why did we have to zero the Z-axis before collecting?"</b><span>Listen for: gravity pulls downward continuously (~9.8 m/s²), so zeroing lets us read only the <i>change</i> from seismic shaking.</span></li>
+      <li><b>"In Part B, you dropped the exact same mass from the exact same height—why did the sensor at 120 cm feel a much smaller spike?"</b><span>Listen for: wave energy spreads out in all directions and some is absorbed as heat/friction in the table (attenuation).</span></li>
+      <li><b>"In Part C, why did the compressional pulse still reach the floating sensor even though the sideways shear jolt barely did?"</b><span>Listen for: water molecules can still bump/push their neighbors (compression = P wave), but without rigid bonds they slide past each other sideways (no shear = S wave stops).</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>Check for Understanding (CFU)</h3>
+    <div class="cfu">
+      <div class="when">After Part C · ~36 min</div>
+      <h4>Seismic stations on the opposite side of Earth from an earthquake (beyond 104°) record P waves, but NO direct S waves. Which lab observation best models why?</h4>
+      <ul class="opts">
+        <li>A. In Part B, shaking got weaker at 120 cm, so S waves just ran out of distance. <em>If it were only distance, P waves wouldn't bend and S waves wouldn't cut off sharply at 104°.</em></li>
+        <li class="right">B. In Part C, the liquid layer transmitted compressional pulses but failed to transmit sideways shear jolts. <em>Correct — unbonded liquid metal in the outer core blocks S waves while letting P waves pass (bent/slowed).</em></li>
+        <li>C. In Part A, the Z-axis spiked biggest during a vertical drop. <em>Shows axis orientation, not solid-vs-liquid wave transmission.</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>Answer key &amp; expected sensor data</h3>
+
+    <div class="svg-card">
+      <svg viewBox="0 0 720 180" role="img" aria-label="Sample expected Day 2 Part C Y-axis shear seismograms comparing a large high-amplitude spike on the solid layer versus a strongly damped tiny wiggle on the liquid layer.">
+        <!-- Left panel: Solid -->
+        <rect x="38" y="16" width="314" height="132" fill="#FAFDFC" stroke="#94A3A9"/>
+        <text x="48" y="33" font-size="11.5" font-weight="700" fill="#AE4229">Solid Layer · Shear Jolt (Y-axis)</text>
+        <line x1="38" y1="84" x2="352" y2="84" stroke="#CBD5D3"/>
+        <polyline points="38,84 118,84 124,34 131,134 138,48 145,118 152,66 159,98 167,78 175,86 188,84 350,84" fill="none" stroke="#AE4229" stroke-width="2.4"/>
+        <text x="195" y="138" text-anchor="middle" font-size="10" fill="#4D5D65">Strong shear coupling: Peak |Y| ≈ 6–14 m/s²</text>
+
+        <!-- Right panel: Liquid -->
+        <rect x="374" y="16" width="314" height="132" fill="#FAFDFC" stroke="#94A3A9"/>
+        <text x="384" y="33" font-size="11.5" font-weight="700" fill="#1C6784">Liquid Layer · Same Shear Jolt (Y-axis)</text>
+        <line x1="374" y1="84" x2="688" y2="84" stroke="#CBD5D3"/>
+        <polyline points="374,84 454,84 462,76 472,91 484,79 496,88 510,82 524,86 540,84 686,84" fill="none" stroke="#1C6784" stroke-width="2.4"/>
+        <text x="531" y="138" text-anchor="middle" font-size="10" fill="#4D5D65">Water slips underneath: Peak |Y| ≈ 0.5–2 m/s²</text>
+
+        <text x="360" y="170" text-anchor="middle" font-size="10.5" fill="#55646B">Same horizontal jolt (~2 cm) · Solid transmits shear strongly; liquid damps it by ~75–90%</text>
+      </svg>
+      <div class="svg-cap"><b>What good Day 2 Part C graphs look like:</b> a tall, sharp Y-axis shear burst on the solid board vs. a dramatically smaller, slower ripple when floating on water (or resting on loose marbles).</div>
+    </div>
+
+    <details class="key" open><summary><span>Parts A, B &amp; C · Typical Sensor Values<small>Pages 3–4</small></span></summary><div class="keybody">
+      <div class="qa"><div class="qq">Part A · Dominant Axis</div><p class="aa"><b>1. End-on tap:</b> <b>X-axis</b> spikes largest (compressional push–pull along wave travel direction, like a P wave). <b>2. Side-edge tap:</b> <b>Y-axis</b> spikes largest (side-to-side shear across travel direction, like an S wave). <b>3. Vertical drop:</b> <b>Z-axis</b> spikes largest. <b>Why 3 axes?</b> Ground shaking arrives from different directions and wave types (push–pull, side-to-side, up–down); a single axis would miss motion perpendicular to it.</p></div>
+      <div class="qa"><div class="qq">Part B · Attenuation Curve</div><p class="aa">Expect clear drop-off with distance (e.g., 20 cm ≈ <b>8–15 m/s²</b> → 60 cm ≈ <b>3–7 m/s²</b> → 120 cm ≈ <b>1–3 m/s²</b>, depending on table stiffness and leg supports). Graph slopes downward from left to right (often steeper near the source).</p></div>
+      <div class="qa"><div class="qq">Part C · Solid vs. Liquid Core</div><p class="aa"><b>Solid:</b> Large Peak |Y| on shear jolt (e.g., 6–14 m/s²) AND strong Peak |X|/|Z| on compressional pulse. <b>Liquid:</b> Peak |Y| drops drastically (often 75–90% lower, e.g., 0.5–2 m/s²) because unbonded water slips past the floating dish, while compressional taps/drops still send a clear pressure/wave pulse through the water to shake the sensor.</p></div>
+    </div></details>
+
+    <details class="key"><summary><span>Section 5 · Two-Day Synthesis Exemplar Key (Q1–Q3)<small>Page 4 · CER rubric check</small></span></summary><div class="keybody">
+      <div class="qa"><div class="qq">Q1 · Outer Core Evidence</div><p class="aa">In Part C, sideways shear acceleration dropped from [e.g., 9.2 m/s²] on the solid layer to [e.g., 1.1 m/s²] on the liquid layer, while compressional pulses still traveled through the water. Solids have rigid molecular bonds that pull neighboring particles sideways (transmitting S waves), whereas liquid molecules slide past each other without shear bonds. Because real S waves stop at 104° (~2,900 km depth) while P waves still cross to the far side, Earth's outer core must be liquid.</p></div>
+      <div class="qa"><div class="qq">Q2 · Distance, Depth &amp; Hazard Risk</div><p class="aa">Peak shaking fell from [e.g., 12 m/s²] at 20 cm to [e.g., 2.1 m/s²] at 120 cm because wave energy spreads out and is absorbed over distance. Therefore, a shallow earthquake directly beneath a city delivers much stronger ground acceleration—and heavier building damage—than a deeper or distant quake of the same magnitude.</p></div>
+      <div class="qa"><div class="qq">Q3 · Two-Day CER Exemplar (Subduction Risk)</div><p class="aa">At a convergent subduction zone like Japan or Indonesia, <b>steady plate motion</b> pushes a dense ocean plate beneath another plate. High <b>friction</b> keeps the <b>locked fault</b> stuck for decades or centuries, building huge amounts of <b>stored elastic energy</b> (like our weighted rubber band in Day 1). When friction finally breaks, a <b>sudden slip (rupture)</b> snaps the seafloor upward (triggering tsunamis) and radiates massive <b>P waves and S waves</b> outward. Because populated coastal cities sit at a short <b>distance</b> and <b>shallow depth</b> above the rupture, ground acceleration is extreme, creating the highest earthquake and tsunami risk on Earth.</p></div>
+      <div class="note"><b>Quick 4-point rubric for Q3:</b> 4 = uses all 6 checklist concepts accurately + cites Day 1 and Day 2 lab evidence · 3 = accurate mechanism using ≥4 concepts + at least 1 lab citation · 2 = partial link between plates and waves · 1 = restates hazard without mechanism.</div>
+    </div></details>
+  </section>
+
+  <section class="block">
+    <h3>Homework · optional drawn reflection</h3>
+    <div class="hw">
+      <h4>One-Page Comic: From Locked Fault to Far-Side Seismogram</h4>
+      <p>Draw a 4-panel sequence showing the life of one earthquake from our 2-day lab:</p>
+      <ul class="checks">
+        <li><b>Panel 1 (Day 1):</b> Steady plate motion bending rock at a locked fault (label <i>elastic energy</i>).</li>
+        <li><b>Panel 2 (Day 1):</b> Sudden rupture with mini sawtooth Force drop + Acceleration spike.</li>
+        <li><b>Panel 3 (Day 2):</b> Waves spreading outward — shaking strong near the epicenter, weaker farther away.</li>
+        <li><b>Panel 4 (Day 2):</b> Waves hitting Earth's liquid outer core — P waves bend through, S waves stop (104° shadow zone).</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="pager">
+    <a href="#day-1"><small>Back</small>← Day 1 · Stick–Slip Faults</a>
+    <a class="next" href="#overview"><small>Done</small>Back to Overview ↺</a>
+  </div>
+</div>
+
+<footer>
+  <a href="index.html">← Back to Teacher Hub</a> · <a href="unit3-earthquake-sensor-lab-sheet.html">🖨 Printable Student Lab Sheet</a><br>
+  Unit 3 Hands-On Sensor Lab · Designed for Windows laptop carts with Vernier Go Direct Force &amp; Acceleration (<code>GDX-FOR</code>) via USB on <code>graphicalanalysis.app</code> · Paced for 45-minute NYC high school periods.
+</footer>
+</main>
+
+<script>
+(function(){
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip[href^="#"]'));
+  var ids = views.map(function(v){return v.id});
+  function show(){
+    var id = (location.hash || '').slice(1), ftTarget = null;
+    if (ids.indexOf(id) === -1) {
+      var ftEl = id && document.getElementById(id);
+      var ftHost = ftEl && ftEl.closest ? ftEl.closest('.view') : null;
+      if (ftHost) { ftTarget = ftEl; id = ftHost.id; } else id = 'overview';
+    }
+    views.forEach(function(v){ v.hidden = v.id !== id; });
+    chips.forEach(function(c){
+      if (c.getAttribute('href') === '#' + id) {
+        c.setAttribute('aria-current','page');
+        var r = c.parentNode;
+        r.scrollLeft = c.offsetLeft - (r.clientWidth - c.offsetWidth)/2;
+      } else c.removeAttribute('aria-current');
+    });
+    if (ftTarget) ftTarget.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  var boxes = document.querySelectorAll('#prep input[type=checkbox]');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('u3-sensorlab-prep') || '{}'); } catch(e) {}
+  Array.prototype.forEach.call(boxes, function(b){
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener('change', function(){
+      saved[b.id] = b.checked;
+      try { localStorage.setItem('u3-sensorlab-prep', JSON.stringify(saved)); } catch(e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
