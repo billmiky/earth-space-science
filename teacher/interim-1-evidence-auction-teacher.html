@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Interim Assessment 1 · Evidence Auction (Teacher Guide, Key &amp; Paddles)</title>
-<meta name="description" content="Complete 45-minute teacher run-of-show, auctioneer reveal script, answer key, clipboard tracker, and printable Team 1–8 bid paddles for the Interim Assessment 1 Evidence Auction.">
+<meta name="description" content="Complete 45-minute teacher run-of-show, dedicated clipboard tracker, large-print auctioneer reveal script and answer key, scoreboard template, and printable Team 1–8 bid paddles for the Interim Assessment 1 Evidence Auction.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315212A'/%3E%3Crect x='14' y='16' width='36' height='24' rx='4' fill='none' stroke='%23E0AD52' stroke-width='3.5'/%3E%3Cline x1='32' y1='40' x2='32' y2='54' stroke='%23E0AD52' stroke-width='4' stroke-linecap='round'/%3E%3Ctext x='32' y='33' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='15' fill='%236FCB94'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 13.5px/1.38 var(--f-body);
+  font: 15.5px/1.46 var(--f-body);
 }
 
 /* ---------- Screen Toolbar ---------- */
@@ -57,7 +57,7 @@ body {
   padding: 10px 16px;
 }
 .toolbar-inner {
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -76,13 +76,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 38px;
+  padding: 0 13px;
   border-radius: 8px;
   border: 1.5px solid var(--u1);
   background: var(--u1);
   color: #FFFFFF;
-  font: 600 13px/1 var(--f-body);
+  font: 600 13.5px/1 var(--f-body);
   text-decoration: none;
   cursor: pointer;
 }
@@ -96,7 +96,7 @@ body {
 
 /* ---------- Page Container ---------- */
 main {
-  max-width: 860px;
+  max-width: 880px;
   margin: 18px auto 48px;
   padding: 0 14px;
 }
@@ -104,7 +104,7 @@ main {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 24px 26px 20px;
+  padding: 26px 28px 22px;
   margin-bottom: 18px;
   box-shadow: 0 3px 14px rgba(21, 33, 42, 0.06);
 }
@@ -116,12 +116,12 @@ main {
   gap: 12px;
   flex-wrap: wrap;
   border-bottom: 2.5px solid var(--ink);
-  padding-bottom: 7px;
-  margin-bottom: 9px;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
 }
 .kicker {
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -130,7 +130,7 @@ main {
 }
 h1 {
   font-family: var(--f-display);
-  font-size: 21px;
+  font-size: 25px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -138,11 +138,11 @@ h1 {
 }
 h2 {
   font-family: var(--f-display);
-  font-size: 13.8px;
+  font-size: 16px;
   font-weight: 700;
-  margin: 10px 0 4px;
-  padding-bottom: 2px;
-  border-bottom: 1.4px solid var(--line-dark);
+  margin: 13px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1.6px solid var(--line-dark);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -150,13 +150,13 @@ h2 {
 }
 h2 span {
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--muted);
 }
 .page-tag {
   font-family: var(--f-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
@@ -164,130 +164,168 @@ h2 span {
 
 .two-col {
   display: grid;
-  grid-template-columns: 1.18fr 1fr;
-  gap: 10px;
-  align-items: start;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 10px;
 }
-.two-col.even { grid-template-columns: 1fr 1fr; }
 
 .box {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 7px 9px;
+  border: 1.2px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 12px;
   background: #FFFFFF;
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 }
 .box.tint { background: var(--tint); }
-.box.gold { background: var(--gold-bg); border-color: #DFC48C; border-left: 3.5px solid var(--gold); }
+.box.gold { background: var(--gold-bg); border-color: #DFC48C; border-left: 4px solid var(--gold); }
 .box-title {
   font-family: var(--f-display);
-  font-size: 11.8px;
+  font-size: 13.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  margin: 0 0 3px;
+  margin: 0 0 5px;
   color: var(--ink);
 }
 .box.gold .box-title { color: var(--gold); }
-ul { margin: 2px 0 2px; padding-left: 16px; }
-li { margin-bottom: 2.5px; font-size: 12.2px; line-height: 1.32; }
+ul { margin: 3px 0 2px; padding-left: 18px; }
+li { margin-bottom: 4px; font-size: 14px; line-height: 1.38; }
 
 /* ---------- Tables ---------- */
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11.5px;
+  font-size: 13.8px;
 }
 th, td {
   border: 1px solid var(--line);
-  padding: 3.5px 5px;
+  padding: 5.5px 7px;
   text-align: left;
   vertical-align: top;
 }
 th {
   background: var(--tint);
   font-weight: 700;
-  font-size: 10.6px;
+  font-size: 12.6px;
 }
 .c { text-align: center; }
-.mono { font-family: var(--f-mono); font-size: 10.6px; }
+.mono { font-family: var(--f-mono); font-size: 12.2px; }
+
+/* Dedicated Clipboard Table */
+.clipboard-tbl th, .clipboard-tbl td {
+  padding: 8px 7px;
+  font-size: 13.8px;
+  line-height: 1.34;
+  vertical-align: middle;
+}
+.clipboard-tbl th { font-size: 12.6px; }
+.clipboard-tbl .lot-cell {
+  font-family: var(--f-mono);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+}
 
 .pill {
   display: inline-block;
   font-family: var(--f-mono);
-  font-size: 9.8px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  padding: 1.5px 6px;
+  padding: 2.5px 7px;
   border-radius: 4px;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.pill.auth { background: var(--auth-bg); color: var(--auth); border: 1px solid var(--auth-line); }
-.pill.forg { background: var(--forg-bg); color: var(--forg); border: 1px solid var(--forg-line); }
+.pill.auth { background: var(--auth-bg); color: var(--auth); border: 1.2px solid var(--auth-line); }
+.pill.forg { background: var(--forg-bg); color: var(--forg); border: 1.2px solid var(--forg-line); }
 
-/* ---------- Detailed Key Cards ---------- */
+.winner-strip {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 10px;
+  background: var(--tint);
+  border: 1.5px solid var(--line-dark);
+  border-radius: 7px;
+  padding: 9px 12px;
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.winner-strip span {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* ---------- Detailed Key Cards (4 per page, large print) ---------- */
 .key-card {
-  border: 1.3px solid var(--line-dark);
-  border-radius: 6px;
-  margin-bottom: 8px;
+  border: 1.5px solid var(--line-dark);
+  border-radius: 8px;
+  margin-bottom: 13px;
   break-inside: avoid;
   overflow: hidden;
 }
-.key-card.auth { border-left: 4.5px solid var(--auth); }
-.key-card.forg { border-left: 4.5px solid var(--forg); }
+.key-card:last-of-type { margin-bottom: 10px; }
+.key-card.auth { border-left: 5px solid var(--auth); }
+.key-card.forg { border-left: 5px solid var(--forg); }
 .key-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 4px 8px;
+  padding: 6.5px 11px;
   background: var(--tint);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.2px solid var(--line);
   flex-wrap: wrap;
 }
 .key-card.auth .key-head { background: var(--auth-bg); }
 .key-card.forg .key-head { background: var(--forg-bg); }
 .key-title {
   font-family: var(--f-display);
-  font-size: 13px;
+  font-size: 15.8px;
   font-weight: 700;
   margin: 0;
 }
 .key-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 .key-body {
-  padding: 5.5px 8px;
-  font-size: 12.1px;
-  line-height: 1.34;
+  padding: 9px 11px 10px;
+  font-size: 14.4px;
+  line-height: 1.44;
 }
-.key-body p { margin: 0 0 3.5px; }
+.key-body p { margin: 0 0 6px; }
 .key-body p:last-child { margin-bottom: 0; }
 .reveal-line {
   background: #FAFBFB;
-  border: 1px dashed var(--line-dark);
-  border-radius: 4px;
-  padding: 3.5px 6px;
-  margin-bottom: 4px;
-  font-size: 11.9px;
+  border: 1.2px dashed var(--line-dark);
+  border-radius: 5px;
+  padding: 6px 9px;
+  margin-bottom: 7px;
+  font-size: 14.4px;
+  line-height: 1.38;
 }
 .reveal-line b { color: var(--u1); }
 
 /* ---------- Whiteboard Template ---------- */
 .board-tbl th, .board-tbl td {
   text-align: center;
-  padding: 4px 5px;
-  font-size: 11px;
+  padding: 5.5px 6px;
+  font-size: 13px;
 }
 .board-tbl td:first-child { text-align: left; font-weight: 700; }
 
 /* ---------- Printable Bid Paddles (4 per page) ---------- */
 .paddle-intro {
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   color: var(--muted);
   text-align: center;
   margin-bottom: 8px;
@@ -308,7 +346,6 @@ th {
   justify-content: space-between;
   min-height: 4.35in;
   background: #FFFFFF;
-  position: relative;
 }
 .paddle-inner {
   border: 3.5px solid var(--ink);
@@ -322,7 +359,7 @@ th {
 }
 .paddle-kicker {
   font-family: var(--f-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -330,7 +367,7 @@ th {
 }
 .paddle-num {
   font-family: var(--f-display);
-  font-size: 86px;
+  font-size: 88px;
   font-weight: 800;
   line-height: 0.95;
   color: var(--ink);
@@ -339,14 +376,14 @@ th {
 }
 .paddle-team-label {
   font-family: var(--f-display);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #FFFFFF;
   background: var(--ink);
   border-radius: 6px;
-  padding: 4px 12px;
+  padding: 5px 14px;
   display: inline-block;
   margin: 0 auto 10px;
 }
@@ -354,7 +391,7 @@ th {
 .paddle.u2-accent .paddle-team-label { background: var(--u2); }
 .paddle.u1-accent .paddle-team-label { background: var(--u1); }
 .paddle-name {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   border-bottom: 1.5px solid var(--ink);
   padding-top: 14px;
@@ -363,18 +400,18 @@ th {
 }
 .paddle-rules {
   font-family: var(--f-mono);
-  font-size: 9px;
+  font-size: 9.5px;
   color: var(--ink);
   background: var(--tint);
   border-top: 1px solid var(--line);
   border-radius: 4px;
-  padding: 5px 6px;
-  line-height: 1.35;
+  padding: 5.5px 6px;
+  line-height: 1.38;
 }
 .paddle-grip {
   text-align: center;
   font-family: var(--f-mono);
-  font-size: 8.5px;
+  font-size: 9px;
   color: var(--muted);
   margin-top: 6px;
   letter-spacing: 0.06em;
@@ -382,26 +419,28 @@ th {
 }
 
 .page-footer {
-  margin-top: 7px;
-  padding-top: 4px;
+  margin-top: 9px;
+  padding-top: 5px;
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   font-family: var(--f-mono);
-  font-size: 9.5px;
+  font-size: 10px;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 @media (max-width: 680px) {
   .page { padding: 16px 14px; }
-  .two-col, .two-col.even, .paddle-grid { grid-template-columns: 1fr; }
+  .two-col, .paddle-grid, .winner-strip { grid-template-columns: 1fr; }
   .paddle { min-height: 290px; }
 }
 
-/* ==================== PRINT STYLES ==================== */
+/* ==================== PRINT STYLES (7 CRISP LETTER PAGES) ==================== */
 @page {
   size: letter portrait;
-  margin: 0.34in 0.4in;
+  margin: 0.3in 0.36in;
 }
 @media print {
   .noprint { display: none !important; }
@@ -414,8 +453,8 @@ th {
   body {
     background: #FFFFFF;
     color: #000000;
-    font-size: 9.8pt;
-    line-height: 1.28;
+    font-size: 10.6pt;
+    line-height: 1.34;
   }
   main { max-width: none; margin: 0; padding: 0; }
   .page {
@@ -429,30 +468,42 @@ th {
     break-before: page;
     page-break-before: always;
   }
-  .pill, .key-head, .box.tint, .box.gold, th, .paddle-team-label, .paddle-rules, .reveal-line {
+  .pill, .key-head, .box.tint, .box.gold, th, .paddle-team-label, .paddle-rules, .reveal-line, .winner-strip {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  h1 { font-size: 15.5pt; }
-  .doc-head { padding-bottom: 5px; margin-bottom: 6px; }
-  h2 { font-size: 10.5pt; margin: 6px 0 3px; }
-  li { font-size: 8.4pt; line-height: 1.21; margin-bottom: 1.6px; }
-  .box { padding: 5px 7px; margin-bottom: 5px; }
-  .key-body, .key-body p { font-size: 8.9pt; line-height: 1.25; }
-  .reveal-line { font-size: 8.8pt; padding: 3px 5px; }
-  table { font-size: 8.1pt; line-height: 1.21; }
-  th, td { padding: 2px 4px; }
-  .pill { font-size: 7.4pt; padding: 1px 4.5px; }
-  .key-card { margin-bottom: 6px; }
-  .key-head { padding: 3px 7px; flex-wrap: nowrap; }
-  .key-title { font-size: 9.8pt; white-space: nowrap; }
-  .key-meta { white-space: nowrap; }
-  .key-meta .mono { font-size: 7.6pt; }
-  .key-body { padding: 4.5px 7px; }
+  .kicker { font-size: 8.6pt; }
+  h1 { font-size: 18pt; }
+  h2 { font-size: 11.8pt; margin: 8px 0 4px; }
+  h2 span { font-size: 8.6pt; }
+  .page-tag { font-size: 9pt; }
+  .doc-head { padding-bottom: 5px; margin-bottom: 8px; }
+  .two-col { margin-top: 8px; gap: 10px; }
+  .box { padding: 7px 9px; margin-bottom: 7px; }
+  .box-title { font-size: 10.2pt; margin-bottom: 3px; }
+  li { font-size: 9.8pt; line-height: 1.3; margin-bottom: 2.8px; }
+  table { font-size: 9.9pt; line-height: 1.29; }
+  th, td { padding: 3.8px 5.5px; }
+  th { font-size: 9.3pt; }
+  .mono { font-size: 9.1pt; }
+  .clipboard-tbl th { font-size: 9.8pt; padding: 5px 6px; }
+  .clipboard-tbl td { font-size: 10.6pt; padding: 7.5px 6px; line-height: 1.3; }
+  .clipboard-tbl .lot-cell { font-size: 12pt; }
+  .pill { font-size: 8.4pt; padding: 1.8px 5.5px; }
+  .winner-strip { padding: 8px 10px; margin-top: 9px; font-size: 10.4pt; }
+  .winner-strip span { font-size: 8.4pt; }
+  .key-card { margin-bottom: 8.5px; }
+  .key-head { padding: 4.5px 9px; }
+  .key-title { font-size: 11.6pt; }
+  .key-meta .mono { font-size: 8.4pt; }
+  .key-body { padding: 6.5px 9px; font-size: 10.4pt; line-height: 1.34; }
+  .key-body p { margin: 0 0 4px; }
+  .reveal-line { font-size: 10.5pt; padding: 4.5px 7px; margin-bottom: 5px; line-height: 1.3; }
+  .board-tbl th, .board-tbl td { padding: 3.5px 5px; font-size: 9.6pt; }
   .paddle-grid { gap: 12px; }
-  .paddle { min-height: 4.5in; padding: 8px; }
-  .paddle-num { font-size: 78pt; }
-  .page-footer { margin-top: 5px; font-size: 8pt; white-space: nowrap; }
+  .paddle { min-height: 4.55in; padding: 8px; }
+  .paddle-num { font-size: 80pt; }
+  .page-footer { margin-top: 6px; font-size: 8.5pt; white-space: nowrap; }
 }
 </style>
 </head>
@@ -461,9 +512,9 @@ th {
 <div class="toolbar noprint">
   <div class="toolbar-inner">
     <div class="toolbar-group">
-      <button type="button" class="btn" onclick="printSection('all')">Print Full Kit (5 pp)</button>
-      <button type="button" class="btn secondary" onclick="printSection('key')">Print Guide &amp; Key Only (pp. 1–3)</button>
-      <button type="button" class="btn secondary" onclick="printSection('paddles')">Print Bid Paddles Only (pp. 4–5)</button>
+      <button type="button" class="btn" onclick="printSection('all')">Print Full Kit (7 pp)</button>
+      <button type="button" class="btn secondary" onclick="printSection('key')">Print Guide &amp; Key Only (pp. 1–5)</button>
+      <button type="button" class="btn secondary" onclick="printSection('paddles')">Print Bid Paddles Only (pp. 6–7)</button>
     </div>
     <div class="toolbar-group">
       <a class="btn secondary" href="interim-1-evidence-auction-student.html">Student Catalog (4 pp) →</a>
@@ -475,116 +526,165 @@ th {
 <main>
 
 <!-- ======================================================================== -->
-<!-- PAGE 1: 45-MIN RUN-OF-SHOW, AUCTIONEER PLAYBOOK & CLIPBOARD CHEAT SHEET  -->
+<!-- PAGE 1: 45-MIN RUN-OF-SHOW, PLAYBOOK & WHITEBOARD SCOREBOARD             -->
 <!-- ======================================================================== -->
 <section class="page key-page">
   <header class="doc-head">
     <div>
       <p class="kicker">Teacher Copy · Do Not Distribute to Students · 45-Minute Period</p>
-      <h1>Evidence Auction: Run-of-Show &amp; Master Sheet</h1>
+      <h1>Evidence Auction: 45-Minute Run-of-Show</h1>
     </div>
-    <span class="page-tag">TEACHER PAGE 1 OF 5</span>
+    <span class="page-tag">TEACHER PAGE 1 OF 7</span>
   </header>
 
+  <h2 style="margin-top:0">Minute-by-Minute Period Schedule <span>Strictly paced to 0–45 minutes</span></h2>
+  <table>
+    <thead>
+      <tr><th style="width:15%">Time</th><th style="width:21%">Phase</th><th>Teacher Moves &amp; Pacing Cues</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono"><b>0:00–0:04</b><br>(4 min)</td>
+        <td><b>Hook &amp; Rules</b></td>
+        <td>Form 6–8 teams (3–4 students). Distribute Student Catalog (2 sheets double-sided), 1 Bid Paddle per team, and <b>2024 ESSRT</b>. State the 3 rules: <b>$500 bankroll</b>, <b>$20 bid steps</b>, <b>Authentic = 100 pts / Forgery = 0 pts (cash wasted)</b>, leftover cash breaks ties.</td>
+      </tr>
+      <tr>
+        <td class="mono"><b>0:04–0:15</b><br>(11 min)</td>
+        <td><b>Team ESSRT Inspection</b></td>
+        <td>Teams audit Lots 1–12 secretly and pencil in <b>A/F</b> and <b>Max Bid</b> on Page 1. Circulate and listen for misconceptions (especially Lot 2 reversed H-R axis &amp; Lot 3 Spica lifespan)—<b>do not reveal verdicts!</b> Give a 2-minute warning at 0:13.</td>
+      </tr>
+      <tr>
+        <td class="mono"><b>0:15–0:35</b><br>(20 min)</td>
+        <td><b>Live Auction</b><br>(~90 sec/lot)</td>
+        <td>Hold <b>Teacher Page 2</b> on a clipboard. Auction Lots 1–12 in order, opening at $20 and jumping by $20 (or $40 when hot). If zero bids in 5 sec → call <b>"UNSOLD!"</b> and move on. Log buyer &amp; price on the board and clipboard. <b>Keep all verdicts secret until after Lot 12!</b></td>
+      </tr>
+      <tr>
+        <td class="mono"><b>0:35–0:41</b><br>(6 min)</td>
+        <td><b>Dramatic Reveal</b></td>
+        <td>Reveal Lots 1–12 using the punchlines on pp. 3–5. Pause 25–30 sec on each of the <b>5 Forgeries</b> so students name the exact trap. Tally Authentic lots × 100 pts; break ties with cash left. Crown the winning team!</td>
+      </tr>
+      <tr>
+        <td class="mono"><b>0:41–0:45</b><br>(4 min)</td>
+        <td><b>Forgery Forensics</b></td>
+        <td>Students complete the Page 4 Exit Check (fix 1 forgery + pick priority 2024 ESSRT section) before the bell.</td>
+      </tr>
+    </tbody>
+  </table>
+
   <div class="two-col">
-    <div>
-      <h2 style="margin-top:0">45-Minute Period Pacing <span>Strictly 0–45 min</span></h2>
-      <table>
-        <thead>
-          <tr><th style="width:20%">Time</th><th style="width:28%">Phase</th><th>Teacher Moves</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="mono"><b>0:00–0:04</b><br>(4 min)</td>
-            <td><b>Hook &amp; Rules</b></td>
-            <td>Form 6–8 teams (3–4 students). Distribute Student Catalog (2 sheets double-sided), 1 Bid Paddle/team, and <b>2024 ESSRT</b>. State the 3 rules: $500 bankroll, $20 bid steps, Authentic = 100 pts / Forgery = 0 pts (cash wasted), cash left breaks ties.</td>
-          </tr>
-          <tr>
-            <td class="mono"><b>0:04–0:15</b><br>(11 min)</td>
-            <td><b>ESSRT Inspection</b></td>
-            <td>Teams audit Lots 1–12 secretly and pencil in <b>A/F</b> and <b>Max Bid</b> on Page 1. Circulate and listen for misconceptions (especially Lot 2 reversed axis &amp; Lot 3 Spica lifespan)—<b>do not reveal verdicts!</b> Give a 2-min warning at 0:13.</td>
-          </tr>
-          <tr>
-            <td class="mono"><b>0:15–0:35</b><br>(20 min)</td>
-            <td><b>Live Auction</b><br>(~90 sec/lot)</td>
-            <td>Auction Lots 1–12 in order. Open at $20; jump by $20 (or $40 when hot). If no bids in 5 sec → call <b>"UNSOLD!"</b> and move on. Log buyer &amp; price on the board and below. <b>Keep all verdicts secret until after Lot 12!</b></td>
-          </tr>
-          <tr>
-            <td class="mono"><b>0:35–0:41</b><br>(6 min)</td>
-            <td><b>Dramatic Reveal</b></td>
-            <td>Reveal Lots 1–12 using the punchlines on pp. 2–3. Pause 25–30 sec on each of the <b>5 Forgeries</b> so students see the exact trap. Tally Authentic lots × 100 pts; break ties with cash left. Crown winning team!</td>
-          </tr>
-          <tr>
-            <td class="mono"><b>0:41–0:45</b><br>(4 min)</td>
-            <td><b>Forgery Forensics</b></td>
-            <td>Students complete the Page 4 Exit Check (fix 1 forgery + pick priority 2024 ESSRT section) before the bell.</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="box gold" style="margin-bottom:0">
+      <div class="box-title">Auctioneer Pro Tips (Smooth Classroom Flow)</div>
+      <ul>
+        <li><b>Keep bidding snappy:</b> Start every lot at $20. Call <i>"Going once, going twice, SOLD to Team ___ for $___!"</i> cleanly—aim for 60–90 sec/lot.</li>
+        <li><b>Encourage bluffing:</b> Tell teams before Lot 1: <i>"If you know a lot is fake, stay quiet—OR bid $20 to bait a rival to $40, just don't get stuck holding it!"</i></li>
+        <li><b>Never reveal early:</b> Waiting until after Lot 12 keeps suspense high and stops teams from counting remaining Authentic lots.</li>
+        <li><b>No overdrafts:</b> Teams must have enough cash left on their Page 1 ledger (and your board). Overdraft bids revert to the prior bidder.</li>
+      </ul>
     </div>
 
-    <div>
-      <div class="box gold">
-        <div class="box-title">Auctioneer Pro Tips (Smooth Classroom Flow)</div>
+    <div class="box tint" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <div class="box-title">Copy &amp; Prep Checklist</div>
         <ul>
-          <li><b>Keep bidding snappy:</b> Start every lot at $20. Count <i>"Going once, going twice, SOLD to Team ___ for $___!"</i> in a lively voice—target 60–90 seconds per lot so all 12 finish with room to spare.</li>
-          <li><b>Encourage bluffing:</b> Remind teams before Lot 1: <i>"If you're 100% sure a lot is fake, you can stay quiet—OR bid $20 to bait a rival into $40, just don't get stuck holding it!"</i></li>
-          <li><b>Never reveal early:</b> Waiting until after Lot 12 keeps suspense high and stops teams from counting how many Authentic lots remain.</li>
-          <li><b>No overdrafts:</b> Teams must show cash remaining on their Page 1 ledger (you track on the board too). If a team bids more than they have, the lot goes to the previous bidder.</li>
-          <li><b>Zero-prep setup:</b> Print 1 Student Catalog per student (double-sided, 2 sheets), 1 Teacher Guide (pp. 1–3) for your clipboard, and 1 set of Paddles (pp. 4–5) for the whole room (reusable all day!).</li>
+          <li><b>Student Catalog (4 pp):</b> 1 per student, double-sided (2 sheets).</li>
+          <li><b>Teacher Guide (pp. 1–5):</b> 1 copy for your clipboard.</li>
+          <li><b>Bid Paddles (pp. 6–7):</b> 1 set for the room (reusable all day!).</li>
+          <li><b>2024 ESSRT:</b> 1 per student or 2 per team.</li>
         </ul>
       </div>
-      <div class="box tint" style="margin-bottom:0">
-        <div class="box-title">Balance &amp; Standards Coverage</div>
-        <p style="margin:0;font-size:11.6px"><b>7 Authentic</b> (Lots 1, 4, 5, 7, 9, 10, 12) · <b>5 Forgeries</b> (Lots 2, 3, 6, 8, 11). Covers all 9 Interim 1 core skills (<span class="mono">HS-ESS1-1, 1-2, 1-3, 1-4, 1-6, HS-ESS2-7</span>) with <b>no</b> Sun layers or Hubble's Law.</p>
-      </div>
+      <p style="margin:6px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:12.5px"><b>Balance:</b> <b>7 Authentic</b> (1, 4, 5, 7, 9, 10, 12) · <b>5 Forgeries</b> (2, 3, 6, 8, 11). Covers all 9 Interim 1 skills (<span class="mono">HS-ESS1-1, 1-2, 1-3, 1-4, 1-6, HS-ESS2-7</span>) with <b>no</b> Sun layers or Hubble's Law.</p>
     </div>
   </div>
 
-  <h2>Master Clipboard Tracker &amp; At-a-Glance Key <span>Use during the live auction (0:15–0:35)</span></h2>
-  <table>
+  <h2>Whiteboard Scoreboard Layout <span>Sketch on board before period starts (30 sec)</span></h2>
+  <table class="board-tbl">
     <thead>
       <tr>
-        <th class="c" style="width:5%">Lot</th>
-        <th style="width:22%">Artifact Title</th>
-        <th class="c" style="width:12%">Verdict</th>
-        <th style="width:39%">1-Line Key / Exact Forgery Trap</th>
-        <th class="c" style="width:11%">Buyer</th>
-        <th class="c" style="width:11%">Price ($)</th>
+        <th style="width:15%">Team</th>
+        <th style="width:11%">Start</th>
+        <th style="width:35%">Lots Won &amp; Prices (e.g., #1 -$140)</th>
+        <th style="width:13%">Cash Left</th>
+        <th style="width:13%">Authentic #</th>
+        <th style="width:13%">Final Score</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td class="c mono"><b>1</b></td><td>Sun Fusion &amp; Spectra</td><td class="c"><span class="pill auth">Authentic</span></td><td>Absorption lines prove H/He; 4H → He mass converts to energy (~4.6 Ga so far).</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>2</b></td><td>H-R Diagram Plot</td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Reversed temp axis!</b> Star X (right) is COOLER (~3,500 K) than Star Y (~20,000 K).</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>3</b></td><td>Star Life Cycle Table</td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Spica lifespan cell!</b> Massive stars (11×) burn fastest → live <b>millions</b> of yr, not 110B.</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>4</b></td><td>Element Origins Chart</td><td class="c"><span class="pill auth">Authentic</span></td><td>Big Bang H/He → Giants C/O → Supergiants up to Fe → Supernovae/mergers &gt; Fe.</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>5</b></td><td>Kepler's Orbit Model</td><td class="c"><span class="pill auth">Authentic</span></td><td>Sun at 1 focus; equal areas in 30 days → faster at perihelion (A), slower at aphelion (C).</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>6</b></td><td>Orbital Speed Table</td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Conclusion flipped!</b> Distance from Sun—NOT planet mass—controls orbital speed.</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>7</b></td><td>Early Universe Graph</td><td class="c"><span class="pill auth">Authentic</span></td><td>Log scale jumps ×100 per labeled tick (never negative); fast cooling stopped fusion at H/He.</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>8</b></td><td>Galaxy Spectra (nm)</td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Redshift flipped!</b> Shift toward 700 nm (longer λ, lower freq) = REDSHIFT (moving AWAY).</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>9</b></td><td>CMB Afterglow Brief</td><td class="c"><span class="pill auth">Authentic</span></td><td>Expanding space stretched early high-energy light into ~2.7 K uniform microwaves.</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>10</b></td><td>Earth–Life Coevolution</td><td class="c"><span class="pill auth">Authentic</span></td><td>Cyanobacteria O₂ → banded iron formations → air O₂ &amp; ozone (O₃) → complex life.</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>11</b></td><td>Meteorite Half-Life</td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Half-life count!</b> 12.5% (1/8) = <b>3 half-lives</b> (100→50→25→12.5) = <b>3.9 Ga</b>, not 2.6 Ga.</td><td></td><td></td></tr>
-      <tr><td class="c mono"><b>12</b></td><td>Asteroids &amp; Deflection</td><td class="c"><span class="pill auth">Authentic</span></td><td>Main belt between Mars &amp; Jupiter; planet gravity raises e; small early nudge deflects path.</td><td></td><td></td></tr>
+      <tr><td>Team 1</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Team 2</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Team 3</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Team 4</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Team 5</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Team 6</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
     </tbody>
   </table>
 
   <div class="page-footer">
     <span>Earth &amp; Space Science · Evidence Auction Teacher Kit</span>
-    <span>Teacher Page 1 of 5 · Clipboard Master Sheet</span>
+    <span>Teacher Page 1 of 7 · Run-of-Show &amp; Board Setup</span>
   </div>
 </section>
 
 <!-- ======================================================================== -->
-<!-- PAGE 2: DETAILED REVEAL SCRIPT & ANSWER KEY (LOTS 1–6)                   -->
+<!-- PAGE 2: DEDICATED FULL-PAGE CLIPBOARD TRACKER & AT-A-GLANCE KEY          -->
 <!-- ======================================================================== -->
 <section class="page page-break key-page">
   <header class="doc-head">
     <div>
-      <p class="kicker">Auctioneer Reveal Script &amp; Debrief Notes · Unit 1</p>
-      <h1>Answer Key &amp; Trap Breakdown (Lots 1–6)</h1>
+      <p class="kicker">Live Auction Clipboard Sheet · Keep Hidden From Students</p>
+      <h1>Master Tracker &amp; At-a-Glance Answer Key</h1>
     </div>
-    <span class="page-tag">TEACHER PAGE 2 OF 5</span>
+    <span class="page-tag">TEACHER PAGE 2 OF 7</span>
+  </header>
+
+  <table class="clipboard-tbl">
+    <thead>
+      <tr>
+        <th class="c" style="width:6%">Lot</th>
+        <th style="width:21%">Artifact Title</th>
+        <th class="c" style="width:13%">Verdict</th>
+        <th style="width:36%">1-Line Key / Exact Forgery Trap</th>
+        <th class="c" style="width:12%">Buyer</th>
+        <th class="c" style="width:12%">Price ($)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="lot-cell">1</td><td><b>Sun Fusion &amp; Spectra</b></td><td class="c"><span class="pill auth">Authentic</span></td><td>Absorption lines prove H/He; 4H → He mass defect becomes energy (~4.6 Ga so far).</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">2</td><td><b>H-R Diagram Plot</b></td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Reversed temp axis!</b> Star X (right) is COOLER (~3,500 K) than Star Y (~20,000 K).</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">3</td><td><b>Star Life Cycle Table</b></td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Spica lifespan cell!</b> Massive stars (11×) burn fastest → live <b>millions</b> of yr, not 110B.</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">4</td><td><b>Element Origins</b></td><td class="c"><span class="pill auth">Authentic</span></td><td>Big Bang H/He → Giants C/O → Supergiants up to Fe → Supernovae/mergers &gt; Fe.</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">5</td><td><b>Kepler's Orbit Model</b></td><td class="c"><span class="pill auth">Authentic</span></td><td>Sun at 1 focus; equal areas in 30 days → fastest at perihelion (A), slowest at aphelion (C).</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">6</td><td><b>Orbital Speed Table</b></td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Conclusion flipped!</b> Distance from Sun—NOT planet mass—controls orbital speed.</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">7</td><td><b>Early Universe Graph</b></td><td class="c"><span class="pill auth">Authentic</span></td><td>Log scale jumps ×100 per labeled tick (never negative); fast cooling stopped fusion at H/He.</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">8</td><td><b>Galaxy Spectra (nm)</b></td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Redshift flipped!</b> Shift toward 700 nm (longer λ, lower freq) = REDSHIFT (moving AWAY).</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">9</td><td><b>CMB Afterglow Brief</b></td><td class="c"><span class="pill auth">Authentic</span></td><td>Expanding space stretched early high-energy light into ~2.7 K uniform microwaves.</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">10</td><td><b>Earth–Life Coevolution</b></td><td class="c"><span class="pill auth">Authentic</span></td><td>Cyanobacteria O₂ → banded iron formations → air O₂ &amp; ozone (O₃) → complex life.</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">11</td><td><b>Meteorite Half-Life</b></td><td class="c"><span class="pill forg">Forgery</span></td><td><b>Half-life count!</b> 12.5% (1/8) = <b>3 half-lives</b> (100→50→25→12.5) = <b>3.9 Ga</b>, not 2.6 Ga.</td><td></td><td></td></tr>
+      <tr><td class="lot-cell">12</td><td><b>Asteroids &amp; Deflection</b></td><td class="c"><span class="pill auth">Authentic</span></td><td>Main belt between Mars &amp; Jupiter; planet gravity raises <i>e</i>; tiny early nudge deflects path.</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="winner-strip">
+    <div><span>Winning Team (Period _____)</span>___________________________</div>
+    <div><span>Authentic Lots × 100 pts</span>________ pts</div>
+    <div><span>Cash Left (Tie-Breaker)</span>$ ________</div>
+  </div>
+
+  <div class="page-footer">
+    <span>Earth &amp; Space Science · Evidence Auction Teacher Kit</span>
+    <span>Teacher Page 2 of 7 · Dedicated Clipboard Sheet</span>
+  </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PAGE 3: DETAILED REVEAL SCRIPT & KEY (LOTS 1–4)                          -->
+<!-- ======================================================================== -->
+<section class="page page-break key-page">
+  <header class="doc-head">
+    <div>
+      <p class="kicker">Auctioneer Reveal Script &amp; Debrief Notes · Unit 1 (Part A)</p>
+      <h1>Answer Key &amp; Trap Breakdown: Lots 1–4</h1>
+    </div>
+    <span class="page-tag">TEACHER PAGE 3 OF 7</span>
   </header>
 
   <div class="key-card auth">
@@ -626,13 +726,31 @@ th {
   <div class="key-card auth">
     <div class="key-head">
       <h3 class="key-title">LOT 4 · Stellar Nucleosynthesis Element Chart</h3>
-      <div class="key-meta"><span class="mono">HS-ESS1-3 · ESSRT: Life Cycles &amp; Nucleosynthesis</span><span class="pill auth">Authentic · +100 pts</span></div>
+      <div class="key-meta"><span class="mono">HS-ESS1-3 · ESSRT: Nucleosynthesis</span><span class="pill auth">Authentic · +100 pts</span></div>
     </div>
     <div class="key-body">
       <div class="reveal-line"><b>Reveal Line:</b> "Smart buy—Lot 4 is AUTHENTIC! Every element matches its exact cosmic factory."</div>
       <p><b>Why it's valid:</b> Big Bang → H, He (trace Li); Main Sequence → H into He; Red Giants → C &amp; O; Massive Red Supergiants → elements up to Iron (Fe); Supernovae &amp; neutron star mergers → elements heavier than Iron (Au, U). The proton-repulsion explanation for why mass limits fusion is completely accurate.</p>
     </div>
   </div>
+
+  <div class="page-footer">
+    <span>Earth &amp; Space Science · Evidence Auction Teacher Kit</span>
+    <span>Teacher Page 3 of 7 · Answer Key (Lots 1–4)</span>
+  </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PAGE 4: DETAILED REVEAL SCRIPT & KEY (LOTS 5–8)                          -->
+<!-- ======================================================================== -->
+<section class="page page-break key-page">
+  <header class="doc-head">
+    <div>
+      <p class="kicker">Auctioneer Reveal Script &amp; Debrief Notes · Unit 1 &amp; Unit 2 Bridge</p>
+      <h1>Answer Key &amp; Trap Breakdown: Lots 5–8</h1>
+    </div>
+    <span class="page-tag">TEACHER PAGE 4 OF 7</span>
+  </header>
 
   <div class="key-card auth">
     <div class="key-head">
@@ -642,6 +760,7 @@ th {
     <div class="key-body">
       <div class="reveal-line"><b>Reveal Line:</b> "Solid 100 points—Lot 5 is AUTHENTIC! Kepler himself would sign off on this plate."</div>
       <p><b>Why it's valid:</b> Accurately combines Kepler's 1st Law (ellipse, Sun at one focus—not the center) and 2nd Law (equal areas in equal 30-day intervals → longer arc near Point A/perihelion = faster orbital speed where gravity is stronger; shorter arc near Point C/aphelion = slower speed).</p>
+      <p><b>Test-Day Takeaway:</b> Remind students that NO planet with eccentricity &gt; 0 (not even Earth!) moves at a perfectly constant orbital speed.</p>
     </div>
   </div>
 
@@ -652,32 +771,15 @@ th {
     </div>
     <div class="key-body">
       <div class="reveal-line"><b>Reveal Line:</b> "Real NASA numbers, FAKE conclusion—Lot 6 is a FORGERY! Jupiter's mass doesn't slow it down!"</div>
-      <p><b>Exact Trap &amp; Fix:</b> The data table is 100% real (matches 2024 ESSRT), which lures teams in—but the conclusion blames Jupiter's <i>mass</i> for its slower orbital speed. Proof it's false sits right in the table: Mars (0.107× Earth's mass) is <i>lighter</i> than Earth yet orbits <i>slower</i>, and Saturn (lighter than Jupiter) orbits <i>slower</i> than Jupiter. <b>Average distance from the Sun</b> controls orbital speed—an asteroid at 5.20 AU travels at ~13.1 km/s too.</p>
+      <p><b>Exact Trap &amp; Fix:</b> The data table is 100% real (matches 2024 ESSRT), which lures teams in—but the conclusion blames Jupiter's <i>mass</i> for its slower orbital speed. Proof it's false sits right in the table: Mars (0.107× Earth's mass) is <i>lighter</i> than Earth yet orbits <i>slower</i>, and Saturn (lighter than Jupiter) orbits <i>slower</i> than Jupiter.</p>
+      <p><b>Test-Day Takeaway:</b> <b>Average distance from the Sun</b> controls orbital speed—an asteroid at 5.20 AU travels at ~13.1 km/s just like Jupiter.</p>
     </div>
   </div>
-
-  <div class="page-footer">
-    <span>Earth &amp; Space Science · Evidence Auction Teacher Kit</span>
-    <span>Teacher Page 2 of 5 · Unit 1 Key</span>
-  </div>
-</section>
-
-<!-- ======================================================================== -->
-<!-- PAGE 3: DETAILED REVEAL SCRIPT (LOTS 7–12) & WHITEBOARD SCOREBOARD       -->
-<!-- ======================================================================== -->
-<section class="page page-break key-page">
-  <header class="doc-head">
-    <div>
-      <p class="kicker">Auctioneer Reveal Script &amp; Board Setup · Unit 2</p>
-      <h1>Answer Key (Lots 7–12) &amp; Scoreboard Template</h1>
-    </div>
-    <span class="page-tag">TEACHER PAGE 3 OF 5</span>
-  </header>
 
   <div class="key-card auth">
     <div class="key-head">
       <h3 class="key-title">LOT 7 · Early Universe Cooling &amp; Abundance Graph</h3>
-      <div class="key-meta"><span class="mono">HS-ESS1-2 · Data Literacy (Log Scale)</span><span class="pill auth">Authentic · +100 pts</span></div>
+      <div class="key-meta"><span class="mono">HS-ESS1-2 · Log Scale Literacy</span><span class="pill auth">Authentic · +100 pts</span></div>
     </div>
     <div class="key-body">
       <div class="reveal-line"><b>Reveal Line:</b> "If you didn't panic at the negative exponents, you just won 100 points—Lot 7 is AUTHENTIC!"</div>
@@ -693,8 +795,27 @@ th {
     <div class="key-body">
       <div class="reveal-line"><b>Reveal Line:</b> "FORGERY! Check the 700 nm end of the spectrum—Galaxy α is moving AWAY, not toward us!"</div>
       <p><b>Exact Trap &amp; Fix:</b> The first sentence is right (matching line spacing = same elements). The trap flips Doppler physics: shifting toward <b>700 nm (longer wavelength, red end)</b> means waves are <b>stretched</b> to <b>lower frequency = REDSHIFT</b>, proving <b>Galaxy α is moving AWAY from Earth</b>. Galaxy β (shifted left toward shorter 400 nm = blueshift) is moving toward Earth.</p>
+      <p><b>Test-Day Takeaway:</b> Regents spectra are printed in grayscale—always anchor yourself using the nanometer (nm) scale or the 2024 ESSRT EM Spectrum!</p>
     </div>
   </div>
+
+  <div class="page-footer">
+    <span>Earth &amp; Space Science · Evidence Auction Teacher Kit</span>
+    <span>Teacher Page 4 of 7 · Answer Key (Lots 5–8)</span>
+  </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PAGE 5: DETAILED REVEAL SCRIPT & KEY (LOTS 9–12) + DEBRIEF FOCUS         -->
+<!-- ======================================================================== -->
+<section class="page page-break key-page">
+  <header class="doc-head">
+    <div>
+      <p class="kicker">Auctioneer Reveal Script &amp; Closing Debrief · Unit 2</p>
+      <h1>Answer Key &amp; Trap Breakdown: Lots 9–12</h1>
+    </div>
+    <span class="page-tag">TEACHER PAGE 5 OF 7</span>
+  </header>
 
   <div class="key-card auth">
     <div class="key-head">
@@ -703,7 +824,7 @@ th {
     </div>
     <div class="key-body">
       <div class="reveal-line"><b>Reveal Line:</b> "AUTHENTIC! Expanding space stretched ancient hot light into the ~2.7 K microwave glow we detect today."</div>
-      <p><b>Why it's valid:</b> All three details—light released ~380,000 years after the Big Bang, stretched by ~13.8 billion years of expanding space into uniform ~2.7 K microwaves, and its role as one of the 3 pillars of Big Bang evidence—are 100% accurate.</p>
+      <p><b>Why it's valid:</b> All three details—light released ~380,000 years after the Big Bang, stretched by ~13.8 billion years of expanding space into uniform ~2.7 K microwaves, and its role alongside redshifted galaxies and primordial H/He ratios as a pillar of Big Bang evidence—are 100% accurate.</p>
     </div>
   </div>
 
@@ -725,7 +846,7 @@ th {
     </div>
     <div class="key-body">
       <div class="reveal-line"><b>Reveal Line:</b> "THE SNEAKIEST FORGERY OF THE DAY! Great geology in sentence one—WRONG half-life count at the end!"</div>
-      <p><b>Exact Trap &amp; Fix:</b> The explanation of why scientists date meteorites &amp; lunar rocks instead of recycled Earth crust is 100% true. The forgery is the math: 100% → 50% (1) → 25% (2) → <b>12.5% (3 half-lives!)</b>. Three half-lives × 1.3 billion years = <b>3.9 billion years old</b>, NOT 2 half-lives / 2.6 billion years.</p>
+      <p><b>Exact Trap &amp; Fix:</b> The explanation of why scientists date meteorites &amp; lunar rocks instead of recycled Earth crust is 100% true. The forgery hides in the math: 100% → 50% (1) → 25% (2) → <b>12.5% (3 half-lives!)</b>. Three half-lives × 1.3 billion years = <b>3.9 billion years old</b>, NOT 2 half-lives / 2.6 billion years.</p>
     </div>
   </div>
 
@@ -740,36 +861,19 @@ th {
     </div>
   </div>
 
-  <h2>Quick Whiteboard Scoreboard Layout <span>Sketch on board before period starts (30 sec)</span></h2>
-  <table class="board-tbl">
-    <thead>
-      <tr>
-        <th style="width:16%">Team</th>
-        <th style="width:12%">Start</th>
-        <th style="width:32%">Lots Won &amp; Prices (e.g., #1 -$140)</th>
-        <th style="width:13%">Cash Left</th>
-        <th style="width:13%">Authentic #</th>
-        <th style="width:14%">Final Score</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>Team 1</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>Team 2</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>Team 3</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>Team 4</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>Team 5</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>Team 6</td><td class="mono">$500</td><td></td><td></td><td></td><td></td></tr>
-    </tbody>
-  </table>
+  <div class="box gold" style="margin-bottom:0">
+    <div class="box-title">Final 4-Minute Debrief Focus (0:41–0:45)</div>
+    <p style="margin:0;font-size:13.2px;line-height:1.38">Point out that <b>every single Forgery today (Lots 2, 3, 6, 8, 11) mirrors a real Interim Assessment 1 trap</b>: reversed H-R axes, auditing one bad cell/unit in a multi-column table, mass vs. distance in orbits, grayscale nm-scale redshift direction, and counting half-lives carefully. Have students complete Page 4's <i>Forgery Forensics</i> box and remind them they can practice any shaky skill online at <span class="mono">earthspace.nyc/go/interim-1</span>.</p>
+  </div>
 
   <div class="page-footer">
     <span>Earth &amp; Space Science · Evidence Auction Teacher Kit</span>
-    <span>Teacher Page 3 of 5 · Unit 2 Key &amp; Scoreboard</span>
+    <span>Teacher Page 5 of 7 · Answer Key (Lots 9–12)</span>
   </div>
 </section>
 
 <!-- ======================================================================== -->
-<!-- PAGE 4: PRINTABLE TEAM BID PADDLES (TEAMS 1–4)                           -->
+<!-- PAGE 6: PRINTABLE TEAM BID PADDLES (TEAMS 1–4)                           -->
 <!-- ======================================================================== -->
 <section class="page page-break paddles-page first-paddle">
   <div class="paddle-intro">✂ Cut along dashed lines (1 set reusable across all periods · cardstock optional) · Teams 1–4</div>
@@ -821,7 +925,7 @@ th {
 </section>
 
 <!-- ======================================================================== -->
-<!-- PAGE 5: PRINTABLE TEAM BID PADDLES (TEAMS 5–8)                           -->
+<!-- PAGE 7: PRINTABLE TEAM BID PADDLES (TEAMS 5–8)                           -->
 <!-- ======================================================================== -->
 <section class="page page-break paddles-page">
   <div class="paddle-intro">✂ Cut along dashed lines (1 set reusable across all periods · cardstock optional) · Teams 5–8</div>
