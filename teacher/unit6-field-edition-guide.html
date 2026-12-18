@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="teacher-gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.strata-5{grid-template-columns:1fr 12fr 11fr 9fr 2fr}
+</style>
+<title>Unit 6 Field Edition Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky day bar on top, one day visible at a time, single reading column (~760px). Days are "rock layers" colored by 5E phase. */
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#15212A; --muted:#55646B; --line:#D5DDDB; --tint:#E7EDEB;
+  --iron:#AE4229; --ocean:#1C6784; --ochre:#A8731A; --moss:#4C7634; --dusk:#5A4A8C;
+  --ok:#2E7D4F; --warn:#9A5B00;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1518; --surface:#162026; --ink:#E5ECEA; --muted:#9BAAAF; --line:#2A3A41; --tint:#1C2A30;
+  --iron:#E27A5F; --ocean:#5DB2D2; --ochre:#E0AD52; --moss:#8FBE6E; --dusk:#A897E0; --ok:#6FCB94; --warn:#E6A54A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1518; --surface:#162026; --ink:#E5ECEA; --muted:#9BAAAF; --line:#2A3A41; --tint:#1C2A30;
+  --iron:#E27A5F; --ocean:#5DB2D2; --ochre:#E0AD52; --moss:#8FBE6E; --dusk:#A897E0; --ok:#6FCB94; --warn:#E6A54A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--ocean)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* phase colors */
+[data-phase="engage"]{--ph:var(--ochre)} [data-phase="explore"]{--ph:var(--iron)} [data-phase="explain"]{--ph:var(--ocean)}
+[data-phase="elaborate"]{--ph:var(--moss)} [data-phase="evaluate"]{--ph:var(--dusk)} [data-phase="overview"]{--ph:var(--ink)}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--ph)}
+.chip[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ocean);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:28px 8px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero h1{font-size:clamp(32px,7vw,52px);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
+.dq{font-size:clamp(18px,3.4vw,22px);color:var(--ink);max-width:40ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;color:var(--muted);font-size:15px}
+.meta b{color:var(--ink)}
+
+/* strata bar */
+.strata{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:22px 0 6px;border-radius:10px;overflow:hidden}
+.strata a{display:flex;flex-direction:column;justify-content:flex-end;min-height:76px;padding:8px 7px;background:var(--ph);color:#fff;text-decoration:none;font-size:12px;line-height:1.2;position:relative}
+.strata a::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(0,0,0,.10) 9px 11px);pointer-events:none}
+.strata b{font-family:var(--f-display);font-size:20px;display:block}
+.strata span{opacity:.92}
+.strata-cap{font-size:13px;color:var(--muted)}
+@media (max-width:520px){.strata span{display:none}.strata a{min-height:56px}}
+
+/* views */
+.view{padding-block:8px 48px;scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+.view[hidden]{display:none!important}
+.dayhead{padding-block:26px 6px;border-bottom:4px solid var(--ph);margin-bottom:8px}
+.dayhead .eyebrow{color:var(--ph)}
+.dayhead h2{font-size:clamp(28px,5.6vw,40px);font-weight:800;margin:6px 0 8px;letter-spacing:-.01em}
+.dayhead .q{font-style:italic;color:var(--muted);margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tag{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--tint);color:var(--ink)}
+
+section.block{padding-block:18px 4px}
+section.block>h3{font-size:22px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
+section.block>h3 small{font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--muted)}
+p{margin:0 0 10px} ul,ol{margin:0 0 10px;padding-left:22px} li{margin-bottom:5px}
+
+/* goals */
+.goals{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ph);border-radius:8px;padding:14px 16px}
+.goals h3{font-size:17px;margin-bottom:8px}
+.goals ul{margin:0}
+
+/* schedule */
+.sched{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.sched li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 0 12px 22px;margin:0;position:relative}
+.sched li::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--ph)}
+.t{font-family:var(--f-mono);font-size:14px;color:var(--ph);font-weight:500;padding-top:2px;font-variant-numeric:tabular-nums}
+.t small{display:block;color:var(--muted);font-size:12px}
+.sched h4{font-size:17px;font-weight:600;margin-bottom:3px}
+.sched p,.sched ul{font-size:16px;color:var(--ink);margin-bottom:4px}
+.sched .say{border-left:3px solid var(--tint);padding-left:10px;color:var(--muted);font-style:italic}
+@media (max-width:480px){.sched li{grid-template-columns:1fr;gap:2px}}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card .lbl{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ph);margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.ans b{color:var(--ok)}
+
+/* conferring */
+.confer{list-style:none;padding:0;display:grid;gap:8px}
+.confer li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
+.confer li span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+
+/* CFU */
+.cfu{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.cfu h4{font-size:16px;margin-bottom:6px;font-family:var(--f-body);font-weight:700}
+.opts{list-style:none;padding:0;margin:6px 0}
+.opts li{padding:5px 10px;border-radius:6px;margin-bottom:4px;background:var(--tint)}
+.opts li.right{outline:2px solid var(--ok)}
+.opts li em{display:block;font-size:14px;color:var(--muted);font-style:normal}
+.when{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* answer key */
+.key{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.key>summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.key>summary::-webkit-details-marker{display:none}
+.key>summary::after{content:"+";font-family:var(--f-mono);font-size:20px;color:var(--ph)}
+.key[open]>summary::after{content:"−"}
+.key>summary small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.keybody{padding:2px 16px 14px;border-top:1px solid var(--line)}
+.qa{padding:10px 0;border-bottom:1px solid var(--tint)}
+.qa:last-child{border-bottom:0}
+.qa .qq{font-weight:700;margin-bottom:4px}
+.qa .aa{margin:0}
+.note{font-size:15px;background:var(--tint);border-radius:8px;padding:10px 12px;margin:8px 0}
+.note b{color:var(--warn)}
+.scroll{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tint);font-weight:700}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* homework */
+.hw{background:var(--surface);border:2px solid var(--ph);border-radius:12px;padding:16px}
+.hw h4{font-size:20px;font-weight:800;margin-bottom:6px}
+.hw .why{font-size:15px;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding-left:24px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:700}
+
+/* overview bits */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:6px}
+.glance .card b{font-family:var(--f-display);font-size:18px;display:block;margin-bottom:2px}
+.prep{list-style:none;padding:0}
+.prep li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--tint);margin:0}
+.prep input{width:20px;height:20px;margin-top:3px;accent-color:var(--ocean);flex:0 0 auto}
+.prep label{flex:1;min-width:0}
+.prep .when{display:block}
+.mis{display:grid;gap:8px}
+.mis div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.mis s{color:var(--iron);text-decoration-thickness:2px}
+
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+.pager a{flex:1 1 200px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pager a small{display:block;color:var(--muted);font-size:13px}
+.pager a.next{text-align:right}
+footer{color:var(--muted);font-size:13px;padding-block:20px 40px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.strata-5{grid-template-columns:1fr 12fr 11fr 9fr 2fr}
+</style>
+<link rel="stylesheet" href="guide-bg.css">
+<link rel="stylesheet" href="section-tracker.css">
+<script src="section-tracker.js?v=2" defer></script>
+<link rel="stylesheet" href="guide-editor.css">
+<link rel="stylesheet" href="field-trips.css">
+<script src="guide-editor.js?v=3" defer></script>
+<script>(function(){try{var t=localStorage.getItem("ess-teacher-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+.fe-flag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ochre);color:#fff;vertical-align:middle}
+:root[data-theme="dark"] .fe-flag{color:#0E1518}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fe-flag{color:#0E1518}}
+.fe-alt{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ochre);border-radius:8px;padding:12px 14px;margin:10px 0}
+.fe-alt b{color:var(--ink)}
+.fe-swap{font-size:15px;background:var(--tint);border-radius:8px;padding:10px 12px;margin:10px 0}
+.fe-swap .lbl{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:3px}
+.chip .st{font-size:11px;font-weight:700;color:var(--muted);margin-right:2px}
+.chip[aria-current="page"] .st{color:inherit}
+</style>
+</head>
+<body data-topic="land-use">
+<nav class="bar" aria-label="Days">
+  <div class="wrap" id="chips">
+    <a class="chip" data-phase="overview" href="#overview"><i></i>Before you teach</a>
+    <a class="chip" data-phase="field" href="#day-1"><i></i><span class="st">Open</span>Day 1 🥾</a>
+    <a class="chip" data-phase="engage" href="#day-2"><i></i><span class="st">FF</span>Day 2</a>
+    <a class="chip" data-phase="field" href="#day-3"><i></i><span class="st">FF</span>Day 3 🥾</a>
+    <a class="chip" data-phase="explore" href="#day-4"><i></i><span class="st">FF</span>Day 4</a>
+    <a class="chip" data-phase="explain" href="#day-5"><i></i><span class="st">FF</span>Day 5</a>
+    <a class="chip" data-phase="explain" href="#day-6"><i></i><span class="st">FF</span>Day 6</a>
+    <a class="chip" data-phase="field" href="#day-7"><i></i><span class="st">FF</span>Day 7 ⭐</a>
+    <a class="chip" data-phase="field" href="#day-8"><i></i><span class="st">FF</span>Day 8 🥾</a>
+    <a class="chip" data-phase="explore" href="#day-9"><i></i><span class="st">FF</span>Day 9</a>
+    <a class="chip" data-phase="explore" href="#day-10"><i></i><span class="st">FF</span>Day 10</a>
+    <a class="chip" data-phase="explain" href="#day-11"><i></i><span class="st">FF</span>Day 11</a>
+    <a class="chip" data-phase="elaborate" href="#day-12"><i></i><span class="st">FF</span>Day 12</a>
+    <a class="chip" data-phase="evaluate" href="#day-13"><i></i><span class="st">FF</span>Day 13</a>
+    <a class="chip" data-phase="engage" href="#day-14"><i></i><span class="st">LU</span>Day 14</a>
+    <a class="chip" data-phase="field" href="#day-15"><i></i><span class="st">LU</span>Day 15 🥾</a>
+    <a class="chip" data-phase="explore" href="#day-16"><i></i><span class="st">LU</span>Day 16</a>
+    <a class="chip" data-phase="explore" href="#day-17"><i></i><span class="st">LU</span>Day 17</a>
+    <a class="chip" data-phase="explain" href="#day-18"><i></i><span class="st">LU</span>Day 18</a>
+    <a class="chip" data-phase="field" href="#day-19"><i></i><span class="st">LU</span>Day 19 🥾</a>
+    <a class="chip" data-phase="explain" href="#day-20"><i></i><span class="st">LU</span>Day 20</a>
+    <a class="chip" data-phase="explain" href="#day-21"><i></i><span class="st">LU</span>Day 21</a>
+    <a class="chip" data-phase="field" href="#day-22"><i></i><span class="st">LU</span>Day 22 ⭐</a>
+    <a class="chip" data-phase="elaborate" href="#day-23"><i></i><span class="st">LU</span>Day 23</a>
+    <a class="chip" data-phase="evaluate" href="#day-24"><i></i><span class="st">LU</span>Day 24</a>
+    <a class="chip" data-phase="engage" href="#day-25"><i></i><span class="st">Mi</span>Day 25</a>
+    <a class="chip" data-phase="explore" href="#day-26"><i></i><span class="st">Mi</span>Day 26</a>
+    <a class="chip" data-phase="explain" href="#day-27"><i></i><span class="st">Mi</span>Day 27</a>
+    <a class="chip" data-phase="explain" href="#day-28"><i></i><span class="st">Mi</span>Day 28</a>
+    <a class="chip" data-phase="field" href="#day-29"><i></i><span class="st">Mi</span>Day 29 ⭐</a>
+    <a class="chip" data-phase="explore" href="#day-30"><i></i><span class="st">Mi</span>Day 30</a>
+    <a class="chip" data-phase="field" href="#day-31"><i></i><span class="st">Mi</span>Day 31 🥾</a>
+    <a class="chip" data-phase="elaborate" href="#day-32"><i></i><span class="st">Mi</span>Day 32</a>
+    <a class="chip" data-phase="evaluate" href="#day-33"><i></i><span class="st">Mi</span>Day 33</a>
+    <a class="chip" data-phase="evaluate" href="#day-34"><i></i><span class="st">Close</span>Day 34</a>
+    <a class="chip" data-phase="evaluate" href="#day-35"><i></i><span class="st">Close</span>Day 35</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== OVERVIEW ===================== -->
+<div class="view" id="overview" data-phase="overview">
+  <header class="hero">
+    <div class="eyebrow">Teacher guide · Earth &amp; Space Science · Unit 6 · Solutions for a Sustainable Future · <span class="fe-flag">Alternate version</span></div>
+    <h1>Unit 6 Field Edition</h1>
+    <p class="dq">How can we reduce the negative impacts of human activities on the environment while still meeting our needs? <i>Answered with data we collect on our own streets.</i></p>
+    <div class="meta">
+      <span><b>PEs</b> HS-ESS3-1 · 3-2 · 3-3 · 3-4 · 3-6 (same as the regular unit)</span>
+      <span><b>Length</b> 35 days × 45 min, including 3 full-day trips</span>
+      <span><b>Field days</b> 6 local (walks + park labs) · 3 full-day flagships</span>
+      <span><b>Packet</b> Same SY 26-27 Unit 6 packet and PT Organizer</span>
+    </div>
+    <div class="strata strata-5" aria-label="Unit sections">
+      <a href="#day-1" data-phase="engage"><b>1</b><span>Opening</span></a>
+      <a href="#day-2" data-phase="explore"><b>2</b><span>Fossil Fuels · 12 days</span></a>
+      <a href="#day-14" data-phase="explain"><b>14</b><span>Land Use · 11 days</span></a>
+      <a href="#day-25" data-phase="elaborate"><b>25</b><span>Mining · 9 days</span></a>
+      <a href="#day-34" data-phase="evaluate"><b>34</b><span>Closing</span></a>
+    </div>
+    <p class="strata-cap">Tap a section to jump to its first day. In the top bar, 🥾 marks a walk or park lab and ⭐ marks a full-day trip.</p>
+  </header>
+
+  <div class="fe-alt"><b>This is an alternate version of Unit 6.</b> The regular unit, with its three day-by-day 5E guides (<a href="unit6-fossil-fuels-guide.html">Burning Fossil Fuels</a>, <a href="unit6-land-use-guide.html">Land Use &amp; Biodiversity</a>, <a href="unit6-mining-guide.html">Mining</a>), is unchanged and is still the default. This version keeps the same packet, the same 5E order and the same Performance Task. It adds field days and rewrites some packet days around data students collect. In-class days link to the matching regular-guide day for handouts, the full lesson and the <b>answer keys</b>.</div>
+
+  <section class="block">
+    <h3>The idea in one paragraph</h3>
+    <p>Every strand starts on our own block and ends with one big day out. In <b>Fossil Fuels</b>, students count trucks on 4th Ave and compare their counts with the city's air-pollution data. They measure the carbon stored in Prospect Park trees, then spend a day seeing what oil cost Greenpoint and what tidal, geothermal and solar power look like on Roosevelt Island. In <b>Land Use</b>, they measure the heat island between the sidewalk and the Long Meadow and count species in lawn vs. forest. Then they visit <b>Freshkills</b>, a landfill being turned back into a park. In <b>Mining</b>, they walk into a real underground zinc mine at <b>Sterling Hill</b> and trace the stone on their own street back to its quarries. In the Closing, the Performance Task must use at least three pieces of evidence they collected themselves.</p>
+  </section>
+
+  <section class="block">
+    <h3>The three flagship trips</h3>
+    <div class="glance">
+      <div class="card" data-phase="explore"><div class="lbl">Day 7 · Fossil Fuels</div><b>Old Energy vs. New Energy</b>Roosevelt Island (tram, tidal strait, net-zero campus) + Newtown Creek (oil spill legacy, biogas). Subway. Free except fares. <a href="#day-7">Open →</a></div>
+      <div class="card" data-phase="explain"><div class="lbl">Day 22 · Land Use</div><b>Freshkills Park</b>Salt marsh → landfill → park. Free program; the school provides a bus that stays on site. <a href="#day-22">Open →</a></div>
+      <div class="card" data-phase="elaborate"><div class="lbl">Day 29 · Mining</div><b>Sterling Hill Mine, NJ</b>Underground zinc-mine tour. Charter bus; out-of-state approval. Book by phone. <a href="#day-29">Open →</a></div>
+    </div>
+    <p class="note"><b>If you can only get one full day approved</b>, keep Freshkills: it covers land use, landfill methane (Fossil Fuels) and the reclamation question in Mining. Every flagship day lists a cheaper or shorter swap.</p>
+  </section>
+
+  <section class="block">
+    <div class="goals" data-phase="explain">
+      <h3>By the end of the unit, every student should be able to…</h3>
+      <ul>
+        <li>Everything in the regular unit's three 5E guides (same packet, same PEs).</li>
+        <li>Collect, record and graph real field data (counts, temperatures, species, measurements) and name its limits (one day, one place, small sample).</li>
+        <li>Compare their own data with an official dataset (NYC Community Air Survey, Heat Vulnerability Index, NOAA, i-Tree) and say whether they agree.</li>
+        <li>Use local evidence to evaluate solutions on cost, safety, reliability and impacts on people and ecosystems.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>Day-by-day calendar</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Day</th><th>Strand</th><th>Lesson</th><th>Format</th></tr></thead>
+      <tbody>
+        <tr><td class="num"><a href="#day-1">1</a></td><td>Opening</td><td>The Sustainability Walk</td><td>🥾 Walk</td></tr><tr><td class="num"><a href="#day-2">2</a></td><td>Fossil Fuels</td><td>Death from Fossil Fuels</td><td>In class</td></tr><tr><td class="num"><a href="#day-3">3</a></td><td>Fossil Fuels</td><td>Traffic & Shade Audit: Side Streets vs. 4th Ave</td><td>🥾 Walk</td></tr><tr><td class="num"><a href="#day-4">4</a></td><td>Fossil Fuels</td><td>Health and Fossil Fuels: Making Sense</td><td>In class</td></tr><tr><td class="num"><a href="#day-5">5</a></td><td>Fossil Fuels</td><td>Refining Nuclear Energy for the U.S.</td><td>In class</td></tr><tr><td class="num"><a href="#day-6">6</a></td><td>Fossil Fuels</td><td>Solve, Share, Evaluate + Trip Prep</td><td>In class</td></tr><tr><td class="num"><a href="#day-7">7</a></td><td>Fossil Fuels</td><td>FLAGSHIP 1 · Old Energy vs. New Energy</td><td>⭐ Full-day trip</td></tr><tr><td class="num"><a href="#day-8">8</a></td><td>Fossil Fuels</td><td>Tree Carbon Lab on the Long Meadow</td><td>🥾 Park lab</td></tr><tr><td class="num"><a href="#day-9">9</a></td><td>Fossil Fuels</td><td>Modeling the Carbon Cycle</td><td>In class</td></tr><tr><td class="num"><a href="#day-10">10</a></td><td>Fossil Fuels</td><td>Ocean Acidification Investigation</td><td>In class</td></tr><tr><td class="num"><a href="#day-11">11</a></td><td>Fossil Fuels</td><td>Impacts of CO₂ on Humans and Biodiversity</td><td>In class</td></tr><tr><td class="num"><a href="#day-12">12</a></td><td>Fossil Fuels</td><td>Using Oceans to Capture Carbon</td><td>In class</td></tr><tr><td class="num"><a href="#day-13">13</a></td><td>Fossil Fuels</td><td>Limited Emissions Zones for 4th Ave</td><td>In class</td></tr><tr><td class="num"><a href="#day-14">14</a></td><td>Land Use</td><td>Heat in NYC</td><td>In class</td></tr><tr><td class="num"><a href="#day-15">15</a></td><td>Land Use</td><td>Urban Heat Island Hunt: Park vs. Pavement</td><td>🥾 Park lab</td></tr><tr><td class="num"><a href="#day-16">16</a></td><td>Land Use</td><td>Land Use and Heat: Collecting Data</td><td>In class</td></tr><tr><td class="num"><a href="#day-17">17</a></td><td>Land Use</td><td>Creating Computational Models</td><td>In class</td></tr><tr><td class="num"><a href="#day-18">18</a></td><td>Land Use</td><td>Making Sense of Land Use and Heat</td><td>In class</td></tr><tr><td class="num"><a href="#day-19">19</a></td><td>Land Use</td><td>BioBlitz: Brooklyn's Last Forest vs. the Lawn</td><td>🥾 Park lab</td></tr><tr><td class="num"><a href="#day-20">20</a></td><td>Land Use</td><td>Feedback Loops and Medellín</td><td>In class</td></tr><tr><td class="num"><a href="#day-21">21</a></td><td>Land Use</td><td>Evaluating the Model and Class Consensus</td><td>In class</td></tr><tr><td class="num"><a href="#day-22">22</a></td><td>Land Use</td><td>FLAGSHIP 2 · Freshkills Park, Staten Island</td><td>⭐ Full-day trip</td></tr><tr><td class="num"><a href="#day-23">23</a></td><td>Land Use</td><td>Deforestation of the Amazon</td><td>In class</td></tr><tr><td class="num"><a href="#day-24">24</a></td><td>Land Use</td><td>Return to the Performance Task: Green Roofs</td><td>In class</td></tr><tr><td class="num"><a href="#day-25">25</a></td><td>Mining</td><td>Cancer and Biodiversity Loss</td><td>In class</td></tr><tr><td class="num"><a href="#day-26">26</a></td><td>Mining</td><td>Mining the Cookie: Lab + Costs and Benefits</td><td>In class</td></tr><tr><td class="num"><a href="#day-27">27</a></td><td>Mining</td><td>Mountaintop Removal</td><td>In class</td></tr><tr><td class="num"><a href="#day-28">28</a></td><td>Mining</td><td>Weighing Mountaintop Removal + Trip Prep</td><td>In class</td></tr><tr><td class="num"><a href="#day-29">29</a></td><td>Mining</td><td>FLAGSHIP 3 · Sterling Hill Mine (Ogdensburg, NJ)</td><td>⭐ Full-day trip</td></tr><tr><td class="num"><a href="#day-30">30</a></td><td>Mining</td><td>Minerals of New York</td><td>In class</td></tr><tr><td class="num"><a href="#day-31">31</a></td><td>Mining</td><td>Brownstone Detectives + Mining in New York</td><td>🥾 Walk</td></tr><tr><td class="num"><a href="#day-32">32</a></td><td>Mining</td><td>Renewables or Reclamation?</td><td>In class</td></tr><tr><td class="num"><a href="#day-33">33</a></td><td>Mining</td><td>Arguing for a Solution</td><td>In class</td></tr><tr><td class="num"><a href="#day-34">34</a></td><td>Closing</td><td>Field Portfolio: Building the Evidence Bank</td><td>In class</td></tr><tr><td class="num"><a href="#day-35">35</a></td><td>Closing</td><td>Performance Task: A Sustainability Plan for Our Neighborhood</td><td>In class</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block">
+    <h3>Prep checklist <small>check off as you go · saved on this device</small></h3>
+    <ul class="prep" id="prep">
+      <li><input type="checkbox" id="p1"><label for="p1"><span class="when">8+ weeks out</span><b>Book the three flagships first.</b> Freshkills Park (request form on freshkillspark.org; free; school bus required), Sterling Hill Mining Museum (call to book), and a bus for each. Then fix the strand dates around those days.</label></li><li><input type="checkbox" id="p2"><label for="p2"><span class="when">6 weeks out</span>Start your school's trip-approval paperwork for all three full days. Sterling Hill is <b>out of state</b>; allow extra time. Ask about chaperone ratios and nurse/medication plans.</label></li><li><input type="checkbox" id="p3"><label for="p3"><span class="when">4 weeks out</span>Send one combined family letter for the whole unit: dates for the three full-day trips and a <b>blanket permission slip for walking trips</b> within the neighborhood (if your school allows one). Collect Freshkills waivers.</label></li><li><input type="checkbox" id="p4"><label for="p4"><span class="when">2 weeks out</span>Check gear: IR thermometers (one per group), air thermometers, cloth tape measures, tent stakes and string, clipboards, black/white card squares. Load iNaturalist (or Seek for under-13s) and a decibel app on group phones.</label></li><li><input type="checkbox" id="p5"><label for="p5"><span class="when">2 weeks out</span>Copy the regular Unit 6 packet (Fossil Fuels, Land Use, Mining) and the Performance Task Organizer, plus a Field Journal for each student (one folded booklet: a page per field day).</label></li><li><input type="checkbox" id="p6"><label for="p6"><span class="when">Week of each trip</span>Check the weather and NOAA's East River current prediction (Flagship 1). Confirm buses, times and lunch plans. Print emergency contact lists.</label></li><li><input type="checkbox" id="p7"><label for="p7"><span class="when">Day before each walk</span>Walk the route yourself if you haven't. Have a rain plan ready (listed on each day).</label></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>How this differs from the regular unit</h3>
+    <ul>
+      <li><b>Longer:</b> 35 days instead of about 27 guide days plus Opening and Closing. The extra days are the field days. To save time, two pairs of packet days are compressed (Fossil Fuels Days 2–3 and Mining Days 2–3, both following the regular guides' own compression notes), and Mining's Explain 2 reading shares a day with a short walk.</li>
+      <li><b>Same packet, same keys.</b> Every in-class day links to the regular guide day it comes from. Those guides were written for 50-minute periods; each in-class day here gives the 45-minute cut.</li>
+      <li><b>Field Journal.</b> Students keep every field data sheet in one booklet. It becomes the evidence bank in the Closing.</li>
+      <li><b>Performance Task:</b> unchanged, except that at least three pieces of evidence must be data students collected themselves.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>Ground rules for every field day</h3>
+    <ul>
+      <li><b>Real data only.</b> Students record what they measure, with date, time and conditions. Official data is cited by source. Model outputs (i-Tree, En-ROADS) are called estimates or projections.</li>
+      <li><b>Safety:</b> sidewalks only; never step into traffic; no contact with Gowanus Canal or Newtown Creek water (both Superfund sites); stay with your buddy and group.</li>
+      <li><b>Rain plans</b> are listed on every field day. Full-day trips need a backup date when you book.</li>
+      <li><b>Access:</b> before each trip, check with families and the site about mobility, medical and dietary needs.</li>
+      <li>For directions, transit times and the full permission and safety checklist, open the <a href="field-trips.html">Field Trip Planner</a>.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>Verify before you book</h3>
+    <div class="note">Site details here come from the sites' own pages and from the Field Trip Planner, checked in December 2026. Hours, prices, program rules and transit routes change. Confirm each one with the site before you commit, and check every subway transfer in the MTA trip planner the week of the trip.</div>
+  </section>
+
+  <div class="pager"><span></span><a class="next" href="#day-1"><small>Start</small>Day 1 · The Sustainability Walk →</a></div>
+</div>
+
+<!-- ===================== DAY 1 ===================== -->
+<div class="view" id="day-1" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 1 · Opening · Anchor phenomenon · 🥾 45-min walk</div>
+    <h2>The Sustainability Walk</h2>
+    <p class="q">What evidence of energy use, land use and resource extraction can we find within two blocks of school?</p>
+    <div class="tags"><span class="tag">Right outside school</span><span class="tag">Field Journal p. 1</span><span class="tag">Unit Opening</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Human activity is visible on our own block: burning fuel (traffic, boiler chimneys), changed land (pavement, trees), and mined materials (stone, metal, concrete).</li><li>Each of those connects to one strand of the unit: <b>Fossil Fuels</b>, <b>Land Use</b>, <b>Mining</b>.</li><li>In this version of the unit, students collect their own data and use it in the Performance Task.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–5</div><div><h4>Launch</h4><p>Show the unit driving question: <b>How can we reduce the negative impacts of human activities on the environment while still meeting our needs?</b> Hand out the Field Journal (one folded packet or notebook section per student). Rules: sidewalk only, stay with your group, no touching equipment or stoops.</p><p class="say">"This unit, our neighborhood is the textbook. Today we look. For the next six weeks we measure."</p></div></li>
+      <li><div class="t">5–30</div><div><h4>Three-column hunt</h4><p>Groups walk an assigned loop (7th Ave → 4th or 5th St → 6th Ave and back). In three columns they log what they see: <b>Energy</b> (cars, trucks, buses, fuel-oil fill caps, gas meters, chimneys, heat pumps, solar), <b>Land</b> (paved vs. planted, street trees, tree pits, rain gardens), <b>Materials</b> (brownstone, bluestone, brick, granite curbs, metal, glass). Each group photographs its single best example in each column.</p></div></li>
+      <li><div class="t">30–36</div><div><h4>Walk back</h4><p>On the way back, each student circles the one thing in their journal they think does the most harm, and stars the one that helps.</p></div></li>
+      <li><div class="t">36–43</div><div><h4>Build the Detail Tracker</h4><p>Groups post their circled and starred items on a three-column chart (Fossil Fuels / Land Use / Mining). This chart stays up all unit; students add field data to it after every trip.</p></div></li>
+      <li><div class="t">43–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>Three-column tally (energy, land, materials) for their loop</li><li>One photo per column</li><li>One “harm” and one “help” choice with a reason</li></ul>
+  </section>
+  <div class="note">The <a href="../unit6-sustainable-future/unit6-opening.html">Unit 6 Opening chapter</a> has the global data (WHO deaths, where people are most affected). Assign its “Scale of the Problem” section as reading tonight so students connect the block to the world.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Which column had the most evidence on our block? What does that tell you about our neighborhood?</p></div><div class="card"><div class="lbl">Option B</div><p>Name one thing you saw today that you want to measure later in the unit.</p></div></div>
+  </section>
+  <section class="block">
+    <h3>Homework · drawn model</h3>
+    <div class="hw"><h4>Block Map</h4><p>Draw a bird's-eye map of one block from today's walk. Shade paved surfaces gray and planted ones green, and mark every energy and materials clue with a symbol.</p>    <ul class="checks"><li>A legend with at least 4 symbols</li><li>Rough % paved vs. planted written in the corner</li><li>“I chose…” note: the one change you would make to this block, and why</li></ul></div>
+  </section>
+  <div class="pager"><a href="#overview"><small>Back</small>← Overview</a><a class="next" href="#day-2"><small>Next</small>Day 2 · Death from Fossil Fuels →</a></div>
+</div>
+
+<!-- ===================== DAY 2 ===================== -->
+<div class="view" id="day-2" data-phase="engage" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 2 · Fossil Fuels · Engage · in class</div>
+    <h2>Death from Fossil Fuels</h2>
+    <p class="q">How does burning fossil fuel contribute to environmental causes of death around the world?</p>
+    <div class="tags"><span class="tag">Packet: Fossil Fuels Engage</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-1">Fossil Fuels guide Day 1</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Burning fossil fuels releases air pollution (PM2.5, NOx, SO₂) that causes millions of deaths a year.</li><li>Exposure is not equal: it depends on where you live and how energy is made there.</li><li>Students predict where on our own streets exposure will be highest.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–4</div><div><h4>Do Now</h4><p>From your Field Journal: which spot on yesterday's walk had the most traffic? Who lives or works there?</p></div></li>
+      <li><div class="t">4–30</div><div><h4>Packet Engage</h4><p>Run the Engage from <a href="unit6-fossil-fuels-guide.html#day-1">Fossil Fuels guide Day 1</a> (phenomenon maps, noticings, Domino Discover). Cut to 26 minutes by skipping its Explore 1 launch; that happens on the walk.</p></div></li>
+      <li><div class="t">30–41</div><div><h4>Plan tomorrow's audit</h4><p>Show the walk route: brownstone side street (Zone 1) vs. 4th Ave (Zone 2). Groups predict which zone has more trucks and buses, hotter pavement, louder noise and less tree canopy, and write a <b>claim to test</b>. Assign jobs: counter, thermometer, noise, tree map, recorder.</p></div></li>
+      <li><div class="t">41–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Why might two blocks a few minutes apart have different air quality?</p></div></div>
+  </section>
+  <section class="block">
+    <h3>Homework · drawn model</h3>
+    <div class="hw"><h4>Exposure Sketch</h4><p>Sketch a cross-section of 4th Ave and a side street: buildings, traffic and trees. Draw where exhaust goes and where it collects.</p>    <ul class="checks"><li>Arrows for wind and exhaust</li><li>Label who breathes the most</li><li>“I chose…” note on where you placed the worst air and why</li></ul></div>
+  </section>
+  <div class="pager"><a href="#day-1"><small>Back</small>← Day 1 · The Sustainability Walk</a><a class="next" href="#day-3"><small>Next</small>Day 3 · Traffic & Shade Audit: Side Streets vs. 4th Ave →</a></div>
+</div>
+
+<!-- ===================== DAY 3 ===================== -->
+<div class="view" id="day-3" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 3 · Fossil Fuels · Explore 1 (field) · 🥾 45-min walk</div>
+    <h2>Traffic & Shade Audit: Side Streets vs. 4th Ave</h2>
+    <p class="q">Who on our streets breathes more exhaust, and why?</p>
+    <div class="tags"><span class="tag">Right outside school</span><span class="tag"><a href="field-trips.html#ft-walk-canopy">Planner: Shade Equity &amp; Traffic Audit</a></span><span class="tag">Real data: NYC Community Air Survey</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Students collect side-by-side vehicle, heat, noise and canopy data in two zones.</li><li>Heavy vehicles (trucks, buses) concentrate on arterial roads like 4th Ave.</li><li>They compare their counts with the city's measured air-pollution data for the same streets.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear per group: clipboard, IR thermometer, phone with a decibel app and the <a href="https://tree-map.nycgovparks.org/">NYC Street Tree Map</a>.</p></div></li>
+      <li><div class="t">4–15</div><div><h4>Zone 1 · Side street</h4><p>4th or 5th St between 7th and 6th Aves: 2-minute vehicle count (cars vs. trucks/buses), sidewalk surface temperature, air temperature at 1 m, noise (dB), % of sky covered by canopy. Look up 2 street trees on the Tree Map.</p></div></li>
+      <li><div class="t">15–21</div><div><h4>Walk west</h4><p>Notice street width, building height and tree size changing.</p></div></li>
+      <li><div class="t">21–32</div><div><h4>Zone 2 · 4th Ave</h4><p>Repeat all five measurements from the sidewalk at 4th Ave and 4th–5th St. Never step into the street.</p></div></li>
+      <li><div class="t">32–40</div><div><h4>Walk back</h4></div></li>
+      <li><div class="t">40–45</div><div><h4>Compare</h4><p>Zone 1 vs. Zone 2 on the board. Was the claim supported?</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>2-minute vehicle counts by type, both zones</li><li>Surface and air temperatures, noise, % canopy</li><li>Two Street Tree Map entries (species, trunk diameter, listed benefits)</li></ul>
+  </section>
+  <div class="note">Safety: count from the sidewalk only; one adult at each end of the group on 4th Ave. Rain plan: run the count from the school windows facing the busiest street and use the city data only.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Use one number from each zone to support or reject your group's claim.</p></div></div>
+  </section>
+  <section class="block">
+    <h3>Homework · drawn model</h3>
+    <div class="hw"><h4>Compare to the City</h4><p>Look up our two zones on the NYC Environment &amp; Health Data Portal's <a href="https://a816-dohbesp.nyc.gov/IndicatorPublic/">NYC Community Air Survey</a> maps (fine particles or NO₂). Draw a two-bar graph: our truck/bus count vs. the city's pollution level for each zone.</p>    <ul class="checks"><li>Units on both axes</li><li>Source written under the graph</li><li>“I chose…” note: does the city data agree with our count?</li></ul></div>
+  </section>
+  <div class="pager"><a href="#day-2"><small>Back</small>← Day 2 · Death from Fossil Fuels</a><a class="next" href="#day-4"><small>Next</small>Day 4 · Health and Fossil Fuels: Making Sense →</a></div>
+</div>
+
+<!-- ===================== DAY 4 ===================== -->
+<div class="view" id="day-4" data-phase="explore" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 4 · Fossil Fuels · Explore 1 → Explain 1 · in class</div>
+    <h2>Health and Fossil Fuels: Making Sense</h2>
+    <p class="q">Why do different places have different death rates from fossil-fuel air pollution?</p>
+    <div class="tags"><span class="tag">Packet: Health and Fossil Fuels Investigation + Making Sense</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-2">Fossil Fuels guide Day 2</a> and <a href="unit6-fossil-fuels-guide.html#day-3">Day 3</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Death rates depend on how much fossil fuel is burned and how (energy mix, vehicles, regulation).</li><li>France burns less fossil fuel for electricity than the U.S. because of nuclear power.</li><li>Our street-level data is a small-scale version of the global pattern.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–4</div><div><h4>Do Now</h4><p>Share your “Compare to the City” graph with a partner. Agree or disagree?</p></div></li>
+      <li><div class="t">4–30</div><div><h4>Investigation (compressed)</h4><p>Run the packet investigation from <a href="unit6-fossil-fuels-guide.html#day-2">Fossil Fuels guide Day 2</a>. Jigsaw the country data so each group handles fewer cases.</p></div></li>
+      <li><div class="t">30–42</div><div><h4>Making Sense</h4><p>Making Sense questions from <a href="unit6-fossil-fuels-guide.html#day-3">Fossil Fuels guide Day 3</a>. Add one prompt: <i>How is 4th Ave vs. a side street like the U.S. vs. France?</i> (Both: where more fuel is burned near people, health outcomes are worse.)</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <div class="note">This day combines the regular Days 2–3. If students need the full investigation, take two days and treat the walk data as a warm-up.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Name one factor that explains the global pattern and one that explains our 4th Ave data.</p></div></div>
+  </section>
+  <section class="block">
+    <h3>Homework · drawn model</h3>
+    <div class="hw"><h4>Two-Scale Model</h4><p>Draw one model with two panels: the world (U.S. vs. France) and our street (4th Ave vs. side street). Use the same symbols for fuel burned, pollution and health.</p>    <ul class="checks"><li>Same legend for both panels</li><li>One number from class data on each panel</li><li>“I chose…” note on what the two scales share</li></ul></div>
+  </section>
+  <div class="pager"><a href="#day-3"><small>Back</small>← Day 3 · Traffic & Shade Audit: Side Streets vs. 4th Ave</a><a class="next" href="#day-5"><small>Next</small>Day 5 · Refining Nuclear Energy for the U.S. →</a></div>
+</div>
+
+<!-- ===================== DAY 5 ===================== -->
+<div class="view" id="day-5" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 5 · Fossil Fuels · Explain 1 · in class</div>
+    <h2>Refining Nuclear Energy for the U.S.</h2>
+    <p class="q">How can we apply solutions used in France to the United States in order to reduce deaths?</p>
+    <div class="tags"><span class="tag">Packet: Read-Generate-Sort-Solve</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-4">Fossil Fuels guide Day 4</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written in the regular guide; it sets up the energy-solutions trip.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>From the regular guide's options.</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Read-Generate-Sort-Solve</h4><p>Run <a href="unit6-fossil-fuels-guide.html#day-4">Fossil Fuels guide Day 4</a> as written, cutting its 50-minute plan to 39 minutes (the regular guide moves the item marked <i>flex</i> to homework).</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Trip preview</h4><p>Tell students that in two days they'll see other clean-energy options (tidal, geothermal, solar, Passive House) and an old oil-spill site. Hand out permission-slip reminders.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>What is one constraint that makes nuclear energy hard to expand in the U.S.?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-4"><small>Back</small>← Day 4 · Health and Fossil Fuels: Making Sense</a><a class="next" href="#day-6"><small>Next</small>Day 6 · Solve, Share, Evaluate + Trip Prep →</a></div>
+</div>
+
+<!-- ===================== DAY 6 ===================== -->
+<div class="view" id="day-6" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 6 · Fossil Fuels · Explain 1 · in class</div>
+    <h2>Solve, Share, Evaluate + Trip Prep</h2>
+    <p class="q">How could nuclear energy be refined or modified to fit the needs of the United States?</p>
+    <div class="tags"><span class="tag">Packet: Solve, Idea Carousel</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-5">Fossil Fuels guide Day 5</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Students refine one energy solution and judge it on cost, safety and reliability.</li><li>They leave with a data sheet for tomorrow's trip: the same three criteria for each energy source they will see.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Rank coal, natural gas, nuclear, solar and wind on <b>reliability</b>. Explain the top one.</p></div></li>
+      <li><div class="t">3–33</div><div><h4>Solve + Idea Carousel</h4><p>Run the Solve and Idea Carousel from <a href="unit6-fossil-fuels-guide.html#day-5">Fossil Fuels guide Day 5</a>.</p></div></li>
+      <li><div class="t">33–43</div><div><h4>Trip briefing</h4><p>Hand out the trip data sheet: a table with rows <b>oil (Newtown Creek)</b>, <b>biogas from sewage</b>, <b>tidal</b>, <b>geothermal</b>, <b>solar</b>, <b>Passive House</b> and columns <b>cost · safety · reliability · health/land impact · evidence I saw</b>. Go over meeting time, train route, buddy pairs, lunch and the no-contact rule for creek water.</p></div></li>
+      <li><div class="t">43–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Write one question you want answered on tomorrow's trip.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-5"><small>Back</small>← Day 5 · Refining Nuclear Energy for the U.S.</a><a class="next" href="#day-7"><small>Next</small>Day 7 · FLAGSHIP 1 · Old Energy vs. New Energy →</a></div>
+</div>
+
+<!-- ===================== DAY 7 ===================== -->
+<div class="view" id="day-7" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 7 · Fossil Fuels · Elaborate (field) · ⭐ Full-day trip (subway + tram)</div>
+    <h2>FLAGSHIP 1 · Old Energy vs. New Energy</h2>
+    <p class="q">What did fossil fuels cost one NYC neighborhood, and what could replace them?</p>
+    <div class="tags"><span class="tag"><a href="field-trips.html#ft-roosevelt">Planner: Roosevelt Island</a></span><span class="tag"><a href="field-trips.html#ft-newtown">Planner: Newtown Creek</a></span><span class="tag">No bus needed</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Greenpoint's Newtown Creek shows the long-term health and land costs of oil: an estimated 17–30 million gallons leaked from refineries and storage over decades (NYSDEC), and the creek is an EPA Superfund site.</li><li>The DEP plant next door turns sewage sludge into biogas in its “digester eggs”: energy recovered from waste.</li><li>On Roosevelt Island, the East River is a tidal strait. Verdant Power's turbines there were the first grid-connected tidal array in the U.S. Cornell Tech's campus uses solar, deep geothermal wells and a Passive House tower.</li><li>Every option has tradeoffs in cost, safety and reliability.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>full day · clock times (adjust to your bell schedule)</small></h3>
+    <ol class="sched">
+      <li><div class="t">8:50</div><div><h4>Leave school</h4><p>Walk to the F/G 7 Av station (7th Ave &amp; 9th St). Uptown F to Lexington Av/63 St, walk 4 blocks to 59th St &amp; 2nd Ave.</p></div></li>
+      <li><div class="t">9:45</div><div><h4>Tram crossing</h4><p>Ride the Roosevelt Island Tramway (regular OMNY fare). From the cabin, spot current streaks and eddies.</p></div></li>
+      <li><div class="t">10:00</div><div><h4>Stop 1 · Tidal strait</h4><p>East promenade near the north end of the East Channel. Time a floating object over 20 m to estimate surface current speed. Check direction against NOAA's current prediction for the East River. Data sheet row: tidal.</p></div></li>
+      <li><div class="t">10:40</div><div><h4>Stop 2 · Cornell Tech net-zero walk</h4><p>Public plaza around the Bloomberg Center and The House. Diagram the solar canopy, geothermal wells and Passive House design. Data sheet rows: solar, geothermal, Passive House.</p></div></li>
+      <li><div class="t">11:30</div><div><h4>Lunch</h4><p>FDR Four Freedoms Park or the Cornell Tech lawns (confirm group rules when you plan).</p></div></li>
+      <li><div class="t">12:15</div><div><h4>Travel to Greenpoint</h4><p>F one stop to 21 St–Queensbridge, walk about 15 minutes to Court Sq, G two stops to Greenpoint Av. <b>Check this transfer in the MTA trip planner before the trip</b>; service changes are common.</p></div></li>
+      <li><div class="t">13:00</div><div><h4>Stop 3 · Newtown Creek Nature Walk</h4><p>Free DEP Nature Walk beside the digester eggs. Read the history panels; build a timeline (marsh → industry → spill → cleanup). Data sheet rows: oil, biogas. No contact with creek water.</p></div></li>
+      <li><div class="t">13:45</div><div><h4>Criteria circle</h4><p>Groups rank all six energy options on cost, safety and reliability, using what they saw.</p></div></li>
+      <li><div class="t">14:05</div><div><h4>G train home</h4><p>Greenpoint Av → 7 Av, direct. Back at school about 14:45.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>Current-speed estimate and tide direction vs. NOAA prediction</li><li>Diagram of three clean-energy systems on one campus</li><li>Newtown Creek timeline</li><li>Completed six-row criteria table</li></ul>
+  </section>
+  <div class="fe-swap"><span class="lbl">Swap option · Harbor Lab (full day)</span>Swap in <a href="field-trips.html#ft-governors">The Harbor Lab</a> (Battery sea-level gauge, Billion Oyster Project on Governors Island) if you would rather spend the flagship on ocean carbon. It fits best as Day 12 (Elaborate: Using Oceans to Capture Carbon).</div>
+  <div class="fe-swap"><span class="lbl">Swap option · Short on days</span>Run either half alone as a half-day trip: Roosevelt Island in the morning, or Newtown Creek in the afternoon.</div>
+  <div class="note">Book: no reservation is needed for the tram, the Cornell Tech plaza or the Nature Walk, but ask DEP education whether they currently run plant tours. Check NOAA's current prediction the night before so you know whether the East River will be flooding or ebbing during Stop 1.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Who paid the costs of oil in Greenpoint, and who got the benefits?</p></div><div class="card"><div class="lbl">Option B</div><p>Which new-energy option you saw would work best for our neighborhood? Name one tradeoff.</p></div></div>
+  </section>
+  <section class="block">
+    <h3>Homework · drawn model</h3>
+    <div class="hw"><h4>Energy Tradeoff Poster (half page)</h4><p>Pick two energy sources from today. Draw each one as a simple system diagram (input → process → electricity or heat → waste).</p>    <ul class="checks"><li>Cost, safety and reliability rating for each</li><li>One thing you saw that you could not have learned from a reading</li><li>“I chose…” note: which one you'd fund for Park Slope</li></ul></div>
+  </section>
+  <div class="pager"><a href="#day-6"><small>Back</small>← Day 6 · Solve, Share, Evaluate + Trip Prep</a><a class="next" href="#day-8"><small>Next</small>Day 8 · Tree Carbon Lab on the Long Meadow →</a></div>
+</div>
+
+<!-- ===================== DAY 8 ===================== -->
+<div class="view" id="day-8" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 8 · Fossil Fuels · Explore 2 launch (field) · 🥾 45-min park lab</div>
+    <h2>Tree Carbon Lab on the Long Meadow</h2>
+    <p class="q">How much carbon is stored in one tree, and where does it go if the tree is cut?</p>
+    <div class="tags"><span class="tag"><a href="field-trips.html#ft-pp-bio">Planner: BioBlitz + Giant Tree Carbon</a></span><span class="tag">Prospect Park, 3rd St entrance</span><span class="tag">USDA i-Tree MyTree</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Trees are a carbon <b>reservoir</b>: they take CO₂ from the air and store it as wood.</li><li>Trunk diameter at breast height (1.37 m) predicts how much carbon a tree stores.</li><li>This is the biosphere box in tomorrow's carbon-cycle model.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear per group: cloth tape measure, clipboard, phone.</p></div></li>
+      <li><div class="t">4–9</div><div><h4>Walk</h4><p>East on 4th St, one block north to the 3rd St entrance.</p></div></li>
+      <li><div class="t">9–28</div><div><h4>Measure 3 trees</h4><p>Along the Long Meadow tree line, each group measures the circumference of 3 trees of different sizes at 1.37 m and calculates diameter (circumference ÷ π). Identify the species with iNaturalist or the park signs.</p></div></li>
+      <li><div class="t">28–34</div><div><h4>Run i-Tree</h4><p>Enter species and diameter in <a href="https://mytree.itreetools.org/">i-Tree MyTree</a> (USDA Forest Service). Record the carbon it reports.</p></div></li>
+      <li><div class="t">34–39</div><div><h4>Walk back</h4></div></li>
+      <li><div class="t">39–45</div><div><h4>Class table</h4><p>Plot diameter vs. stored carbon for every class tree. Is the relationship a straight line?</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>Species, circumference and diameter for 3 trees</li><li>i-Tree carbon estimate for each tree</li><li>Class scatter plot</li></ul>
+  </section>
+  <div class="note">i-Tree outputs are <b>model estimates</b> built on measured tree data, not direct measurements; students should write “i-Tree estimates…”. Rain plan: measure street trees on 4th St from the sidewalk.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>If the largest tree we measured were cut down and burned, where would its carbon go?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-7"><small>Back</small>← Day 7 · FLAGSHIP 1 · Old Energy vs. New Energy</a><a class="next" href="#day-9"><small>Next</small>Day 9 · Modeling the Carbon Cycle →</a></div>
+</div>
+
+<!-- ===================== DAY 9 ===================== -->
+<div class="view" id="day-9" data-phase="explore" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 9 · Fossil Fuels · Explore 2 · in class</div>
+    <h2>Modeling the Carbon Cycle</h2>
+    <p class="q">How do changes in one carbon reservoir affect others?</p>
+    <div class="tags"><span class="tag">Packet: Carbon Cycle Model</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-6">Fossil Fuels guide Day 6</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written; students place their tree data in the biosphere reservoir.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Which of yesterday's trees stored the most carbon? Why?</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Carbon cycle model</h4><p>Run <a href="unit6-fossil-fuels-guide.html#day-6">Fossil Fuels guide Day 6</a>. When groups draw the biosphere reservoir, they add one arrow labeled with the class's biggest tree and its stored carbon.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Burning fossil fuel moves carbon from which reservoir to which?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-8"><small>Back</small>← Day 8 · Tree Carbon Lab on the Long Meadow</a><a class="next" href="#day-10"><small>Next</small>Day 10 · Ocean Acidification Investigation →</a></div>
+</div>
+
+<!-- ===================== DAY 10 ===================== -->
+<div class="view" id="day-10" data-phase="explore" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 10 · Fossil Fuels · Explore 2 · in class</div>
+    <h2>Ocean Acidification Investigation</h2>
+    <p class="q">How does excess carbon affect oceans?</p>
+    <div class="tags"><span class="tag">Packet: Ocean Acidification</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-7">Fossil Fuels guide Day 7</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>From the regular guide.</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Lab</h4><p>Run <a href="unit6-fossil-fuels-guide.html#day-7">Fossil Fuels guide Day 7</a>.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <div class="fe-swap"><span class="lbl">Swap option · Green-Wood acid-rain lab (optional)</span>The <a href="field-trips.html#ft-gw-stones">Gravestone Weathering lab</a> at Green-Wood tests the same carbonate chemistry on 180 years of dated marble and granite. Run its morning as a half day here, or save its afternoon quarry section for Mining.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Why does acid dissolve shells and marble but not granite?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-9"><small>Back</small>← Day 9 · Modeling the Carbon Cycle</a><a class="next" href="#day-11"><small>Next</small>Day 11 · Impacts of CO₂ on Humans and Biodiversity →</a></div>
+</div>
+
+<!-- ===================== DAY 11 ===================== -->
+<div class="view" id="day-11" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 11 · Fossil Fuels · Explain 2 · in class</div>
+    <h2>Impacts of CO₂ on Humans and Biodiversity</h2>
+    <p class="q">How do the ways burning fossil fuels impacts natural systems combine to impact human health?</p>
+    <div class="tags"><span class="tag">Packet: Impacts of CO₂</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-8">Fossil Fuels guide Day 8</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. The concept map now includes local evidence: 4th Ave counts, Newtown Creek and tree carbon.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Name one direct and one indirect health effect of burning fossil fuels.</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Concept map</h4><p>Run <a href="unit6-fossil-fuels-guide.html#day-8">Fossil Fuels guide Day 8</a>. Require <b>at least two nodes from our own field data</b> on each group's map.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Which link on your concept map is supported by data we collected ourselves?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-10"><small>Back</small>← Day 10 · Ocean Acidification Investigation</a><a class="next" href="#day-12"><small>Next</small>Day 12 · Using Oceans to Capture Carbon →</a></div>
+</div>
+
+<!-- ===================== DAY 12 ===================== -->
+<div class="view" id="day-12" data-phase="elaborate" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 12 · Fossil Fuels · Elaborate · in class</div>
+    <h2>Using Oceans to Capture Carbon</h2>
+    <p class="q">How can we design and refine solutions to reduce the impacts of human activities on natural systems?</p>
+    <div class="tags"><span class="tag">Packet: Elaborate</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-9">Fossil Fuels guide Day 9</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>From the regular guide.</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Elaborate</h4><p>Run <a href="unit6-fossil-fuels-guide.html#day-9">Fossil Fuels guide Day 9</a>.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <div class="fe-swap"><span class="lbl">Swap option · Harbor Lab</span>If you chose <a href="field-trips.html#ft-governors">The Harbor Lab</a> as Flagship 1, run it today. Then do this Elaborate reading as homework and discuss it the next morning.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>What is one risk of using the ocean to store carbon?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-11"><small>Back</small>← Day 11 · Impacts of CO₂ on Humans and Biodiversity</a><a class="next" href="#day-13"><small>Next</small>Day 13 · Limited Emissions Zones for 4th Ave →</a></div>
+</div>
+
+<!-- ===================== DAY 13 ===================== -->
+<div class="view" id="day-13" data-phase="evaluate" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 13 · Fossil Fuels · Evaluate · in class</div>
+    <h2>Limited Emissions Zones for 4th Ave</h2>
+    <p class="q">How can we reduce the number of deaths from pollution generated by burning fossil fuels?</p>
+    <div class="tags"><span class="tag">PT Organizer: Evaluating and Refining Limited Emissions Zones</span><span class="tag">Keys: <a href="unit6-fossil-fuels-guide.html#day-10">Fossil Fuels guide Day 10</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Students evaluate a Limited Emissions Zone for a new context. In this version the context is <b>4th Ave</b>, using their own Day 3 counts.</li><li>They name who benefits, who pays and what the zone leaves unsolved.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Pull out your Day 3 traffic data. How many trucks and buses did Zone 2 have in 2 minutes?</p></div></li>
+      <li><div class="t">3–14</div><div><h4>Reading</h4><p>Paris and NYC texts from <a href="unit6-fossil-fuels-guide.html#day-10">Fossil Fuels guide Day 10</a>.</p></div></li>
+      <li><div class="t">14–38</div><div><h4>PT Organizer Steps 1–4 + Reflect</h4><p>Students complete the PTO task. Step 2 (“Use a Model”): scale their 2-minute truck/bus count to an hour and estimate how many vehicles a zone would remove. Step 3: weigh drivers' and residents' costs.</p></div></li>
+      <li><div class="t">38–45</div><div><h4>Strand wrap</h4><p>Add one card to the Detail Tracker: the best Fossil Fuels evidence we collected ourselves.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Would a Limited Emissions Zone on 4th Ave help more people than one in Midtown? Use one number.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-12"><small>Back</small>← Day 12 · Using Oceans to Capture Carbon</a><a class="next" href="#day-14"><small>Next</small>Day 14 · Heat in NYC →</a></div>
+</div>
+
+<!-- ===================== DAY 14 ===================== -->
+<div class="view" id="day-14" data-phase="engage" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 14 · Land Use · Engage · in class</div>
+    <h2>Heat in NYC</h2>
+    <p class="q">How is heat impacting the health of New Yorkers?</p>
+    <div class="tags"><span class="tag">Packet: Land Use Engage</span><span class="tag">Keys: <a href="unit6-land-use-guide.html#day-1">Land Use guide Day 1</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Heat kills more New Yorkers than any other type of weather event, and the risk is not equal across neighborhoods.</li><li>Students predict which surfaces near school are hottest.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Look at your Opening block map. Which part would be hottest at 3 p.m. in July?</p></div></li>
+      <li><div class="t">3–33</div><div><h4>Packet Engage</h4><p>Run <a href="unit6-land-use-guide.html#day-1">Land Use guide Day 1</a>, ending before its homework.</p></div></li>
+      <li><div class="t">33–42</div><div><h4>Plan the Heat Island Hunt</h4><p>Groups predict surface temperatures for asphalt, concrete, sunlit grass, shaded grass and tree bark, and rank them.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Which neighborhood features make heat more dangerous?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-13"><small>Back</small>← Day 13 · Limited Emissions Zones for 4th Ave</a><a class="next" href="#day-15"><small>Next</small>Day 15 · Urban Heat Island Hunt: Park vs. Pavement →</a></div>
+</div>
+
+<!-- ===================== DAY 15 ===================== -->
+<div class="view" id="day-15" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 15 · Land Use · Explore (field) · 🥾 45-min park lab</div>
+    <h2>Urban Heat Island Hunt: Park vs. Pavement</h2>
+    <p class="q">How much hotter is pavement than park, right next to our school?</p>
+    <div class="tags"><span class="tag"><a href="field-trips.html#ft-pp-heat">Planner: Heat Island Hunt</a></span><span class="tag">Prospect Park, 3rd St entrance</span><span class="tag">Real data: NYC Heat Vulnerability Index</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Surface type controls how hot a spot gets: dark, paved and sunlit surfaces are hottest; shaded vegetation is coolest.</li><li>Dark surfaces absorb more sunlight (low albedo).</li><li>Students' own data is the starting point for tomorrow's land-use model.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–4</div><div><h4>Leave</h4><p>Gear per group: IR thermometer, air thermometer, black and white card squares, phone camera.</p></div></li>
+      <li><div class="t">4–10</div><div><h4>Street readings</h4><p>Before entering the park: sunlit asphalt (from the curb), concrete sidewalk, and air temperature at 1 m in shade.</p></div></li>
+      <li><div class="t">10–28</div><div><h4>Park microclimates</h4><p>Sunlit grass, shaded grass, tree bark, sunny path. Black and white cards side by side in sun for 5 minutes.</p></div></li>
+      <li><div class="t">28–33</div><div><h4>Leaderboard</h4><p>Hottest and coolest readings into one class table.</p></div></li>
+      <li><div class="t">33–38</div><div><h4>Walk back</h4></div></li>
+      <li><div class="t">38–45</div><div><h4>Graph</h4><p>Bar graph by surface type.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>3-reading average surface temperature for 5 land covers</li><li>Black vs. white card temperatures</li><li>Date, time, sky cover</li></ul>
+  </section>
+  <div class="note">Best on a sunny day. On a cloudy day the spread will be small; say so and compare with the regular guide's data.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Which surface would you replace to cool the neighborhood, and what is the tradeoff?</p></div></div>
+  </section>
+  <section class="block">
+    <h3>Homework · drawn model</h3>
+    <div class="hw"><h4>Hot Spot Map</h4><p>Look up our community district on the <a href="https://a816-dohbesp.nyc.gov/IndicatorPublic/data-features/hvi/">NYC Heat Vulnerability Index</a>. Draw a two-panel picture: our measured surfaces (left) and the city's HVI score for our area compared with the highest-risk area (right).</p>    <ul class="checks"><li>Our hottest and coolest readings labeled</li><li>HVI score and source written</li><li>“I chose…” note: one reason our area's risk differs from the highest-risk area</li></ul></div>
+  </section>
+  <div class="pager"><a href="#day-14"><small>Back</small>← Day 14 · Heat in NYC</a><a class="next" href="#day-16"><small>Next</small>Day 16 · Land Use and Heat: Collecting Data →</a></div>
+</div>
+
+<!-- ===================== DAY 16 ===================== -->
+<div class="view" id="day-16" data-phase="explore" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 16 · Land Use · Explore · in class</div>
+    <h2>Land Use and Heat: Collecting Data</h2>
+    <p class="q">How has the change in land use in New York City over the past 400 years contributed to the heat island effect?</p>
+    <div class="tags"><span class="tag">Packet: Land Use and Heat data</span><span class="tag">Keys: <a href="unit6-land-use-guide.html#day-2">Land Use guide Day 2</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. Students compare the packet's neighborhood data with their own surface readings.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>What was the gap between our hottest and coolest reading?</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Data collection</h4><p>Run <a href="unit6-land-use-guide.html#day-2">Land Use guide Day 2</a>.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Does our own data agree with the packet's pattern? Give one number from each.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-15"><small>Back</small>← Day 15 · Urban Heat Island Hunt: Park vs. Pavement</a><a class="next" href="#day-17"><small>Next</small>Day 17 · Creating Computational Models →</a></div>
+</div>
+
+<!-- ===================== DAY 17 ===================== -->
+<div class="view" id="day-17" data-phase="explore" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 17 · Land Use · Explore · in class</div>
+    <h2>Creating Computational Models</h2>
+    <p class="q">Can we write rules that predict how much hotter each neighborhood is?</p>
+    <div class="tags"><span class="tag">Packet: Computational Model</span><span class="tag">Keys: <a href="unit6-land-use-guide.html#day-3">Land Use guide Day 3</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. Test the class's rule on our own block: does it predict that 4th Ave is hotter than a side street?</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>From the regular guide.</p></div></li>
+      <li><div class="t">3–40</div><div><h4>Model building</h4><p>Run <a href="unit6-land-use-guide.html#day-3">Land Use guide Day 3</a>.</p></div></li>
+      <li><div class="t">40–45</div><div><h4>Test on our block</h4><p>Plug our Day 3 canopy estimates into the class rule. Does it match what we measured?</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>What is one thing our model leaves out?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-16"><small>Back</small>← Day 16 · Land Use and Heat: Collecting Data</a><a class="next" href="#day-18"><small>Next</small>Day 18 · Making Sense of Land Use and Heat →</a></div>
+</div>
+
+<!-- ===================== DAY 18 ===================== -->
+<div class="view" id="day-18" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 18 · Land Use · Explore → Explain · in class</div>
+    <h2>Making Sense of Land Use and Heat</h2>
+    <p class="q">What did our model show, and what is it missing?</p>
+    <div class="tags"><span class="tag">Keys: <a href="unit6-land-use-guide.html#day-4">Land Use guide Day 4</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>From the regular guide.</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Making sense</h4><p>Run <a href="unit6-land-use-guide.html#day-4">Land Use guide Day 4</a>. In the BioBlitz preview at the end, ask: “Heat is one cost of paving. What else do we lose?”</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Besides heat, what is lost when land is paved?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-17"><small>Back</small>← Day 17 · Creating Computational Models</a><a class="next" href="#day-19"><small>Next</small>Day 19 · BioBlitz: Brooklyn's Last Forest vs. the Lawn →</a></div>
+</div>
+
+<!-- ===================== DAY 19 ===================== -->
+<div class="view" id="day-19" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 19 · Land Use · Explain (field) · 🥾 90-min lab day (or 45-min version)</div>
+    <h2>BioBlitz: Brooklyn's Last Forest vs. the Lawn</h2>
+    <p class="q">How does the way land is used change how much life it supports?</p>
+    <div class="tags"><span class="tag"><a href="field-trips.html#ft-pp-bio">Planner: BioBlitz</a></span><span class="tag">Prospect Park Ravine</span><span class="tag">iNaturalist</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Forest has more species and more vegetation layers than mowed lawn.</li><li>Land-use change (forest → lawn → pavement) lowers biodiversity in steps.</li><li>Students' observations go into iNaturalist, where scientists can use them.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>90-min lab day</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–5</div><div><h4>Brief</h4><p>Gear per group: 4 tent stakes, 20 m string, phone with iNaturalist (Seek for students under 13), hand lens.</p></div></li>
+      <li><div class="t">5–12</div><div><h4>Walk</h4><p>3rd St entrance to the Long Meadow.</p></div></li>
+      <li><div class="t">12–27</div><div><h4>Plot 1 · Mowed lawn</h4><p>5 m × 5 m plot. Count distinct species and photograph each new one.</p></div></li>
+      <li><div class="t">27–40</div><div><h4>Walk to the Ravine</h4></div></li>
+      <li><div class="t">40–60</div><div><h4>Plot 2 · Forest</h4><p>Same plot size. Count species and vegetation layers (canopy, understory, shrub, ground).</p></div></li>
+      <li><div class="t">60–68</div><div><h4>Tally</h4><p>Species richness and layers for both plots.</p></div></li>
+      <li><div class="t">68–83</div><div><h4>Walk back</h4></div></li>
+      <li><div class="t">83–90</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>Species count and photos for both plots</li><li>Vegetation layers for both plots</li><li>iNaturalist uploads</li></ul>
+  </section>
+  <div class="fe-swap"><span class="lbl">Swap option · 45-minute version</span>No lab day? Compare the lawn with the wooded edge of the Long Meadow instead of the Ravine (see the planner's 45-minute schedule).</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>If the forest plot were paved, which organisms would disappear first? What would happen to local heat?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-18"><small>Back</small>← Day 18 · Making Sense of Land Use and Heat</a><a class="next" href="#day-20"><small>Next</small>Day 20 · Feedback Loops and Medellín →</a></div>
+</div>
+
+<!-- ===================== DAY 20 ===================== -->
+<div class="view" id="day-20" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 20 · Land Use · Explain · in class</div>
+    <h2>Feedback Loops and Medellín</h2>
+    <p class="q">How does land use in New York City contribute to heat-related deaths?</p>
+    <div class="tags"><span class="tag">Keys: <a href="unit6-land-use-guide.html#day-5">Land Use guide Day 5</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. Compare Medellín's green corridors with our 4th Ave canopy data.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Lawn vs. forest: how many more species did the forest have?</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Explain</h4><p>Run <a href="unit6-land-use-guide.html#day-5">Land Use guide Day 5</a>. When students read about Medellín's green corridors, ask: “Where would a corridor go near our school?”</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Draw a feedback loop that includes one thing we measured.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-19"><small>Back</small>← Day 19 · BioBlitz: Brooklyn's Last Forest vs. the Lawn</a><a class="next" href="#day-21"><small>Next</small>Day 21 · Evaluating the Model and Class Consensus →</a></div>
+</div>
+
+<!-- ===================== DAY 21 ===================== -->
+<div class="view" id="day-21" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 21 · Land Use · Explain · in class</div>
+    <h2>Evaluating the Model and Class Consensus</h2>
+    <p class="q">How can increasing or decreasing green space create or interrupt feedback loops?</p>
+    <div class="tags"><span class="tag">Keys: <a href="unit6-land-use-guide.html#day-6">Land Use guide Day 6</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written, then brief the Freshkills trip.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>From the regular guide.</p></div></li>
+      <li><div class="t">3–35</div><div><h4>Class Consensus</h4><p>Run <a href="unit6-land-use-guide.html#day-6">Land Use guide Day 6</a>, ending at 35 minutes.</p></div></li>
+      <li><div class="t">35–45</div><div><h4>Trip briefing</h4><p>Freshkills: from salt marsh to the world's largest landfill to a park. Hand out the data sheet (land-use timeline, cap layers, gas vents, grassland species count, wind and surface temperatures). Review bus rules, waivers, lunch and weather plan.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Predict: will a park built on garbage have more or fewer species than our lawn plot?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-20"><small>Back</small>← Day 20 · Feedback Loops and Medellín</a><a class="next" href="#day-22"><small>Next</small>Day 22 · FLAGSHIP 2 · Freshkills Park, Staten Island →</a></div>
+</div>
+
+<!-- ===================== DAY 22 ===================== -->
+<div class="view" id="day-22" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 22 · Land Use · Elaborate (field) · ⭐ Full-day trip (charter or school bus)</div>
+    <h2>FLAGSHIP 2 · Freshkills Park, Staten Island</h2>
+    <p class="q">Can damaged land be turned back into something that supports people and ecosystems?</p>
+    <div class="tags"><span class="tag"><a href="https://freshkillspark.org/education-lesson-pla/field-trips">Freshkills Park field trips</a></span><span class="tag">Free program · outdoors · request ahead</span><span class="tag">Bus must stay on site</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Fresh Kills was a tidal salt marsh, then New York City's main landfill until 2001, and is now being turned into a park.</li><li>Capping, gas collection and replanting <b>stabilize</b> the land; the buried waste still has to be managed for decades.</li><li>Restored grassland supports birds and pollinators, but it is a different ecosystem than the original marsh.</li><li>The landfill also connects back to Fossil Fuels: decomposing trash makes methane, a greenhouse gas.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>full day · clock times (adjust to your bell schedule and booking)</small></h3>
+    <ol class="sched">
+      <li><div class="t">8:45</div><div><h4>Board the bus</h4><p>Head count; waivers collected. Over the Verrazzano-Narrows Bridge to Staten Island (check travel time with your bus company).</p></div></li>
+      <li><div class="t">9:30</div><div><h4>Educator-led program</h4><p>Freshkills Park Alliance field trip (book through their request form). Ask the educator to include the land-use timeline, the landfill cap and gas system, and the grassland ecology.</p></div></li>
+      <li><div class="t">11:30</div><div><h4>Student data loop</h4><p>With the educator's OK: species count in a grassland plot (same 5 m × 5 m method as the BioBlitz), surface temperatures (grass vs. gravel or path), wind on the mound vs. lower ground, and photos of gas wells or vents.</p></div></li>
+      <li><div class="t">12:15</div><div><h4>Lunch</h4><p>Only where the Alliance says groups may eat; closed sections of the park are off-limits for lunch.</p></div></li>
+      <li><div class="t">12:45</div><div><h4>Criteria circle</h4><p>On site, groups rate landfill-to-park reclamation on cost, safety, reliability and benefit to people and ecosystems. Compare with the lawn and forest from the BioBlitz.</p></div></li>
+      <li><div class="t">13:30</div><div><h4>Bus back</h4><p>Back at school around 14:15, traffic permitting.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>Land-use timeline (marsh → landfill → park)</li><li>Grassland species count vs. our lawn and forest plots</li><li>Surface temperatures and wind readings</li><li>Criteria rating for reclamation</li></ul>
+  </section>
+  <div class="fe-swap"><span class="lbl">Swap option · No bus budget</span>Use <a href="field-trips.html#ft-shirley-chisholm">Shirley Chisholm State Park</a> (Brooklyn's capped landfill, subway + bus, open daily) or <a href="field-trips.html#ft-jamaica-bay">Jamaica Bay Wildlife Refuge</a> (salt-marsh loss and repair, subway). Both work with the same data sheet.</div>
+  <div class="fe-swap"><span class="lbl">Swap option · Green-roof half day</span>If you can add a half day, <a href="field-trips.html#ft-city-growers">City Growers at Brooklyn Grange</a> (April–October) gives students their own rooftop data for the Day 24 green-roof Evaluate.</div>
+  <div class="note">Freshkills Park's field-trip page (updated January 2026) says trips are free, outdoors, and run year-round, but are canceled for bad weather. The school must provide the transportation, and the bus has to stay on site for the whole trip. Every participant needs a signed waiver. Request the trip early and contact <a href="mailto:education@freshkillspark.org">education@freshkillspark.org</a> to confirm grade levels, group size and what students may measure.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Is a capped landfill “fixed”? Give one way it is stable and one way it still needs care.</p></div><div class="card"><div class="lbl">Option B</div><p>Rank lawn, forest and Freshkills grassland by species count. What does that tell you about restoring land?</p></div></div>
+  </section>
+  <section class="block">
+    <h3>Homework · drawn model</h3>
+    <div class="hw"><h4>Then–Now–Next Panels</h4><p>Draw the same piece of land three times: salt marsh, landfill, and park.</p>    <ul class="checks"><li>Label carbon going in and out in each panel (plants, trash, methane)</li><li>One species that lives there in each panel</li><li>“I chose…” note: which panel you'd want to live next to, and why</li></ul></div>
+  </section>
+  <div class="pager"><a href="#day-21"><small>Back</small>← Day 21 · Evaluating the Model and Class Consensus</a><a class="next" href="#day-23"><small>Next</small>Day 23 · Deforestation of the Amazon →</a></div>
+</div>
+
+<!-- ===================== DAY 23 ===================== -->
+<div class="view" id="day-23" data-phase="elaborate" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 23 · Land Use · Elaborate · in class</div>
+    <h2>Deforestation of the Amazon</h2>
+    <p class="q">How are humans changing land in other areas in unsustainable ways?</p>
+    <div class="tags"><span class="tag">Keys: <a href="unit6-land-use-guide.html#day-7">Land Use guide Day 7</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. Students compare reclaiming Freshkills with losing Amazon forest: both are land-use change, at very different scales.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Freshkills took decades to start recovering. What does that suggest about clearing a rainforest?</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Elaborate</h4><p>Run <a href="unit6-land-use-guide.html#day-7">Land Use guide Day 7</a>.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Name one way Amazon deforestation affects people far away from the Amazon.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-22"><small>Back</small>← Day 22 · FLAGSHIP 2 · Freshkills Park, Staten Island</a><a class="next" href="#day-24"><small>Next</small>Day 24 · Return to the Performance Task: Green Roofs →</a></div>
+</div>
+
+<!-- ===================== DAY 24 ===================== -->
+<div class="view" id="day-24" data-phase="evaluate" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 24 · Land Use · Evaluate · in class</div>
+    <h2>Return to the Performance Task: Green Roofs</h2>
+    <p class="q">How can green roofs contribute to sustainability?</p>
+    <div class="tags"><span class="tag">PT Organizer: Green Roofs</span><span class="tag">Keys: <a href="unit6-land-use-guide.html#day-8">Land Use guide Day 8</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Students argue for or against green roofs using the packet data <b>plus</b> their own surface-temperature readings from the park, the block and Freshkills.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Which surface we measured would a green roof replace?</p></div></li>
+      <li><div class="t">3–40</div><div><h4>PT Organizer: Green Roofs</h4><p>Run <a href="unit6-land-use-guide.html#day-8">Land Use guide Day 8</a>. Every argument cites at least one number we collected.</p></div></li>
+      <li><div class="t">40–45</div><div><h4>Strand wrap</h4><p>Add the best Land Use field evidence to the Detail Tracker.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Would you put a green roof on our school? One benefit, one constraint.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-23"><small>Back</small>← Day 23 · Deforestation of the Amazon</a><a class="next" href="#day-25"><small>Next</small>Day 25 · Cancer and Biodiversity Loss →</a></div>
+</div>
+
+<!-- ===================== DAY 25 ===================== -->
+<div class="view" id="day-25" data-phase="engage" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 25 · Mining · Engage · in class</div>
+    <h2>Cancer and Biodiversity Loss</h2>
+    <p class="q">Why are lung disease, heart disease, and cancer unequally distributed in the United States?</p>
+    <div class="tags"><span class="tag">Keys: <a href="unit6-mining-guide.html#day-1">Mining guide Day 1</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written, including the Explore 1 launch (mass the empty cookie holders).</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>From your Opening block map: list three materials on our block that were mined.</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Engage + Explore 1 launch</h4><p>Run <a href="unit6-mining-guide.html#day-1">Mining guide Day 1</a>.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>The two maps show a correlation. What would we need to show causation?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-24"><small>Back</small>← Day 24 · Return to the Performance Task: Green Roofs</a><a class="next" href="#day-26"><small>Next</small>Day 26 · Mining the Cookie: Lab + Costs and Benefits →</a></div>
+</div>
+
+<!-- ===================== DAY 26 ===================== -->
+<div class="view" id="day-26" data-phase="explore" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 26 · Mining · Explore 1 · in class</div>
+    <h2>Mining the Cookie: Lab + Costs and Benefits</h2>
+    <p class="q">How can we use a computational model to compare the costs and benefits of a mine?</p>
+    <div class="tags"><span class="tag">Packet: Extracting Materials</span><span class="tag">Keys: <a href="unit6-mining-guide.html#day-2">Mining guide Day 2</a> and <a href="unit6-mining-guide.html#day-3">Day 3</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>This is the regular guide's own compressed plan: lab and grid in class, Analysis calculations as homework.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>What do the chips, the cookie and the grid squares stand for?</p></div></li>
+      <li><div class="t">3–38</div><div><h4>Cookie lab + grid</h4><p>Part 1 and the Mining Area Grid from <a href="unit6-mining-guide.html#day-2">Mining guide Day 2</a>.</p></div></li>
+      <li><div class="t">38–45</div><div><h4>Set up the equations</h4><p>Write the benefit and impact equations from <a href="unit6-mining-guide.html#day-3">Mining guide Day 3</a> on the board; students finish the calculations at home.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Which square on your grid would you most want back?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-25"><small>Back</small>← Day 25 · Cancer and Biodiversity Loss</a><a class="next" href="#day-27"><small>Next</small>Day 27 · Mountaintop Removal →</a></div>
+</div>
+
+<!-- ===================== DAY 27 ===================== -->
+<div class="view" id="day-27" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 27 · Mining · Explain 1 · in class</div>
+    <h2>Mountaintop Removal</h2>
+    <p class="q">How does coal mining cause health impacts to nearby communities?</p>
+    <div class="tags"><span class="tag">Keys: <a href="unit6-mining-guide.html#day-4">Mining guide Day 4</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. Start with a Domino Discover on last night's calculations.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–5</div><div><h4>Domino Discover</h4><p>Benefit vs. impact results from homework.</p></div></li>
+      <li><div class="t">5–42</div><div><h4>MTR texts</h4><p>Run <a href="unit6-mining-guide.html#day-4">Mining guide Day 4</a>.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Trace one path from a mountaintop mine to a person's lungs.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-26"><small>Back</small>← Day 26 · Mining the Cookie: Lab + Costs and Benefits</a><a class="next" href="#day-28"><small>Next</small>Day 28 · Weighing Mountaintop Removal + Trip Prep →</a></div>
+</div>
+
+<!-- ===================== DAY 28 ===================== -->
+<div class="view" id="day-28" data-phase="explain" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 28 · Mining · Explain 1 · in class</div>
+    <h2>Weighing Mountaintop Removal + Trip Prep</h2>
+    <p class="q">How do the costs and benefits of mountaintop removal stabilize or destabilize natural and human systems?</p>
+    <div class="tags"><span class="tag">Keys: <a href="unit6-mining-guide.html#day-5">Mining guide Day 5</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written, then brief the Sterling Hill trip.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>From the regular guide.</p></div></li>
+      <li><div class="t">3–33</div><div><h4>Posters + Class Consensus</h4><p>Run <a href="unit6-mining-guide.html#day-5">Mining guide Day 5</a>, ending at 33 minutes.</p></div></li>
+      <li><div class="t">33–45</div><div><h4>Trip briefing</h4><p>Sterling Hill is a real underground zinc mine. Hand out the data sheet: ore vs. waste rock, how ore was reached (shafts and tunnels vs. blasting the surface), what zinc is used for, how water and waste were handled, what happened to the land after the mine closed. Remind students: closed-toe shoes and a jacket (it's cold underground).</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Write one question for the mine guide about costs that don't show up in dollars.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-27"><small>Back</small>← Day 27 · Mountaintop Removal</a><a class="next" href="#day-29"><small>Next</small>Day 29 · FLAGSHIP 3 · Sterling Hill Mine (Ogdensburg, NJ) →</a></div>
+</div>
+
+<!-- ===================== DAY 29 ===================== -->
+<div class="view" id="day-29" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 29 · Mining · Explore 2 (field) · ⭐ Full-day trip (charter bus, out of state)</div>
+    <h2>FLAGSHIP 3 · Sterling Hill Mine (Ogdensburg, NJ)</h2>
+    <p class="q">What does it actually take to get metal out of the ground?</p>
+    <div class="tags"><span class="tag"><a href="https://www.sterlinghillminingmuseum.org/take-a-tour">Sterling Hill Mining Museum</a></span><span class="tag">Book by phone</span><span class="tag">Underground ≈ 56 °F</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Sterling Hill was a working zinc mine; today it is a museum, and the tour walks about a quarter mile through its underground marble tunnels.</li><li>Underground mining removes far less surface land than mountaintop removal, but it is more dangerous and expensive per ton of ore.</li><li>Ore is only a small part of the rock removed; the rest is waste rock that has to go somewhere.</li><li>The mine's famous fluorescent minerals show that identifying minerals by their properties matters to miners.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>full day · clock times (adjust to your bell schedule and booking)</small></h3>
+    <ol class="sched">
+      <li><div class="t">8:15</div><div><h4>Board the bus</h4><p>Head count; permission slips and medical forms with the trip lead. Allow roughly 1.5–2 hours each way to Ogdensburg, NJ, depending on traffic (ask your bus company).</p></div></li>
+      <li><div class="t">10:15</div><div><h4>Guided museum + mine tour</h4><p>The museum's tour includes its exhibits, the underground mine with its equipment, a drilling and blasting demonstration, and the fluorescent “Rainbow Tunnel.” Confirm how long your group's tour will run when you book; published accounts describe about two hours.</p></div></li>
+      <li><div class="t">12:15</div><div><h4>Lunch</h4><p>Ask about lunch space when you book.</p></div></li>
+      <li><div class="t">12:45</div><div><h4>Data share on site</h4><p>Groups complete the data sheet and compare underground mining with the cookie lab and mountaintop removal: land disturbed, worker safety, cost, waste.</p></div></li>
+      <li><div class="t">13:15</div><div><h4>Bus back</h4><p>Back at school about 15:00; plan for late arrival after dismissal.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>Ore vs. waste-rock notes and one sketch of a tunnel cross-section</li><li>Three uses of zinc</li><li>How the mine handled water, waste and closure (from the guide)</li><li>Comparison table: underground mine vs. cookie lab vs. MTR</li></ul>
+  </section>
+  <div class="fe-swap"><span class="lbl">Swap option · No out-of-state trip</span>Use the <a href="field-trips.html#ft-amnh-earth">AMNH Halls of Gems and Minerals</a> (subway, full day) to see ores and what's made from them, or the Green-Wood afternoon quarry section from the <a href="field-trips.html#ft-gw-stones">Gravestone Weathering lab</a>.</div>
+  <div class="fe-swap"><span class="lbl">Swap option · Only a half day</span>Run <a href="field-trips.html#ft-sims">Sims Municipal Recycling</a> in Sunset Park (it fits best before Day 32) and skip the full-day trip.</div>
+  <div class="note">Book early: the museum books schools by appointment; call <b>(973) 209-7212</b> (number from published visitor guides; confirm it on the museum site). This is an <b>out-of-state</b> trip, so start your school's trip-approval paperwork and the charter-bus request early. Tunnels are cool and can be damp; closed-toe shoes required. Ask the museum about accessibility for any student with mobility needs before booking.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Underground or mountaintop removal: which costs more in dollars, and which costs more to the land? Use evidence from today.</p></div></div>
+  </section>
+  <section class="block">
+    <h3>Homework · drawn model</h3>
+    <div class="hw"><h4>Mine Cross-Section</h4><p>Draw a cross-section of the hill at Sterling Hill: the ore body, the tunnels, and where the waste rock went. Next to it, draw the same hill mined by mountaintop removal.</p>    <ul class="checks"><li>Label surface land disturbed in each</li><li>One worker-safety risk in each</li><li>“I chose…” note: which method you'd allow near a town, and why</li></ul></div>
+  </section>
+  <div class="pager"><a href="#day-28"><small>Back</small>← Day 28 · Weighing Mountaintop Removal + Trip Prep</a><a class="next" href="#day-30"><small>Next</small>Day 30 · Minerals of New York →</a></div>
+</div>
+
+<!-- ===================== DAY 30 ===================== -->
+<div class="view" id="day-30" data-phase="explore" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 30 · Mining · Explore 2 · in class lab</div>
+    <h2>Minerals of New York</h2>
+    <p class="q">Is mining done in NYS, and how do we know if we have found a valuable mineral?</p>
+    <div class="tags"><span class="tag">Packet: Mining and Mineral Identification in NYS</span><span class="tag">Keys: <a href="unit6-mining-guide.html#day-6">Mining guide Day 6</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. Students connect the fluorescent minerals and zinc ore they saw to the properties they test today.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Name one property the Sterling Hill guide used to tell ore from ordinary rock.</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Mineral lab</h4><p>Run <a href="unit6-mining-guide.html#day-6">Mining guide Day 6</a> (goggles for the acid test).</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Which test was most useful for telling your minerals apart?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-29"><small>Back</small>← Day 29 · FLAGSHIP 3 · Sterling Hill Mine (Ogdensburg, NJ)</a><a class="next" href="#day-31"><small>Next</small>Day 31 · Brownstone Detectives + Mining in New York →</a></div>
+</div>
+
+<!-- ===================== DAY 31 ===================== -->
+<div class="view" id="day-31" data-phase="field" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 31 · Mining · Explain 2 (field + class) · 🥾 25-min walk + reading</div>
+    <h2>Brownstone Detectives + Mining in New York</h2>
+    <p class="q">Where did our block come from, and how does New York keep mining more sustainable?</p>
+    <div class="tags"><span class="tag"><a href="field-trips.html#ft-brownstone">Planner: Brownstone Detectives</a></span><span class="tag">Keys: <a href="unit6-mining-guide.html#day-7">Mining guide Day 7</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Park Slope's brownstone came from quarries in Connecticut and New Jersey; many sidewalks are <b>bluestone</b> quarried in New York's Catskills.</li><li>Every building is a record of mining somewhere else.</li><li>New York uses permits, reclamation plans and security deposits to lower mining's costs (packet reading).</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Leave</h4><p>Clipboards and phones. Sidewalk only; never step onto a stoop.</p></div></li>
+      <li><div class="t">3–22</div><div><h4>Short block survey</h4><p>One block of 4th or 5th St: pairs log façade stone and condition for 3 houses, and count bluestone slabs vs. concrete squares.</p></div></li>
+      <li><div class="t">22–25</div><div><h4>Back inside</h4></div></li>
+      <li><div class="t">25–42</div><div><h4>Mining in New York reading</h4><p>Launch the reading from <a href="unit6-mining-guide.html#day-7">Mining guide Day 7</a>. Pairs finish the Summary Task for homework.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Field data students record</h3>
+    <ul><li>Stone type and condition for 3 houses</li><li>Bluestone vs. concrete count</li></ul>
+  </section>
+  <div class="note">This day is tight. If you have a lab day, run the full 45-minute Brownstone Detectives walk and give the Mining in New York reading its own class period.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>The bluestone on our sidewalks came from a New York quarry. Name one rule from the reading that quarry would have to follow today.</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-30"><small>Back</small>← Day 30 · Minerals of New York</a><a class="next" href="#day-32"><small>Next</small>Day 32 · Renewables or Reclamation? →</a></div>
+</div>
+
+<!-- ===================== DAY 32 ===================== -->
+<div class="view" id="day-32" data-phase="elaborate" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 32 · Mining · Elaborate · in class</div>
+    <h2>Renewables or Reclamation?</h2>
+    <p class="q">How can we evaluate solutions to minimize environmental causes of death in mining communities?</p>
+    <div class="tags"><span class="tag">Keys: <a href="unit6-mining-guide.html#day-8">Mining guide Day 8</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. Students use Freshkills (reclamation) and Sterling Hill (a closed mine turned museum) as local examples.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Freshkills and Sterling Hill were both “reclaimed.” How are they different?</p></div></li>
+      <li><div class="t">3–42</div><div><h4>Read-Generate-Sort-Solve</h4><p>Run <a href="unit6-mining-guide.html#day-8">Mining guide Day 8</a>.</p></div></li>
+      <li><div class="t">42–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <div class="fe-swap"><span class="lbl">Swap option · Sims Recycling (half day)</span>If you can add a half day, run <a href="field-trips.html#ft-sims">Where Does Our Recycling Go?</a> before this lesson: recycling as “urban mining.” Programs are reported free for school groups by advance booking.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Which solution would have helped Sterling Hill's neighbors most when the mine was running?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-31"><small>Back</small>← Day 31 · Brownstone Detectives + Mining in New York</a><a class="next" href="#day-33"><small>Next</small>Day 33 · Arguing for a Solution →</a></div>
+</div>
+
+<!-- ===================== DAY 33 ===================== -->
+<div class="view" id="day-33" data-phase="evaluate" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 33 · Mining · Evaluate · in class</div>
+    <h2>Arguing for a Solution</h2>
+    <p class="q">How can we argue in favor of solutions that minimize environmental causes of death in mining communities?</p>
+    <div class="tags"><span class="tag">PT Organizer: Revisit the Performance Task: Mining</span><span class="tag">Keys: <a href="unit6-mining-guide.html#day-9">Mining guide Day 9</a></span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Run as written. Arguments must use at least one piece of evidence from the Sterling Hill trip.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–3</div><div><h4>Do Now</h4><p>Regulation or reusing waste? Pick one before you read.</p></div></li>
+      <li><div class="t">3–40</div><div><h4>Evaluate</h4><p>Run <a href="unit6-mining-guide.html#day-9">Mining guide Day 9</a>.</p></div></li>
+      <li><div class="t">40–45</div><div><h4>Strand wrap</h4><p>Add the best Mining field evidence to the Detail Tracker.</p></div></li>
+    </ol>
+  </section>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>What would change your mind about the solution you chose?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-32"><small>Back</small>← Day 32 · Renewables or Reclamation?</a><a class="next" href="#day-34"><small>Next</small>Day 34 · Field Portfolio: Building the Evidence Bank →</a></div>
+</div>
+
+<!-- ===================== DAY 34 ===================== -->
+<div class="view" id="day-34" data-phase="evaluate" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 34 · Closing · Evidence Review · in class</div>
+    <h2>Field Portfolio: Building the Evidence Bank</h2>
+    <p class="q">What did we measure ourselves, and what does it show?</p>
+    <div class="tags"><span class="tag"><a href="../unit6-sustainable-future/unit6-closing.html">Unit 6 Closing chapter</a></span><span class="tag">Field Journal</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Students sort every piece of field data from the unit into an evidence bank.</li><li>They choose a <b>community</b> (Park Slope/Gowanus by default) and at least two strands for the Performance Task.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–5</div><div><h4>Gallery of data</h4><p>Post the Detail Tracker. Students walk it silently and star the three strongest pieces of evidence.</p></div></li>
+      <li><div class="t">5–25</div><div><h4>Evidence bank</h4><p>In the Field Journal's last pages, each student makes a table: <b>evidence · where/when collected · which strand · what it shows · limits</b> (e.g., one sunny day; a 2-minute count). At least 6 rows, and at least 3 must be data we collected.</p></div></li>
+      <li><div class="t">25–40</div><div><h4>Choose the PT focus</h4><p>Students pick their community and two solutions from different strands, then sketch how the solutions work together. They test the combination with the model in the Closing chapter or En-ROADS.</p></div></li>
+      <li><div class="t">40–45</div><div><h4>Exit slip</h4></div></li>
+    </ol>
+  </section>
+  <div class="note">The Performance Task is the same as in the regular unit (multi-solution proposal, at least two strands, CER, 3–4 minute oral argument). The only change: students must use at least three pieces of evidence they collected themselves.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>What is the strongest piece of evidence you collected yourself, and what is its biggest limit?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-33"><small>Back</small>← Day 33 · Arguing for a Solution</a><a class="next" href="#day-35"><small>Next</small>Day 35 · Performance Task: A Sustainability Plan for Our Neighborhood →</a></div>
+</div>
+
+<!-- ===================== DAY 35 ===================== -->
+<div class="view" id="day-35" data-phase="evaluate" hidden>
+  <header class="dayhead">
+    <div class="eyebrow">Day 35 · Closing · Final Performance Task · in class</div>
+    <h2>Performance Task: A Sustainability Plan for Our Neighborhood</h2>
+    <p class="q">How can we reduce the negative impacts of human activities on the environment while still meeting our needs?</p>
+    <div class="tags"><span class="tag"><a href="../unit6-sustainable-future/unit6-closing.html">Unit 6 Closing chapter</a></span><span class="tag">3–4 min oral arguments</span></div>
+  </header>
+
+  <div class="goals">
+    <h3>By the end of today students should know</h3>
+    <ul><li>Students present a CER argument for a two-strand plan, using the field evidence and at least one real dataset.</li></ul>
+  </div>
+
+  <section class="block">
+    <h3>Minute by minute <small>45 min</small></h3>
+    <ol class="sched">
+      <li><div class="t">0–5</div><div><h4>Rehearse</h4><p>Partners time each other's opening claim (30 seconds).</p></div></li>
+      <li><div class="t">5–40</div><div><h4>Presentations</h4><p>Groups present (3–4 minutes each). Listeners complete a peer-feedback card: Was the evidence ours? Was the tradeoff named? Use the regular Closing chapter's rubric.</p></div></li>
+      <li><div class="t">40–45</div><div><h4>Reflection</h4><p>One sentence: what you'd measure next if the unit kept going.</p></div></li>
+    </ol>
+  </section>
+  <div class="note">With more than about 8 groups, add a day or run a gallery walk where half the groups present while the other half circulate, then switch.</div>
+  <section class="block">
+    <h3>Exit slip options</h3>
+    <div class="cards"><div class="card"><div class="lbl">Option A</div><p>Which trip changed your thinking the most, and how?</p></div></div>
+  </section>
+  <div class="pager"><a href="#day-34"><small>Back</small>← Day 34 · Field Portfolio: Building the Evidence Bank</a><a class="next" href="#overview"><small>Done</small>Back to overview ↺</a></div>
+</div>
+
+<footer><a href="index.html">← Back to Teacher Hub</a><br>Alternate, field-based version of New Visions Earth &amp; Space Science Unit 6 (Solutions for a Sustainable Future), built on the SY 26-27 packet and the regular Unit 6 5E guides. Trip details: the ESS Field Trip Planner; Freshkills Park Alliance (field trips page); Sterling Hill Mining Museum (tours page). Data sources students use: NYC Community Air Survey and Heat Vulnerability Index (NYC Environment &amp; Health Data Portal), NYC Street Tree Map, USDA Forest Service i-Tree MyTree, NOAA Tides &amp; Currents, iNaturalist. Newtown Creek spill estimate: NYS DEC; Superfund status: U.S. EPA. Schedules assume 45-minute periods.</footer>
+</main>
+
+<script>
+(function(){
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var ids = views.map(function(v){return v.id});
+  function show(){
+    var id = (location.hash || '').slice(1), ftTarget = null;
+    if (ids.indexOf(id) === -1) { var ftEl = id && document.getElementById(id); var ftHost = ftEl && ftEl.closest ? ftEl.closest('.view') : null; if (ftHost) { ftTarget = ftEl; id = ftHost.id; } else id = 'overview'; }
+    views.forEach(function(v){ v.hidden = v.id !== id; });
+    chips.forEach(function(c){
+      if (c.getAttribute('href') === '#' + id) { c.setAttribute('aria-current','page'); var r=c.parentNode; r.scrollLeft = c.offsetLeft - (r.clientWidth - c.offsetWidth)/2; }
+      else c.removeAttribute('aria-current');
+    });
+    if (ftTarget) ftTarget.scrollIntoView(); else window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  // prep checklist memory (per device)
+  var boxes = document.querySelectorAll('#prep input[type=checkbox]');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('u6-field-prep') || '{}'); } catch(e) {}
+  Array.prototype.forEach.call(boxes, function(b){
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener('change', function(){
+      saved[b.id] = b.checked;
+      try { localStorage.setItem('u6-field-prep', JSON.stringify(saved)); } catch(e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

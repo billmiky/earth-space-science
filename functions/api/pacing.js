@@ -38,6 +38,7 @@ const VALID_GUIDES = new Set([
   "unit6-fossil-fuels-guide.html",
   "unit6-land-use-guide.html",
   "unit6-mining-guide.html",
+  "unit6-field-edition-guide.html",
 ]);
 
 const VALID_PREP_KEYS = new Set([
@@ -57,6 +58,7 @@ const VALID_PREP_KEYS = new Set([
   "u6-fossil-prep",
   "u6-landuse-prep",
   "u6-mining-prep",
+  "u6-field-prep",
 ]);
 
 function jsonResponse(body, status = 200) {

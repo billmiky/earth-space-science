@@ -32,6 +32,7 @@ const VALID_GUIDES = new Set([
   "unit6-fossil-fuels-guide.html",
   "unit6-land-use-guide.html",
   "unit6-mining-guide.html",
+  "unit6-field-edition-guide.html",
 ]);
 
 function jsonResponse(body, status = 200) {

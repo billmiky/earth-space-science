@@ -35,7 +35,8 @@
     "unit5-flooding-guide.html": true,
     "unit6-fossil-fuels-guide.html": true,
     "unit6-land-use-guide.html": true,
-    "unit6-mining-guide.html": true
+    "unit6-mining-guide.html": true,
+    "unit6-field-edition-guide.html": true
   };
 
   var BLOCK_SELECTORS = [
