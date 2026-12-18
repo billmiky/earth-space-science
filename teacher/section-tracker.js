@@ -41,7 +41,9 @@
     { file: "unit5-flooding-guide.html", unit: 5, short: "Flooding 5E", title: "Flooding 5E: Moon Phases & Tides", days: 10, prepKey: "u5-flooding-prep" },
     { file: "unit6-fossil-fuels-guide.html", unit: 6, short: "Fossil Fuels", title: "Burning Fossil Fuels", days: 10, prepKey: "u6-fossil-prep" },
     { file: "unit6-land-use-guide.html", unit: 6, short: "Land Use", title: "Land Use and Biodiversity", days: 8, prepKey: "u6-landuse-prep" },
-    { file: "unit6-mining-guide.html", unit: 6, short: "Mining", title: "Mining", days: 9, prepKey: "u6-mining-prep" }
+    { file: "unit6-mining-guide.html", unit: 6, short: "Mining", title: "Mining", days: 9, prepKey: "u6-mining-prep" },
+    // Alternate version of all of Unit 6 (not part of the default sequence; "next lesson" never steps into or out of it)
+    { file: "unit6-field-edition-guide.html", unit: 6, short: "Field Edition (alt)", title: "Unit 6 Field Edition (alternate)", days: 35, prepKey: "u6-field-prep", alt: true }
   ];
 
   var GUIDE_BY_FILE = {};
@@ -169,7 +171,11 @@
     if (rec.day < rec.meta.days) {
       return { guide: rec.guide, day: rec.day + 1, meta: rec.meta };
     }
-    var nextGuide = GUIDES[rec.meta.index + 1];
+    if (rec.meta.alt) return null;
+    var nextGuide = null;
+    for (var i = rec.meta.index + 1; i < GUIDES.length; i++) {
+      if (!GUIDES[i].alt) { nextGuide = GUIDES[i]; break; }
+    }
     if (nextGuide) {
       return { guide: nextGuide.file, day: 1, meta: nextGuide };
     }
